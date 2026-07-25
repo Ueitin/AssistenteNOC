@@ -2987,10 +2987,12 @@ if(!ordensData || !rotasData || !transferenciasData || !categoriasData || !scrip
 
 aplicarPersonalizacao();
 
-// Renderizar abas e scripts iniciais
-renderizarAbasScripts();
-renderizarScripts();
-inicializarPeriodoAutomatico();
+// Inicializar após o DOM estar carregado
+document.addEventListener('DOMContentLoaded', function(){
+    renderizarAbasScripts();
+    renderizarScripts();
+    inicializarPeriodoAutomatico();
+});
 
 </script>
 
