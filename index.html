@@ -7,9 +7,6 @@
 
 <title>Painel</title>
 
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-
 <style>
 
 :root{
@@ -46,6 +43,7 @@ h1{
 
 .config{
     position:relative;
+    width:45px;
 }
 
 .btn-config{
@@ -62,23 +60,26 @@ h1{
 .menu-config{
     position:absolute;
     top:55px;
-    right:0;
+    left:50%;
+    transform:translateX(-50%);
     background:#151515;
     padding:10px;
     border-radius:12px;
     display:none;
     border:1px solid #2a2a2a;
     z-index:100;
+    width:200px;
 }
 
 .menu-config button{
-    width:180px;
+    width:100%;
     padding:10px;
     border:none;
     border-radius:8px;
     background:#202020;
     color:white;
     cursor:pointer;
+    text-align:left;
 }
 
 .abas{
@@ -466,6 +467,211 @@ textarea{
     gap:8px;
 }
 
+/* Estilos Minimalistas para Gerenciamento */
+
+.input-pesquisa{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid #2a2a2a;
+    border-radius:12px;
+    background:#0a0a0a;
+    color:white;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.input-pesquisa:focus{
+    outline:none;
+    border-color:var(--cor-destaque);
+    background:#0f0f0f;
+}
+
+.periodo-selector{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.periodo-label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 16px;
+    border:1px solid #2a2a2a;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+    background:#0a0a0a;
+}
+
+.periodo-label:hover{
+    border-color:var(--cor-destaque);
+    background:#0f0f0f;
+}
+
+.periodo-label input{
+    display:none;
+}
+
+.periodo-label span{
+    font-size:13px;
+    font-weight:500;
+}
+
+.gerenciamento-scripts{
+    background:var(--cor-fundo);
+    border:1px solid #1f1f1f;
+    border-radius:16px;
+    padding:20px;
+}
+
+.gerenciamento-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    padding-bottom:15px;
+    border-bottom:1px solid #2a2a2a;
+}
+
+.gerenciamento-header h2{
+    margin:0;
+    font-size:18px;
+}
+
+.abas-gerenciamento{
+    display:flex;
+    gap:8px;
+}
+
+.aba-gerenciamento{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#0a0a0a;
+    color:#888;
+    font-weight:600;
+    font-size:13px;
+    transition:0.3s;
+}
+
+.aba-gerenciamento:hover{
+    background:#1a1a1a;
+    color:white;
+}
+
+.aba-gerenciamento.ativa{
+    background:var(--cor-destaque);
+    color:white;
+}
+
+.conteudo-gerenciamento{
+    animation:fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(-10px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.input-select,
+.input-text,
+.input-textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #2a2a2a;
+    border-radius:10px;
+    background:#0a0a0a;
+    color:white;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.input-select:focus,
+.input-text:focus,
+.input-textarea:focus{
+    outline:none;
+    border-color:var(--cor-destaque);
+    background:#0f0f0f;
+}
+
+.input-textarea{
+    resize:vertical;
+    min-height:100px;
+    font-family:Arial, sans-serif;
+    line-height:1.5;
+}
+
+.btn-primario{
+    width:100%;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:var(--cor-destaque);
+    color:white;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-primario:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.btn-secundario{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    background:#3b82f6;
+    color:white;
+    font-weight:600;
+    font-size:13px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-secundario:hover{
+    background:#2563eb;
+}
+
+.btn-danger{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    background:#dc2626;
+    color:white;
+    font-weight:600;
+    font-size:13px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-danger:hover{
+    background:#b91c1c;
+}
+
+.divider{
+    height:1px;
+    background:#2a2a2a;
+    margin:20px 0;
+}
+
+.input-group{
+    display:flex;
+    gap:10px;
+}
+
+.input-group select{
+    flex:1;
+}
+
+.input-group button{
+    flex-shrink:0;
+}
+
 .contador{
     background:#151515;
     padding:15px;
@@ -553,6 +759,10 @@ textarea{
 
 <body>
 
+<!-- CONTEÚDO PRINCIPAL -->
+
+<div id="conteudoPrincipal">
+
 <div class="topo">
 
 <h1>Painel</h1>
@@ -571,10 +781,6 @@ textarea{
 
 <button onclick="abrirPersonalizacao()">
 🎨 Personalizar
-</button>
-
-<button onclick="abrirConfigNuvem()">
-☁️ Sincronização
 </button>
 
 </div>
@@ -985,70 +1191,6 @@ title="Limpar lançadas">
 
 </div>
 
-<!-- CONFIGURAÇÃO NUVEM -->
-
-<div id="modalConfigNuvem" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; justify-content:center; align-items:center;">
-
-<div class="card" style="max-width:500px; width:90%; max-height:90vh; overflow-y:auto;">
-
-<h2>☁️ Sincronização em Nuvem</h2>
-
-<div class="campo">
-
-<label>API Key do Firebase</label>
-
-<input type="password" id="firebaseApiKey" placeholder="AIza...">
-
-</div>
-
-<div class="campo">
-
-<label>Project ID do Firebase</label>
-
-<input type="text" id="firebaseProjectId" placeholder="seu-projeto-firebase">
-
-</div>
-
-<div class="campo">
-
-<label>Database URL do Firebase</label>
-
-<input type="text" id="firebaseDatabaseUrl" placeholder="https://seu-projeto.firebaseio.com">
-
-</div>
-
-<div class="campo">
-
-<label>Usuário (identificador único)</label>
-
-<input type="text" id="firebaseUserId" placeholder="Ex: welington-noc">
-
-</div>
-
-<div class="campo">
-
-<label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
-
-<input type="checkbox" id="firebaseSyncEnabled" onchange="toggleSync()" style="width:auto;">
-
-Ativar Sincronização
-
-</label>
-
-</div>
-
-<button class="salvar" onclick="salvarConfigNuvem()">
-💾 Salvar Configuração
-</button>
-
-<button class="limpar" onclick="fecharConfigNuvem()">
-✖ Fechar
-</button>
-
-</div>
-
-</div>
-
 <!-- PERSONALIZAÇÃO -->
 
 <div id="modalPersonalizacao" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; justify-content:center; align-items:center;">
@@ -1119,13 +1261,14 @@ Ativar Sincronização
 
 <div class="card">
 
-<h2>📋 Painel de Scripts de Atendimento (NOC)</h2>
+<h2>📋 Scripts de Atendimento</h2>
 
 <div class="campo">
 
 <input
 type="text"
 id="pesquisaScripts"
+class="input-pesquisa"
 placeholder="🔍 Pesquisar scripts..."
 onkeyup="filtrarScripts()">
 
@@ -1133,23 +1276,21 @@ onkeyup="filtrarScripts()">
 
 <div class="campo" id="seletorPeriodo" style="display:none;">
 
-<label>Período do dia:</label>
+<div class="periodo-selector">
 
-<div class="radio-group">
-
-<label>
+<label class="periodo-label">
 <input type="radio" name="periodoDia" value="dia" checked onchange="mudarPeriodo(this.value)">
-dia
+<span>🌅 Dia</span>
 </label>
 
-<label>
+<label class="periodo-label">
 <input type="radio" name="periodoDia" value="tarde" onchange="mudarPeriodo(this.value)">
-tarde
+<span>🌤️ Tarde</span>
 </label>
 
-<label>
+<label class="periodo-label">
 <input type="radio" name="periodoDia" value="noite" onchange="mudarPeriodo(this.value)">
-noite
+<span>🌙 Noite</span>
 </label>
 
 </div>
@@ -1164,15 +1305,28 @@ noite
 
 </div>
 
-<div class="card">
+<div class="card gerenciamento-scripts">
 
-<h2>Gerenciar Scripts</h2>
+<div class="gerenciamento-header">
+<h2>✏️ Gerenciar</h2>
+
+<div class="abas-gerenciamento">
+<button class="aba-gerenciamento ativa" onclick="mostrarGerenciamento('scripts')" id="btnGerenciarScripts">
+📝 Scripts
+</button>
+<button class="aba-gerenciamento" onclick="mostrarGerenciamento('categorias')" id="btnGerenciarCategorias">
+📁 Categorias
+</button>
+</div>
+</div>
+
+<div id="gerenciarScripts" class="conteudo-gerenciamento">
 
 <div class="campo">
 
 <label>Categoria</label>
 
-<select id="novaCategoriaScript">
+<select id="novaCategoriaScript" class="input-select">
 
 </select>
 
@@ -1182,25 +1336,23 @@ noite
 
 <label>Texto do Script</label>
 
-<textarea id="novoScriptTexto" rows="4" placeholder="Digite o texto do script aqui... (use PERIODO para saudações dinâmicas)"></textarea>
+<textarea id="novoScriptTexto" class="input-textarea" rows="4" placeholder="Digite o texto do script aqui... (use PERIODO para saudações dinâmicas)"></textarea>
 
 </div>
 
-<button class="salvar" onclick="adicionarScript()">
+<button class="btn-primario" onclick="adicionarScript()">
 ➕ Adicionar Script
 </button>
 
 </div>
 
-<div class="card">
-
-<h2>Gerenciar Categorias</h2>
+<div id="gerenciarCategorias" class="conteudo-gerenciamento" style="display:none;">
 
 <div class="campo">
 
 <label>Nome da Categoria</label>
 
-<input type="text" id="novaCategoriaNome" placeholder="Ex: Suporte Técnico">
+<input type="text" id="novaCategoriaNome" class="input-text" placeholder="Ex: Suporte Técnico">
 
 </div>
 
@@ -1208,43 +1360,43 @@ noite
 
 <label>Ícone (emoji)</label>
 
-<input type="text" id="novaCategoriaIcone" placeholder="Ex: 🔧" maxlength="2">
+<input type="text" id="novaCategoriaIcone" class="input-text" placeholder="Ex: 🔧" maxlength="2">
 
 </div>
 
-<button class="salvar" onclick="adicionarCategoria()">
+<button class="btn-primario" onclick="adicionarCategoria()">
 ➕ Adicionar Categoria
 </button>
 
-<div class="campo" style="margin-top:20px;">
+<div class="divider"></div>
 
-<label>Editar Categoria Existente</label>
+<div class="campo">
 
-<select id="editarCategoriaSelect">
+<label>Editar Categoria</label>
 
+<div class="input-group">
+<select id="editarCategoriaSelect" class="input-select">
 <option value="">Selecione uma categoria...</option>
-
 </select>
-
-<button class="salvar" onclick="carregarCategoriaParaEdicao()" style="margin-top:10px;">
-✏️ Carregar para Edição
+<button class="btn-secundario" onclick="carregarCategoriaParaEdicao()">
+✏️ Editar
 </button>
-
+</div>
 </div>
 
-<div class="campo" style="margin-top:20px;">
+<div class="campo">
 
 <label>Excluir Categoria</label>
 
-<select id="excluirCategoriaSelect">
-
+<div class="input-group">
+<select id="excluirCategoriaSelect" class="input-select">
 <option value="">Selecione uma categoria...</option>
-
 </select>
-
-<button class="limpar" onclick="excluirCategoriaSelecionada()" style="margin-top:10px;">
-🗑 Excluir Selecionada
+<button class="btn-danger" onclick="excluirCategoriaSelecionada()">
+🗑 Excluir
 </button>
+</div>
+</div>
 
 </div>
 
@@ -1254,9 +1406,9 @@ noite
 
 <script>
 
-let ordens = JSON.parse(localStorage.getItem("ordens")) || [];
-let rotas = JSON.parse(localStorage.getItem("rotas")) || [];
-let transferencias = JSON.parse(localStorage.getItem("transferencias")) || [];
+let ordens = [];
+let rotas = [];
+let transferencias = [];
 
 let editandoOS = null;
 let editandoRota = null;
@@ -1266,27 +1418,16 @@ let categoriaScriptAtual = "saudacao";
 
 let periodoDia = "dia";
 
-let personalizacao = JSON.parse(localStorage.getItem("personalizacao")) || {
+let personalizacao = {
     corDestaque: "#2563eb",
     corFundo: "#151515"
 };
-
-let firebaseConfig = JSON.parse(localStorage.getItem("firebaseConfig")) || {
-    apiKey: "",
-    projectId: "",
-    databaseURL: "",
-    userId: "",
-    syncEnabled: false
-};
-
-let db = null;
-let dbRef = null;
 
 let editandoScript = null;
 
 let editandoCategoria = null;
 
-let categoriasScripts = JSON.parse(localStorage.getItem("categoriasScripts")) || [
+let categoriasScripts = [
 {id:"saudacao", nome:"Saudação", icone:"👋"},
 {id:"suporte", nome:"Suporte Técnico", icone:"🔧"},
 {id:"visita", nome:"Visita Técnica", icone:"🏠"},
@@ -1295,12 +1436,12 @@ let categoriasScripts = JSON.parse(localStorage.getItem("categoriasScripts")) ||
 {id:"fidelidade", nome:"Fidelidade", icone:"🔄"}
 ];
 
-let scriptsDeAtendimento = JSON.parse(localStorage.getItem("scriptsDeAtendimento")) || {
+let scriptsDeAtendimento = {
 
 saudacao: [
-"PERIODO, me chamo Welington, em que posso te ajudar?",
-"PERIODO, me chamo Welington, irei verificar para você, só um momento.",
-"PERIODO! Me chamo Welington, sou do setor de Suporte da Alternativa. Sua localidade estava passando por uma indisponibilidade, Os reparos já foram finalizado e em sistema consta conectado, poderia verificar se normalizou ?"
+"PERIODO, em que posso te ajudar?",
+"PERIODO, irei verificar para você, só um momento.",
+"PERIODO! Sou do setor de Suporte da Alternativa. Sua localidade estava passando por uma indisponibilidade, Os reparos já foram finalizado e em sistema consta conectado, poderia verificar se normalizou ?"
 ],
 
 suporte: [
@@ -1399,8 +1540,6 @@ function salvarPersonalizacao(){
 
 localStorage.setItem("personalizacao", JSON.stringify(personalizacao));
 
-enviarDadosParaNuvem();
-
 alert("Personalização salva!");
 fecharPersonalizacao();
 
@@ -1410,153 +1549,6 @@ function aplicarPersonalizacao(){
 
 document.documentElement.style.setProperty("--cor-destaque", personalizacao.corDestaque);
 document.documentElement.style.setProperty("--cor-fundo", personalizacao.corFundo);
-
-}
-
-/* FUNÇÕES SINCRONIZAÇÃO NUVEM */
-
-function abrirConfigNuvem(){
-
-document.getElementById("firebaseApiKey").value = firebaseConfig.apiKey;
-document.getElementById("firebaseProjectId").value = firebaseConfig.projectId;
-document.getElementById("firebaseDatabaseUrl").value = firebaseConfig.databaseURL;
-document.getElementById("firebaseUserId").value = firebaseConfig.userId;
-document.getElementById("firebaseSyncEnabled").checked = firebaseConfig.syncEnabled;
-
-document.getElementById("modalConfigNuvem").style.display = "flex";
-
-}
-
-function fecharConfigNuvem(){
-
-document.getElementById("modalConfigNuvem").style.display = "none";
-
-}
-
-function salvarConfigNuvem(){
-
-firebaseConfig.apiKey = document.getElementById("firebaseApiKey").value.trim();
-firebaseConfig.projectId = document.getElementById("firebaseProjectId").value.trim();
-firebaseConfig.databaseURL = document.getElementById("firebaseDatabaseUrl").value.trim();
-firebaseConfig.userId = document.getElementById("firebaseUserId").value.trim();
-firebaseConfig.syncEnabled = document.getElementById("firebaseSyncEnabled").checked;
-
-localStorage.setItem("firebaseConfig", JSON.stringify(firebaseConfig));
-
-if(firebaseConfig.syncEnabled && firebaseConfig.apiKey && firebaseConfig.projectId){
-    inicializarFirebase();
-}
-
-alert("Configuração salva!");
-fecharConfigNuvem();
-
-}
-
-function toggleSync(){
-
-const checkbox = document.getElementById("firebaseSyncEnabled");
-firebaseConfig.syncEnabled = checkbox.checked;
-
-if(checkbox.checked && firebaseConfig.apiKey && firebaseConfig.projectId){
-    inicializarFirebase();
-}else{
-    if(db){
-        db = null;
-        dbRef = null;
-    }
-}
-
-}
-
-function inicializarFirebase(){
-
-if(!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.databaseURL){
-    alert("Configure as credenciais do Firebase primeiro.");
-    return;
-}
-
-try{
-    if(!firebase.apps.length){
-        firebase.initializeApp({
-            apiKey: firebaseConfig.apiKey,
-            authDomain: firebaseConfig.projectId + ".firebaseapp.com",
-            projectId: firebaseConfig.projectId,
-            databaseURL: firebaseConfig.databaseURL,
-            storageBucket: firebaseConfig.projectId + ".appspot.com"
-        });
-    }
-    
-    db = firebase.database();
-    dbRef = db.ref("painel-noc/" + firebaseConfig.userId);
-    
-    escutarMudancasNuvem();
-    enviarDadosParaNuvem();
-    
-    console.log("Firebase inicializado com sucesso!");
-    
-}catch(error){
-    console.error("Erro ao inicializar Firebase:", error);
-    alert("Erro ao conectar com Firebase: " + error.message);
-}
-
-}
-
-function enviarDadosParaNuvem(){
-
-if(!dbRef || !firebaseConfig.syncEnabled) return;
-
-const dados = {
-    ordens: ordens,
-    rotas: rotas,
-    transferencias: transferencias,
-    categoriasScripts: categoriasScripts,
-    scriptsDeAtendimento: scriptsDeAtendimento,
-    personalizacao: personalizacao,
-    timestamp: Date.now()
-};
-
-dbRef.set(dados).catch(error=>{
-    console.error("Erro ao enviar dados para nuvem:", error);
-});
-
-}
-
-function escutarMudancasNuvem(){
-
-if(!dbRef || !firebaseConfig.syncEnabled) return;
-
-dbRef.on('value', (snapshot)=>{
-    const dados = snapshot.val();
-    if(dados && dados.timestamp){
-        const timestampLocal = localStorage.getItem("lastSyncTimestamp") || 0;
-        
-        if(dados.timestamp > timestampLocal){
-            if(dados.os) os = dados.os;
-            if(dados.rotas) rotas = dados.rotas;
-            if(dados.transferencias) transferencias = dados.transferencias;
-            if(dados.categoriasScripts) categoriasScripts = dados.categoriasScripts;
-            if(dados.scriptsDeAtendimento) scriptsDeAtendimento = dados.scriptsDeAtendimento;
-            if(dados.personalizacao) personalizacao = dados.personalizacao;
-            
-            localStorage.setItem("os", JSON.stringify(os));
-            localStorage.setItem("rotas", JSON.stringify(rotas));
-            localStorage.setItem("transferencias", JSON.stringify(transferencias));
-            localStorage.setItem("categoriasScripts", JSON.stringify(categoriasScripts));
-            localStorage.setItem("scriptsDeAtendimento", JSON.stringify(scriptsDeAtendimento));
-            localStorage.setItem("personalizacao", JSON.stringify(personalizacao));
-            localStorage.setItem("lastSyncTimestamp", dados.timestamp);
-            
-            renderizarOS();
-            renderizarRotas();
-            renderizarTransferencias();
-            renderizarAbasScripts();
-            renderizarScripts();
-            aplicarPersonalizacao();
-            
-            console.log("Dados sincronizados da nuvem!");
-        }
-    }
-});
 
 }
 
@@ -1699,8 +1691,6 @@ ordens.unshift(nova);
 
 localStorage.setItem("ordens", JSON.stringify(ordens));
 
-enviarDadosParaNuvem();
-
 renderizarOS();
 
 limparOS();
@@ -1785,8 +1775,6 @@ return b.id - a.id;
 
 localStorage.setItem("ordens", JSON.stringify(ordens));
 
-enviarDadosParaNuvem();
-
 renderizarOS();
 
 }
@@ -1806,8 +1794,6 @@ os.status !== "LANÇADA"
 );
 
 localStorage.setItem("ordens", JSON.stringify(ordens));
-
-enviarDadosParaNuvem();
 
 renderizarOS();
 
@@ -1958,8 +1944,6 @@ ordens = ordens.filter(os=>os.id !== id);
 
 localStorage.setItem("ordens", JSON.stringify(ordens));
 
-enviarDadosParaNuvem();
-
 renderizarOS();
 
 }
@@ -2032,8 +2016,6 @@ status:"PENDENTE"
 rotas.unshift(nova);
 
 localStorage.setItem("rotas", JSON.stringify(rotas));
-
-enviarDadosParaNuvem();
 
 renderizarRotas();
 
@@ -2116,12 +2098,7 @@ return b.id - a.id;
 
 });
 
-localStorage.setItem(
-"rotas",
-JSON.stringify(rotas)
-);
-
-enviarDadosParaNuvem();
+localStorage.setItem("rotas", JSON.stringify(rotas));
 
 renderizarRotas();
 
@@ -2142,8 +2119,6 @@ r.status !== "LANÇADA"
 );
 
 localStorage.setItem("rotas", JSON.stringify(rotas));
-
-enviarDadosParaNuvem();
 
 renderizarRotas();
 
@@ -2258,8 +2233,6 @@ rotas = rotas.filter(r=>r.id !== id);
 
 localStorage.setItem("rotas", JSON.stringify(rotas));
 
-enviarDadosParaNuvem();
-
 renderizarRotas();
 
 }
@@ -2352,12 +2325,7 @@ status:"PENDENTE"
 
 transferencias.unshift(nova);
 
-localStorage.setItem(
-"transferencias",
-JSON.stringify(transferencias)
-);
-
-enviarDadosParaNuvem();
+localStorage.setItem("transferencias", JSON.stringify(transferencias));
 
 renderizarTransferencias();
 
@@ -2465,8 +2433,6 @@ localStorage.setItem(
 JSON.stringify(transferencias)
 );
 
-enviarDadosParaNuvem();
-
 renderizarTransferencias();
 
 }
@@ -2486,8 +2452,6 @@ t.status !== "LANÇADA"
 );
 
 localStorage.setItem("transferencias", JSON.stringify(transferencias));
-
-enviarDadosParaNuvem();
 
 renderizarTransferencias();
 
@@ -2604,12 +2568,7 @@ transferencias = transferencias.filter(
 t => t.id !== id
 );
 
-localStorage.setItem(
-"transferencias",
-JSON.stringify(transferencias)
-);
-
-enviarDadosParaNuvem();
+localStorage.setItem("transferencias", JSON.stringify(transferencias));
 
 renderizarTransferencias();
 
@@ -2638,6 +2597,25 @@ function filtrarScripts(){
 
 renderizarScripts();
 
+}
+
+function mostrarGerenciamento(tipo){
+const gerenciarScripts = document.getElementById("gerenciarScripts");
+const gerenciarCategorias = document.getElementById("gerenciarCategorias");
+const btnGerenciarScripts = document.getElementById("btnGerenciarScripts");
+const btnGerenciarCategorias = document.getElementById("btnGerenciarCategorias");
+
+if(tipo === "scripts"){
+    gerenciarScripts.style.display = "block";
+    gerenciarCategorias.style.display = "none";
+    btnGerenciarScripts.classList.add("ativa");
+    btnGerenciarCategorias.classList.remove("ativa");
+}else{
+    gerenciarScripts.style.display = "none";
+    gerenciarCategorias.style.display = "block";
+    btnGerenciarScripts.classList.remove("ativa");
+    btnGerenciarCategorias.classList.add("ativa");
+}
 }
 
 function mudarPeriodo(valor){
@@ -2943,25 +2921,71 @@ if(categoriaScriptAtual === id){
 localStorage.setItem("categoriasScripts", JSON.stringify(categoriasScripts));
 localStorage.setItem("scriptsDeAtendimento", JSON.stringify(scriptsDeAtendimento));
 
-enviarDadosParaNuvem();
-
 renderizarAbasScripts();
 renderizarScripts();
 
 }
 
+
+// Carregar dados do localStorage
+const ordensData = localStorage.getItem("ordens");
+const rotasData = localStorage.getItem("rotas");
+const transferenciasData = localStorage.getItem("transferencias");
+const categoriasData = localStorage.getItem("categoriasScripts");
+const scriptsData = localStorage.getItem("scriptsDeAtendimento");
+const personalizacaoData = localStorage.getItem("personalizacao");
+
+// Se não houver dados nas chaves globais, tentar migrar das chaves antigas (com UID)
+if(!ordensData || !rotasData || !transferenciasData || !categoriasData || !scriptsData){
+    // Buscar todas as chaves do localStorage
+    for(let i = 0; i < localStorage.length; i++){
+        const key = localStorage.key(i);
+        
+        // Migrar dados das chaves antigas com UID para as novas chaves globais
+        if(key.startsWith("ordens_") && !localStorage.getItem("ordens")){
+            localStorage.setItem("ordens", localStorage.getItem(key));
+        }
+        if(key.startsWith("rotas_") && !localStorage.getItem("rotas")){
+            localStorage.setItem("rotas", localStorage.getItem(key));
+        }
+        if(key.startsWith("transferencias_") && !localStorage.getItem("transferencias")){
+            localStorage.setItem("transferencias", localStorage.getItem(key));
+        }
+        if(key.startsWith("categoriasScripts_") && !localStorage.getItem("categoriasScripts")){
+            localStorage.setItem("categoriasScripts", localStorage.getItem(key));
+        }
+        if(key.startsWith("scriptsDeAtendimento_") && !localStorage.getItem("scriptsDeAtendimento")){
+            localStorage.setItem("scriptsDeAtendimento", localStorage.getItem(key));
+        }
+        if(key.startsWith("personalizacao_") && !localStorage.getItem("personalizacao")){
+            localStorage.setItem("personalizacao", localStorage.getItem(key));
+        }
+    }
+    
+    // Recarregar após migração
+    const ordensDataMigrated = localStorage.getItem("ordens");
+    const rotasDataMigrated = localStorage.getItem("rotas");
+    const transferenciasDataMigrated = localStorage.getItem("transferencias");
+    const categoriasDataMigrated = localStorage.getItem("categoriasScripts");
+    const scriptsDataMigrated = localStorage.getItem("scriptsDeAtendimento");
+    const personalizacaoDataMigrated = localStorage.getItem("personalizacao");
+    
+    if(ordensDataMigrated) ordens = JSON.parse(ordensDataMigrated);
+    if(rotasDataMigrated) rotas = JSON.parse(rotasDataMigrated);
+    if(transferenciasDataMigrated) transferencias = JSON.parse(transferenciasDataMigrated);
+    if(categoriasDataMigrated) categoriasScripts = JSON.parse(categoriasDataMigrated);
+    if(scriptsDataMigrated) scriptsDeAtendimento = JSON.parse(scriptsDataMigrated);
+    if(personalizacaoDataMigrated) personalizacao = JSON.parse(personalizacaoDataMigrated);
+}else{
+    if(ordensData) ordens = JSON.parse(ordensData);
+    if(rotasData) rotas = JSON.parse(rotasData);
+    if(transferenciasData) transferencias = JSON.parse(transferenciasData);
+    if(categoriasData) categoriasScripts = JSON.parse(categoriasData);
+    if(scriptsData) scriptsDeAtendimento = JSON.parse(scriptsData);
+    if(personalizacaoData) personalizacao = JSON.parse(personalizacaoData);
+}
 
 aplicarPersonalizacao();
-
-if(firebaseConfig.syncEnabled && firebaseConfig.apiKey && firebaseConfig.projectId){
-    inicializarFirebase();
-}
-
-renderizarOS();
-renderizarRotas();
-renderizarTransferencias();
-renderizarAbasScripts();
-renderizarScripts();
 
 </script>
 
