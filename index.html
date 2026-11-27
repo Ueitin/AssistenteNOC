@@ -1,1431 +1,357 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Painel</title>
-
 <style>
-
-:root{
-    --cor-destaque: #2563eb;
-    --cor-fundo: #151515;
-}
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:Arial, sans-serif;
-    background:#050505;
-    color:#ffffff;
-    padding:20px;
-    transition:0.3s;
-}
-
-.topo{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:25px;
-    flex-wrap:wrap;
-    gap:15px;
-}
-
-h1{
-    font-size:28px;
-}
-
-.config{
-    position:relative;
-    width:45px;
-}
-
-.btn-config{
-    width:45px;
-    height:45px;
-    border:none;
-    border-radius:12px;
-    background:#151515;
-    color:white;
-    cursor:pointer;
-    font-size:20px;
-}
-
-.menu-config{
-    position:absolute;
-    top:55px;
-    left:50%;
-    transform:translateX(-50%);
-    background:#151515;
-    padding:10px;
-    border-radius:12px;
-    display:none;
-    border:1px solid #2a2a2a;
-    z-index:100;
-    width:200px;
-}
-
-.menu-config button{
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:8px;
-    background:#202020;
-    color:white;
-    cursor:pointer;
-    text-align:left;
-}
-
-.abas{
-    display:flex;
-    gap:10px;
-    margin-bottom:20px;
-    flex-wrap:wrap;
-}
-
-.aba{
-    padding:12px 20px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    background:#151515;
-    color:white;
-    font-weight:bold;
-}
-
-.aba.ativa{
-    background:var(--cor-destaque);
-}
-
-.container{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-}
-
-.card{
-    background:var(--cor-fundo);
-    padding:20px;
-    border-radius:18px;
-    border:1px solid #1f1f1f;
-}
-
-.subcard{
-    background:#0b0b0b;
-    border:1px solid #1f1f1f;
-    border-radius:16px;
-    padding:18px;
-    margin-bottom:20px;
-}
-
-.subtitulo{
-    font-size:18px;
-    margin-bottom:18px;
-    color:#60a5fa;
-}
-
-.subtitulo-roxo{
-    color:#a855f7;
-}
-
-.campo{
-    margin-bottom:15px;
-}
-
-label{
-    display:block;
-    margin-bottom:6px;
-    font-weight:bold;
-}
-
-input{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#1a1a1a;
-    color:white;
-    border:1px solid #2a2a2a;
-}
-
-input:focus{
-    outline:none;
-    border:1px solid var(--cor-destaque);
-}
-
-button{
-    padding:12px 18px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.salvar{
-    background:var(--cor-destaque);
-    color:white;
-}
-
-.limpar{
-    background:#dc2626;
-    color:white;
-    margin-left:10px;
-}
-
-.item{
-    padding:15px;
-    border-radius:14px;
-    margin-bottom:15px;
-    border:1px solid #262626;
-    transition:0.3s;
-}
-
-.status-pendente{
-    background:#3a2e00;
-}
-
-.status-lancada{
-    background:#052e16;
-    opacity:0.88;
-}
-
-.item-topo{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:12px;
-    flex-wrap:wrap;
-    gap:10px;
-}
-
-.info-esquerda{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
-.badge-id{
-    background:#2563eb;
-    color:white;
-    padding:8px 12px;
-    border-radius:10px;
-    font-size:14px;
-    font-weight:bold;
-}
-
-.status-box{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    background:#0d0d0d;
-    padding:8px 12px;
-    border-radius:10px;
-    border:1px solid #262626;
-}
-
-.status-box label{
-    margin:0;
-    font-size:14px;
-    cursor:pointer;
-}
-
-textarea{
-    width:100%;
-    height:125px;
-    border:none;
-    border-radius:10px;
-    padding:10px;
-    resize:none;
-    background:#090909;
-    color:white;
-    margin-top:10px;
-    border:1px solid #202020;
-    font-size:14px;
-}
-
-.acoes{
-    margin-top:10px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-}
-
-.btn-copiar{
-    background:var(--cor-destaque);
-    color:white;
-}
-
-.btn-discord{
-    background:#7c3aed;
-    color:white;
-}
-
-.btn-excluir{
-    background:#dc2626;
-    color:white;
-}
-
-.btn-editar{
-    background:#f59e0b;
-    color:white;
-}
-
-.abas-scripts{
-    display:flex;
-    gap:8px;
-    margin-bottom:20px;
-    flex-wrap:wrap;
-}
-
-.aba-script{
-    padding:10px 16px;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    background:#151515;
-    color:white;
-    font-size:14px;
-    font-weight:bold;
-    transition:0.3s;
-}
-
-
-.aba-script:hover{
-    background:#202020;
-}
-
-.aba-script.ativa{
-    background:var(--cor-destaque);
-}
-
-.script-item{
-    padding:16px;
-    border-radius:12px;
-    margin-bottom:12px;
-    border:1px solid #262626;
-    background:#0b0b0b;
-    transition:0.3s;
-}
-
-.script-item:hover{
-    border-color:#2563eb;
-}
-
-.script-text{
-    font-size:14px;
-    line-height:1.6;
-    margin-bottom:12px;
-    color:#e5e7eb;
-}
-
-.script-btn{
-    width:100%;
-    padding:8px 12px;
-    border:none;
-    border-radius:6px;
-    background:var(--cor-destaque);
-    color:white;
-    cursor:pointer;
-    font-weight:600;
-    font-size:13px;
-    transition:0.3s;
-    margin-bottom:8px;
-}
-
-.script-btn:hover{
-    background:#1d4ed8;
-}
-
-.script-btn.copiado{
-    background:#16a34a;
-}
-
-#modalPersonalizacao{
-    display:none;
-}
-
-#modalPersonalizacao.mostrar{
-    display:flex;
-}
-
-.color-picker{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-top:10px;
-}
-
-.color-option{
-    width:40px;
-    height:40px;
-    border-radius:8px;
-    border:2px solid transparent;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.color-option:hover{
-    border-color:white;
-    transform:scale(1.1);
-}
-
-.color-option.selecionado{
-    border-color:white;
-    box-shadow:0 0 10px rgba(255,255,255,0.5);
-}
-
-.script-acoes{
-    display:flex;
-    gap:8px;
-    margin-top:8px;
-}
-
-.btn-editar-script{
-    flex:1;
-    padding:8px 12px;
-    border:none;
-    border-radius:6px;
-    background:#f59e0b;
-    color:white;
-    cursor:pointer;
-    font-weight:600;
-    font-size:13px;
-    transition:0.3s;
-}
-
-.btn-editar-script:hover{
-    background:#d97706;
-}
-
-.btn-excluir-script{
-    flex:1;
-    padding:8px 12px;
-    border:none;
-    border-radius:6px;
-    background:#dc2626;
-    color:white;
-    cursor:pointer;
-    font-weight:600;
-    font-size:13px;
-    transition:0.3s;
-}
-
-.btn-excluir-script:hover{
-    background:#b91c1c;
-}
-
-#novaCategoriaScript{
-    width:100%;
-    padding:12px;
-    border-radius:8px;
-    border:1px solid #262626;
-    background:#151515;
-    color:white;
-    font-size:14px;
-    cursor:pointer;
-}
-
-#novoScriptTexto{
-    width:100%;
-    padding:12px;
-    border-radius:8px;
-    border:1px solid #262626;
-    background:#151515;
-    color:white;
-    font-size:14px;
-    font-family:Arial, sans-serif;
-    resize:vertical;
-}
-
-#novaCategoriaNome,
-#novaCategoriaIcone{
-    width:100%;
-    padding:12px;
-    border-radius:8px;
-    border:1px solid #262626;
-    background:#151515;
-    color:white;
-    font-size:14px;
-}
-
-.radio-group{
-    display:flex;
-    gap:20px;
-    margin-top:10px;
-}
-
-.radio-group label{
-    display:flex;
-    align-items:center;
-    gap:8px;
-}
-
-/* Estilos Minimalistas para Gerenciamento */
-
-.input-pesquisa{
-    width:100%;
-    padding:14px 16px;
-    border:1px solid #2a2a2a;
-    border-radius:12px;
-    background:#0a0a0a;
-    color:white;
-    font-size:14px;
-    transition:0.3s;
-}
-
-.input-pesquisa:focus{
-    outline:none;
-    border-color:var(--cor-destaque);
-    background:#0f0f0f;
-}
-
-.periodo-selector{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-}
-
-.periodo-label{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    padding:10px 16px;
-    border:1px solid #2a2a2a;
-    border-radius:10px;
-    cursor:pointer;
-    transition:0.3s;
-    background:#0a0a0a;
-}
-
-.periodo-label:hover{
-    border-color:var(--cor-destaque);
-    background:#0f0f0f;
-}
-
-.periodo-label input{
-    display:none;
-}
-
-.periodo-label span{
-    font-size:13px;
-    font-weight:500;
-}
-
-.gerenciamento-scripts{
-    background:var(--cor-fundo);
-    border:1px solid #1f1f1f;
-    border-radius:16px;
-    padding:20px;
-}
-
-.gerenciamento-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-    padding-bottom:15px;
-    border-bottom:1px solid #2a2a2a;
-}
-
-.gerenciamento-header h2{
-    margin:0;
-    font-size:18px;
-}
-
-.abas-gerenciamento{
-    display:flex;
-    gap:8px;
-}
-
-.aba-gerenciamento{
-    padding:10px 16px;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    background:#0a0a0a;
-    color:#888;
-    font-weight:600;
-    font-size:13px;
-    transition:0.3s;
-}
-
-.aba-gerenciamento:hover{
-    background:#1a1a1a;
-    color:white;
-}
-
-.aba-gerenciamento.ativa{
-    background:var(--cor-destaque);
-    color:white;
-}
-
-.conteudo-gerenciamento{
-    animation:fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn{
-    from{ opacity:0; transform:translateY(-10px); }
-    to{ opacity:1; transform:translateY(0); }
-}
-
-.input-select,
-.input-text,
-.input-textarea{
-    width:100%;
-    padding:12px 14px;
-    border:1px solid #2a2a2a;
-    border-radius:10px;
-    background:#0a0a0a;
-    color:white;
-    font-size:14px;
-    transition:0.3s;
-}
-
-.input-select:focus,
-.input-text:focus,
-.input-textarea:focus{
-    outline:none;
-    border-color:var(--cor-destaque);
-    background:#0f0f0f;
-}
-
-.input-textarea{
-    resize:vertical;
-    min-height:100px;
-    font-family:Arial, sans-serif;
-    line-height:1.5;
-}
-
-.btn-primario{
-    width:100%;
-    padding:12px 20px;
-    border:none;
-    border-radius:10px;
-    background:var(--cor-destaque);
-    color:white;
-    font-weight:600;
-    font-size:14px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.btn-primario:hover{
-    background:#1d4ed8;
-    transform:translateY(-2px);
-}
-
-.btn-secundario{
-    padding:10px 16px;
-    border:none;
-    border-radius:8px;
-    background:#3b82f6;
-    color:white;
-    font-weight:600;
-    font-size:13px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.btn-secundario:hover{
-    background:#2563eb;
-}
-
-.btn-danger{
-    padding:10px 16px;
-    border:none;
-    border-radius:8px;
-    background:#dc2626;
-    color:white;
-    font-weight:600;
-    font-size:13px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.btn-danger:hover{
-    background:#b91c1c;
-}
-
-.divider{
-    height:1px;
-    background:#2a2a2a;
-    margin:20px 0;
-}
-
-.input-group{
-    display:flex;
-    gap:10px;
-}
-
-.input-group select{
-    flex:1;
-}
-
-.input-group button{
-    flex-shrink:0;
-}
-
-.contador{
-    background:#151515;
-    padding:15px;
-    border-radius:14px;
-    margin-bottom:20px;
-    border:1px solid #262626;
-    font-weight:bold;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
-}
-
-.contador-info{
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.btn-limpar-mini{
-    background:#b91c1c;
-    color:white;
-    border:none;
-    width:40px;
-    height:40px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:18px;
-}
-
-.light-mode{
-    background:#e5e7eb;
-    color:#111827;
-}
-
-.light-mode .card,
-.light-mode .contador{
-    background:white;
-}
-
-.light-mode .subcard{
-    background:#f3f4f6;
-}
-
-.light-mode textarea{
-    background:white;
-    color:black;
-}
-
-.light-mode input{
-    background:white;
-    color:black;
-}
-
-.light-mode .btn-config{
-    background:white;
-    color:black;
-}
-
-.light-mode .menu-config{
-    background:white;
-}
-
-.light-mode .menu-config button{
-    background:#f3f4f6;
-    color:black;
-}
-
-.light-mode .aba{
-    background:white;
-    color:black;
-}
-
-@media(max-width:900px){
-
-.container{
-    grid-template-columns:1fr;
-}
-
-}
-
+:root{--cor-destaque:#2563eb;--cor-site:#050505;--cor-fundo:#151515;--cor-bloco:#0b0b0b;--cor-abas:#151515;--texto-destaque:#fff;--texto-site:#fff;--texto-card:#fff;--texto-bloco:#e5e7eb;--texto-abas:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--cor-site);color:var(--texto-site);padding:20px;transition:.3s}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:15px}
+h1{font-size:28px}
+.config{position:relative;width:45px}
+.btn-config{width:45px;height:45px;border:none;border-radius:12px;background:#151515;color:#fff;cursor:pointer;font-size:20px}
+.menu-config{position:absolute;top:55px;left:50%;transform:translateX(-50%);background:#151515;padding:10px;border-radius:12px;display:none;border:1px solid #2a2a2a;z-index:100;width:200px}
+.menu-config button{width:100%;padding:10px;border:none;border-radius:8px;background:#202020;color:#fff;cursor:pointer;text-align:left;margin-bottom:6px}
+.abas{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.aba{padding:12px 20px;border:none;border-radius:10px;cursor:pointer;background:var(--cor-abas);color:var(--texto-abas);font-weight:bold}
+.aba.ativa{background:var(--cor-destaque);color:var(--texto-destaque)}
+.container{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--cor-fundo);color:var(--texto-card);padding:20px;border-radius:18px;border:1px solid #1f1f1f}
+.subcard{background:var(--cor-bloco);color:var(--texto-bloco);border:1px solid #1f1f1f;border-radius:16px;padding:18px;margin-bottom:20px}
+.subtitulo{font-size:18px;margin-bottom:18px;color:#60a5fa}
+.subtitulo-roxo{color:#a855f7}
+.campo{margin-bottom:15px}
+label{display:block;margin-bottom:6px;font-weight:bold}
+input{width:100%;padding:12px;border-radius:10px;background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}
+input:focus{outline:none;border:1px solid var(--cor-destaque)}
+button{padding:12px 18px;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
+.salvar{background:var(--cor-destaque);color:var(--texto-destaque)}
+.limpar{background:#dc2626;color:#fff;margin-left:10px}
+.item{padding:15px;border-radius:14px;margin-bottom:15px;border:1px solid #262626;transition:.3s}
+.status-pendente{background:#3a2e00}
+.status-lancada{background:#052e16;opacity:.88}
+.item-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px}
+.info-esquerda{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge-id{background:#2563eb;color:#fff;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:bold}
+.status-box{display:flex;align-items:center;gap:8px;background:#0d0d0d;padding:8px 12px;border-radius:10px;border:1px solid #262626}
+.status-box label{margin:0;font-size:14px;cursor:pointer}
+.status-box input{width:auto}
+textarea{width:100%;height:125px;border-radius:10px;padding:10px;resize:none;background:#090909;color:#fff;margin-top:10px;border:1px solid #202020;font-size:14px}
+.acoes{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+.btn-copiar{background:var(--cor-destaque);color:var(--texto-destaque)}
+.btn-discord{background:#7c3aed;color:#fff}
+.btn-excluir{background:#dc2626;color:#fff}
+.btn-editar{background:#f59e0b;color:#fff}
+.abas-scripts{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.aba-script{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;background:var(--cor-abas);color:var(--texto-abas);font-size:14px;font-weight:bold;transition:.3s}
+.aba-script:hover{background:#202020}
+.aba-script.ativa{background:var(--cor-destaque);color:var(--texto-destaque)}
+.script-item{padding:16px;border-radius:12px;margin-bottom:12px;border:1px solid #262626;background:var(--cor-bloco);color:var(--texto-bloco);transition:.3s}
+.script-item:hover{border-color:var(--cor-destaque)}
+.script-text{font-size:14px;line-height:1.6;margin-bottom:12px;color:var(--texto-bloco)}
+.script-btn{width:100%;padding:8px 12px;border:none;border-radius:6px;background:var(--cor-destaque);color:var(--texto-destaque);cursor:pointer;font-weight:600;font-size:13px;transition:.3s;margin-bottom:8px}
+.script-btn:hover{background:#1d4ed8}
+.script-btn.copiado{background:#16a34a}
+.color-picker{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.color-option{width:40px;height:40px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:.3s;padding:0}
+.color-option:hover{border-color:#fff;transform:scale(1.1)}
+.color-picker input[type=color]{width:40px;height:40px;padding:2px}
+.script-acoes{display:flex;gap:8px;margin-top:8px}
+.btn-editar-script,.btn-excluir-script{flex:1;padding:8px 12px;border:none;border-radius:6px;color:#fff;cursor:pointer;font-weight:600;font-size:13px;transition:.3s}
+.btn-editar-script{background:#f59e0b}.btn-editar-script:hover{background:#d97706}
+.btn-excluir-script{background:#dc2626}.btn-excluir-script:hover{background:#b91c1c}
+.radio-group{display:flex;gap:20px;margin-top:10px;flex-wrap:wrap}
+.radio-group label{display:flex;align-items:center;gap:8px}
+.radio-group input{width:auto}
+.input-pesquisa{width:100%;padding:14px 16px;border:1px solid #2a2a2a;border-radius:12px;background:#0a0a0a;color:#fff;font-size:14px;transition:.3s}
+.input-pesquisa:focus{outline:none;border-color:var(--cor-destaque);background:#0f0f0f}
+.periodo-selector{display:flex;gap:8px;flex-wrap:wrap}
+.periodo-label{display:flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid #2a2a2a;border-radius:10px;cursor:pointer;transition:.3s;background:var(--cor-abas);color:var(--texto-abas);margin:0}
+.periodo-label:hover{border-color:var(--cor-destaque);background:#0f0f0f}
+.periodo-label input{display:none}
+.periodo-label span{font-size:13px;font-weight:500}
+.gerenciamento-scripts{margin-top:20px}
+.gerenciamento-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #2a2a2a;flex-wrap:wrap;gap:10px}
+.gerenciamento-header h2{font-size:18px}
+.abas-gerenciamento{display:flex;gap:8px}
+.aba-gerenciamento{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;background:var(--cor-abas);color:#888;font-weight:600;font-size:13px;transition:.3s}
+.aba-gerenciamento:hover{background:#1a1a1a;color:#fff}
+.aba-gerenciamento.ativa{background:var(--cor-destaque);color:var(--texto-destaque)}
+.conteudo-gerenciamento{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.input-select,.input-text,.input-textarea{width:100%;padding:12px 14px;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a;color:#fff;font-size:14px;transition:.3s}
+.input-select:focus,.input-text:focus,.input-textarea:focus{outline:none;border-color:var(--cor-destaque);background:#0f0f0f}
+.input-textarea{resize:vertical;min-height:100px;font-family:Arial,sans-serif;line-height:1.5;margin-top:0}
+.btn-primario{width:100%;padding:12px 20px;border:none;border-radius:10px;background:var(--cor-destaque);color:var(--texto-destaque);font-weight:600;font-size:14px;cursor:pointer;transition:.3s}
+.btn-primario:hover{filter:brightness(.85);transform:translateY(-2px)}
+.btn-secundario{padding:10px 16px;border:none;border-radius:8px;background:#3b82f6;color:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:.3s}
+.btn-secundario:hover{background:#2563eb}
+.btn-danger{padding:10px 16px;border:none;border-radius:8px;background:#dc2626;color:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:.3s}
+.btn-danger:hover{background:#b91c1c}
+.divider{height:1px;background:#2a2a2a;margin:20px 0}
+.input-group{display:flex;gap:10px}
+.input-group select{flex:1}
+.input-group button{flex-shrink:0}
+.contador{background:var(--cor-fundo);padding:15px;border-radius:14px;margin-bottom:20px;border:1px solid #262626;font-weight:bold;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.contador-info{display:flex;gap:20px;flex-wrap:wrap}
+.btn-limpar-mini{background:#b91c1c;color:#fff;border:none;width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:18px;padding:0}
+/* Editor do modelo da O.S. */
+.campo-modelo{background:var(--cor-bloco);border:1px solid #262626;border-radius:12px;padding:12px;margin-bottom:10px}
+.campo-modelo-topo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.campo-modelo-topo input{flex:1;min-width:140px}
+.campo-modelo-topo select,.campo-modelo-extra select{padding:10px;border-radius:8px;background:#151515;color:#fff;border:1px solid #2a2a2a}
+.campo-modelo textarea{height:80px}
+.mini-btn{padding:8px 12px;background:#202020;color:#fff;border-radius:8px}
+.opcoes-os label{display:flex;align-items:center;gap:8px;font-weight:normal;margin-bottom:4px}
+.opcoes-os input{width:auto}
+.campo-modelo-extra{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.campo-modelo-extra label{display:flex;align-items:center;gap:8px;font-weight:normal;font-size:13px;margin:0}
+.campo-modelo-extra input[type=checkbox]{width:auto}
+/* Cores personalizáveis */
+.color-option.selecionado{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.5)}
+.cor-linha{display:flex;gap:10px;align-items:center;margin-top:10px}
+.cor-linha input[type=text]{flex:1;font-family:monospace;text-transform:uppercase}
+.cor-linha input[type=color]{width:46px;height:42px;padding:2px;flex-shrink:0}
+.cor-bloco{padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid #2a2a2a}
+/* Tema claro */
+.light-mode{--cor-site:#e5e7eb;--cor-fundo:#fff;--cor-bloco:#f3f4f6;--cor-abas:#fff;--texto-site:#111827;--texto-card:#111827;--texto-bloco:#111827;--texto-abas:#000}
+.light-mode textarea,.light-mode input{background:#fff;color:#000}
+.light-mode .btn-config,.light-mode .menu-config,.light-mode .campo-modelo-topo select,.light-mode .campo-modelo-extra select,.light-mode .mini-btn{background:#fff;color:#000}
+.light-mode .menu-config button{background:#f3f4f6;color:#000}
+@media(max-width:900px){.container{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
-<!-- CONTEÚDO PRINCIPAL -->
 
 <div id="conteudoPrincipal">
 
 <div class="topo">
-
 <h1>Painel</h1>
-
 <div class="config">
-
-<button class="btn-config" onclick="abrirConfig()">
-⚙️
-</button>
-
+<button class="btn-config" onclick="abrirConfig()">⚙️</button>
 <div class="menu-config" id="menuConfig">
-
-<button onclick="trocarTema()">
-🌙 Alternar Tema
-</button>
-
-<button onclick="abrirPersonalizacao()">
-🎨 Personalizar
-</button>
-
+<button onclick="trocarTema()">🌙 Alternar Tema</button>
+<button onclick="abrirPersonalizacao()">🎨 Personalizar</button>
+<button onclick="abrirModelos()">📝 Modelos de texto</button>
 </div>
-
 </div>
-
 </div>
 
 <div class="abas">
-
-<button class="aba ativa" onclick="trocarAba('scripts', event)">
-📋 Scripts de Atendimento
-</button>
-
-<button class="aba" onclick="trocarAba('os', event)">
-Ordens de Serviço
-</button>
-
-<button class="aba" onclick="trocarAba('rota', event)">
-Rotas Down
-</button>
-
-<button class="aba" onclick="trocarAba('transferencia', event)">
-Transferência de Endereço
-</button>
-
+<button class="aba ativa" onclick="trocarAba('scripts', event)">📋 Scripts de Atendimento</button>
+<button class="aba" onclick="trocarAba('os', event)">Ordens de Serviço</button>
+<button class="aba" onclick="trocarAba('rota', event)">Rotas Down</button>
+<button class="aba" onclick="trocarAba('transferencia', event)">Transferência de Endereço</button>
 </div>
 
 <!-- O.S -->
-
 <div id="paginaOS">
-
 <div class="container">
 
 <div class="card">
-
 <h2 id="tituloOS">Nova O.S.</h2>
 
 <div class="subcard">
-
-<h3 class="subtitulo">
-📋 Dados da O.S.
-</h3>
-
-<div class="campo">
-<label>Problema do Cliente</label>
-<input type="text" id="problema">
-</div>
-
-<div class="campo">
-<label>Disp.</label>
-<input type="text" id="disp">
-</div>
-
-<div class="campo">
-<label>Ref.</label>
-<input type="text" id="ref">
-</div>
-
-<div class="campo">
-<label>Última O.S.</label>
-<input type="text" id="ultima">
-</div>
-
-<div class="campo">
-<label>Contato WhatsApp</label>
-<input type="text" id="whatsapp">
-</div>
-
+<h3 class="subtitulo">📋 Dados da O.S.</h3>
+<div id="camposOS"></div>
 </div>
 
 <div class="subcard">
-
-<h3 class="subtitulo subtitulo-roxo">
-📢 Dados do Chamado
-</h3>
-
-<div class="campo">
-<label>ID Contrato</label>
-<input type="text" id="contrato">
+<h3 class="subtitulo subtitulo-roxo">📢 Dados do Chamado</h3>
+<div class="campo"><label>ID Contrato</label><input type="text" id="contrato"></div>
+<div class="campo"><label>Código Problema</label><input type="text" id="codigoProblema"></div>
+<div class="campo"><label>POP / Bairro</label><input type="text" id="pop"></div>
 </div>
 
-<div class="campo">
-<label>Código Problema</label>
-<input type="text" id="codigoProblema">
-</div>
-
-<div class="campo">
-<label>POP / Bairro</label>
-<input type="text" id="pop">
-</div>
-
-</div>
-
-<button class="salvar" onclick="salvarOS()">
-Salvar
-</button>
-
-<button class="limpar" onclick="limparOS()">
-Limpar
-</button>
-
-<button class="limpar" id="btnCancelarOS" onclick="cancelarEdicaoOS()" style="display:none;">
-Cancelar Edição
-</button>
-
+<button class="salvar" onclick="salvar('os')">Salvar</button>
+<button class="limpar" onclick="limpar('os')">Limpar</button>
+<button class="limpar" id="btnCancelarOS" onclick="cancelarEdicao('os')" style="display:none;">Cancelar Edição</button>
 </div>
 
 <div class="card">
-
 <h2>Fila de O.S.</h2>
-
 <div class="contador">
-
-<div class="contador-info" id="contadorOS">
-
-<span>🟡 Pendentes: 0</span>
-<span>🟢 Lançadas: 0</span>
-
+<div class="contador-info" id="contadorOS"><span>🟡 Pendentes: 0</span><span>🟢 Lançadas: 0</span></div>
+<button class="btn-limpar-mini" onclick="limparLancadas('os')" title="Limpar lançadas">🧹</button>
 </div>
-
-<button
-class="btn-limpar-mini"
-onclick="limparLancadasOS()"
-title="Limpar lançadas">
-🧹
-</button>
-
-</div>
-
-<div class="campo">
-
-<input
-type="text"
-id="pesquisaOS"
-placeholder="Pesquisar por ID ou texto..."
-onkeyup="renderizarOS()">
-
-</div>
-
+<div class="campo"><input type="text" id="pesquisaOS" placeholder="Pesquisar por ID ou texto..." onkeyup="renderizar('os')"></div>
 <div id="listaOS"></div>
-
 </div>
 
 </div>
-
 </div>
 
 <!-- ROTAS -->
-
 <div id="paginaRota" style="display:none;">
-
 <div class="container">
 
 <div class="card">
-
 <h2 id="tituloRota">Nova Rota Down</h2>
-
-<div class="campo">
-<label>Cidade</label>
-<input type="text" id="cidade">
-</div>
-
-<div class="campo">
-<label>Nome da Rua</label>
-<input type="text" id="rua">
-</div>
-
-<div class="campo">
-<label>Bairro</label>
-<input type="text" id="bairro">
-</div>
-
-<div class="campo">
-<label>VLAN</label>
-<input type="text" id="vlan">
-</div>
-
-<div class="campo">
-<label>Hora da Queda</label>
-<input type="text" id="queda">
-</div>
-
-<div class="campo">
-<label>Cliente ID</label>
-<input type="text" id="clienteid">
-</div>
-
-<div class="campo">
-
-<label>Tipo de Cliente</label>
-
-<div class="radio-group">
-
-<label>
-<input type="radio" name="tipoCliente" value="LOS" checked>
-LOS
-</label>
-
-<label>
-<input type="radio" name="tipoCliente" value="UTP">
-UTP
-</label>
-
-</div>
-
-</div>
-
-<button class="salvar" onclick="salvarRota()">
-Salvar
-</button>
-
-<button class="limpar" onclick="limparRota()">
-Limpar
-</button>
-
-<button class="limpar" id="btnCancelarRota" onclick="cancelarEdicaoRota()" style="display:none;">
-Cancelar Edição
-</button>
-
+<div id="camposRota"></div>
+<button class="salvar" onclick="salvar('rota')">Salvar</button>
+<button class="limpar" onclick="limpar('rota')">Limpar</button>
+<button class="limpar" id="btnCancelarRota" onclick="cancelarEdicao('rota')" style="display:none;">Cancelar Edição</button>
 </div>
 
 <div class="card">
-
 <h2>Fila de Rotas</h2>
-
 <div class="contador">
-
-<div class="contador-info" id="contadorRotas">
-
-<span>🟡 Pendentes: 0</span>
-<span>🟢 Lançadas: 0</span>
-
+<div class="contador-info" id="contadorRotas"><span>🟡 Pendentes: 0</span><span>🟢 Lançadas: 0</span></div>
+<button class="btn-limpar-mini" onclick="limparLancadas('rota')" title="Limpar lançadas">🧹</button>
 </div>
-
-<button
-class="btn-limpar-mini"
-onclick="limparLancadasRotas()"
-title="Limpar lançadas">
-🧹
-</button>
-
-</div>
-
 <div id="listaRotas"></div>
-
 </div>
 
 </div>
-
 </div>
 
 <!-- TRANSFERÊNCIA -->
-
 <div id="paginaTransferencia" style="display:none;">
-
 <div class="container">
 
 <div class="card">
-
 <h2 id="tituloTransferencia">Nova Transferência</h2>
-
-<div class="campo">
-<label>ID Contrato</label>
-<input type="text" id="tContrato">
-</div>
-
-<div class="campo">
-<label>Tipo</label>
-
-<div class="radio-group">
-
-<label>
-<input type="radio" name="tipoTransferencia" value="FTTH" checked>
-FTTH
-</label>
-
-<label>
-<input type="radio" name="tipoTransferencia" value="UTP">
-UTP
-</label>
-
-</div>
-
-</div>
-
-<div class="campo">
-<label>Endereço Antigo</label>
-<input type="text" id="tEnderecoAntigo">
-</div>
-
-<div class="campo">
-<label>Endereço Novo</label>
-<input type="text" id="tEnderecoNovo">
-</div>
-
-<div class="campo">
-<label>Data</label>
-<input type="text" id="tData">
-</div>
-
-<div class="campo">
-
-<label>Período</label>
-
-<div class="radio-group">
-<label><input type="radio" name="tPeriodo" value="INTEGRAL" checked> INTEGRAL</label>
-<label><input type="radio" name="tPeriodo" value="MANHÃ"> MANHÃ</label>
-<label><input type="radio" name="tPeriodo" value="TARDE"> TARDE</label>
-</div>
-
-</div>
-
-<div class="campo">
-
-<label>Cabo Reaproveitado</label>
-
-<div class="radio-group">
-<label><input type="radio" name="tCabo" value="SIM"> SIM</label>
-<label><input type="radio" name="tCabo" value="NÃO" checked> NÃO</label>
-</div>
-
-</div>
-
-<div class="campo">
-
-<label>Já Possui ONU</label>
-
-<div class="radio-group">
-<label><input type="radio" name="tONU" value="SIM"> SIM</label>
-<label><input type="radio" name="tONU" value="NÃO" checked> NÃO</label>
-</div>
-
-</div>
-
-<div class="campo">
-
-<label>Valor a ser Pago</label>
-
-<div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap;">
-
-<input
-type="text"
-id="tValor"
-placeholder="R$"
-style="width:150px;">
-
-<label>
-<input type="radio" name="tPagamento" value="PIX" checked>
-PIX
-</label>
-
-<label>
-<input type="radio" name="tPagamento" value="À VISTA">
-À VISTA
-</label>
-
-<label>
-<input type="radio" name="tPagamento" value="CARTÃO">
-CARTÃO
-</label>
-
-</div>
-
-</div>
-
-<button class="salvar" onclick="salvarTransferencia()">
-Salvar
-</button>
-
-<button class="limpar" onclick="limparTransferencia()">
-Limpar
-</button>
-
-<button class="limpar" id="btnCancelarTransferencia" onclick="cancelarEdicaoTransferencia()" style="display:none;">
-Cancelar Edição
-</button>
-
+<div class="campo"><label>ID Contrato</label><input type="text" id="tContrato"></div>
+<div id="camposTransferencia"></div>
+<button class="salvar" onclick="salvar('transferencia')">Salvar</button>
+<button class="limpar" onclick="limpar('transferencia')">Limpar</button>
+<button class="limpar" id="btnCancelarTransferencia" onclick="cancelarEdicao('transferencia')" style="display:none;">Cancelar Edição</button>
 </div>
 
 <div class="card">
-
 <h2>Transferências</h2>
-
 <div class="contador">
-
-<div class="contador-info" id="contadorTransferencias">
-
-<span>🟡 Pendentes: 0</span>
-<span>🟢 Lançadas: 0</span>
-
+<div class="contador-info" id="contadorTransferencias"><span>🟡 Pendentes: 0</span><span>🟢 Lançadas: 0</span></div>
+<button class="btn-limpar-mini" onclick="limparLancadas('transferencia')" title="Limpar lançadas">🧹</button>
 </div>
-
-<button
-class="btn-limpar-mini"
-onclick="limparLancadasTransferencias()"
-title="Limpar lançadas">
-🧹
-</button>
-
-</div>
-
 <div id="listaTransferencias"></div>
-
 </div>
 
 </div>
-
 </div>
 
 <!-- PERSONALIZAÇÃO -->
-
-<div id="modalPersonalizacao" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; justify-content:center; align-items:center;">
-
-<div class="card" style="max-width:500px; width:90%; max-height:90vh; overflow-y:auto;">
-
+<div id="modalPersonalizacao" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:520px;width:92%;max-height:90vh;overflow-y:auto;">
 <h2>🎨 Personalização</h2>
+<p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Escolha uma cor pronta ou digite o código da cor que quiser (ex.: #B027F5). Você vê o resultado na hora.</p>
+<div id="listaCores"></div>
+<div class="acoes">
+<button class="salvar" onclick="salvarPersonalizacao()">💾 Salvar</button>
+<button class="btn-excluir" onclick="restaurarCoresPadrao()">↺ Restaurar padrão</button>
+<button class="limpar" style="margin-left:0;" onclick="fecharPersonalizacao()">✖ Fechar</button>
+</div>
+</div>
+</div>
 
-<div class="campo">
+<!-- MODELOS DE TEXTO -->
+<div id="modalModelo" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:640px;width:92%;max-height:90vh;overflow-y:auto;">
+<h2>📝 Modelos de texto</h2>
+<p style="margin:10px 0 15px;font-size:14px;opacity:.8;">Monte os campos do jeito que você usa. O texto copiado segue exatamente essa ordem.</p>
 
-<label>Cor de Destaque</label>
+<div class="abas-scripts" id="abasModelo"></div>
 
-<div class="color-picker">
+<label style="display:flex;align-items:center;gap:8px;font-weight:normal;margin-bottom:15px;">
+<input type="checkbox" id="chkMaiusculas" style="width:auto;" onchange="rascunhos[abaModelo].maiusculas=this.checked; atualizarPreviaModelo()">
+Escrever os nomes dos campos em MAIÚSCULAS no texto
+</label>
 
-<button class="color-option" onclick="setCorDestaque('#2563eb')" style="background:#2563eb;"></button>
+<div id="editorModelo"></div>
 
-<button class="color-option" onclick="setCorDestaque('#dc2626')" style="background:#dc2626;"></button>
+<div class="acoes" style="margin-top:0;">
+<button class="btn-secundario" onclick="adicionarCampoModelo('texto')">➕ Campo de texto</button>
+<button class="btn-secundario" onclick="adicionarCampoModelo('opcoes')">➕ Opções de marcar</button>
+<button class="btn-secundario" onclick="adicionarCampoModelo('fixo')">➕ Texto fixo</button>
+</div>
 
-<button class="color-option" onclick="setCorDestaque('#16a34a')" style="background:#16a34a;"></button>
+<div class="divider"></div>
 
-<button class="color-option" onclick="setCorDestaque('#9333ea')" style="background:#9333ea;"></button>
+<label>Prévia</label>
+<textarea id="previaModelo" readonly style="height:170px;"></textarea>
 
-<button class="color-option" onclick="setCorDestaque('#f59e0b')" style="background:#f59e0b;"></button>
-
-<button class="color-option" onclick="setCorDestaque('#0891b2')" style="background:#0891b2;"></button>
-
-<input type="color" id="corDestaqueCustom" value="#2563eb" onchange="setCorDestaque(this.value)">
-
+<div class="acoes">
+<button class="salvar" onclick="salvarModelos()">💾 Salvar modelos</button>
+<button class="btn-excluir" onclick="restaurarModeloPadrao()">↺ Restaurar padrão desta aba</button>
+<button class="limpar" style="margin-left:0;" onclick="fecharModelos()">✖ Fechar</button>
 </div>
 
 </div>
-
-<div class="campo">
-
-<label>Cor de Fundo dos Cards</label>
-
-<div class="color-picker">
-
-<button class="color-option" onclick="setCorFundo('#151515')" style="background:#151515; border:1px solid #333;"></button>
-
-<button class="color-option" onclick="setCorFundo('#1a1a2e')" style="background:#1a1a2e;"></button>
-
-<button class="color-option" onclick="setCorFundo('#16213e')" style="background:#16213e;"></button>
-
-<button class="color-option" onclick="setCorFundo('#0f0f23')" style="background:#0f0f23;"></button>
-
-<input type="color" id="corFundoCustom" value="#151515" onchange="setCorFundo(this.value)">
-
-</div>
-
-</div>
-
-<button class="salvar" onclick="salvarPersonalizacao()">
-💾 Salvar Personalização
-</button>
-
-<button class="limpar" onclick="fecharPersonalizacao()">
-✖ Fechar
-</button>
-
-</div>
-
 </div>
 
 <!-- SCRIPTS DE ATENDIMENTO -->
-
 <div id="paginaScripts" style="display:none;">
 
 <div class="card">
-
 <h2>📋 Scripts de Atendimento</h2>
-
-<div class="campo">
-
-<input
-type="text"
-id="pesquisaScripts"
-class="input-pesquisa"
-placeholder="🔍 Pesquisar scripts..."
-onkeyup="filtrarScripts()">
-
-</div>
-
-<div class="campo" id="seletorPeriodo" style="display:none;">
-
+<div class="campo"><input type="text" id="pesquisaScripts" class="input-pesquisa" placeholder="🔍 Pesquisar scripts..." onkeyup="renderizarScripts()"></div>
+<div class="campo" id="seletorPeriodo">
 <div class="periodo-selector">
-
-<label class="periodo-label">
-<input type="radio" name="periodoDia" value="dia" checked onchange="mudarPeriodo(this.value)">
-<span>🌅 Dia</span>
-</label>
-
-<label class="periodo-label">
-<input type="radio" name="periodoDia" value="tarde" onchange="mudarPeriodo(this.value)">
-<span>🌤️ Tarde</span>
-</label>
-
-<label class="periodo-label">
-<input type="radio" name="periodoDia" value="noite" onchange="mudarPeriodo(this.value)">
-<span>🌙 Noite</span>
-</label>
-
+<label class="periodo-label"><input type="radio" name="periodoDia" value="dia" checked onchange="mudarPeriodo(this.value)"><span>🌅 Dia</span></label>
+<label class="periodo-label"><input type="radio" name="periodoDia" value="tarde" onchange="mudarPeriodo(this.value)"><span>🌤️ Tarde</span></label>
+<label class="periodo-label"><input type="radio" name="periodoDia" value="noite" onchange="mudarPeriodo(this.value)"><span>🌙 Noite</span></label>
 </div>
-
 </div>
-
-<div class="abas-scripts" id="abasScripts">
-
-</div>
-
+<div class="abas-scripts" id="abasScripts"></div>
 <div id="listaScripts"></div>
-
 </div>
 
 <div class="card gerenciamento-scripts">
-
 <div class="gerenciamento-header">
 <h2>✏️ Gerenciar</h2>
-
 <div class="abas-gerenciamento">
-<button class="aba-gerenciamento ativa" onclick="mostrarGerenciamento('scripts')" id="btnGerenciarScripts">
-📝 Scripts
-</button>
-<button class="aba-gerenciamento" onclick="mostrarGerenciamento('categorias')" id="btnGerenciarCategorias">
-📁 Categorias
-</button>
+<button class="aba-gerenciamento ativa" onclick="mostrarGerenciamento('scripts')" id="btnGerenciarScripts">📝 Scripts</button>
+<button class="aba-gerenciamento" onclick="mostrarGerenciamento('categorias')" id="btnGerenciarCategorias">📁 Categorias</button>
 </div>
 </div>
 
 <div id="gerenciarScripts" class="conteudo-gerenciamento">
-
-<div class="campo">
-
-<label>Categoria</label>
-
-<select id="novaCategoriaScript" class="input-select">
-
-</select>
-
-</div>
-
-<div class="campo">
-
-<label>Texto do Script</label>
-
-<textarea id="novoScriptTexto" class="input-textarea" rows="4" placeholder="Digite o texto do script aqui... (use PERIODO para saudações dinâmicas)"></textarea>
-
-</div>
-
-<button class="btn-primario" onclick="adicionarScript()">
-➕ Adicionar Script
-</button>
-
+<div class="campo"><label>Categoria</label><select id="novaCategoriaScript" class="input-select"></select></div>
+<div class="campo"><label>Texto do Script</label><textarea id="novoScriptTexto" class="input-textarea" rows="4" placeholder="Digite o texto do script aqui... (use PERIODO para saudações dinâmicas)"></textarea></div>
+<button class="btn-primario" id="btnAddScript" onclick="adicionarScript()">➕ Adicionar Script</button>
 </div>
 
 <div id="gerenciarCategorias" class="conteudo-gerenciamento" style="display:none;">
-
-<div class="campo">
-
-<label>Nome da Categoria</label>
-
-<input type="text" id="novaCategoriaNome" class="input-text" placeholder="Ex: Suporte Técnico">
-
-</div>
-
-<div class="campo">
-
-<label>Ícone (emoji)</label>
-
-<input type="text" id="novaCategoriaIcone" class="input-text" placeholder="Ex: 🔧" maxlength="2">
-
-</div>
-
-<button class="btn-primario" onclick="adicionarCategoria()">
-➕ Adicionar Categoria
-</button>
-
+<div class="campo"><label>Nome da Categoria</label><input type="text" id="novaCategoriaNome" class="input-text" placeholder="Ex: Suporte Técnico"></div>
+<div class="campo"><label>Ícone (emoji)</label><input type="text" id="novaCategoriaIcone" class="input-text" placeholder="Ex: 🔧" maxlength="2"></div>
+<button class="btn-primario" id="btnAddCategoria" onclick="adicionarCategoria()">➕ Adicionar Categoria</button>
 <div class="divider"></div>
-
 <div class="campo">
-
 <label>Editar Categoria</label>
-
 <div class="input-group">
-<select id="editarCategoriaSelect" class="input-select">
-<option value="">Selecione uma categoria...</option>
-</select>
-<button class="btn-secundario" onclick="carregarCategoriaParaEdicao()">
-✏️ Editar
-</button>
+<select id="editarCategoriaSelect" class="input-select"><option value="">Selecione uma categoria...</option></select>
+<button class="btn-secundario" onclick="carregarCategoriaParaEdicao()">✏️ Editar</button>
 </div>
 </div>
-
 <div class="campo">
-
 <label>Excluir Categoria</label>
-
 <div class="input-group">
-<select id="excluirCategoriaSelect" class="input-select">
-<option value="">Selecione uma categoria...</option>
-</select>
-<button class="btn-danger" onclick="excluirCategoriaSelecionada()">
-🗑 Excluir
-</button>
+<select id="excluirCategoriaSelect" class="input-select"><option value="">Selecione uma categoria...</option></select>
+<button class="btn-danger" onclick="excluirCategoriaSelecionada()">🗑 Excluir</button>
+</div>
+</div>
 </div>
 </div>
 
 </div>
-
-</div>
-
 </div>
 
 <script>
+const $ = id => document.getElementById(id);
+const val = id => $(id).value;
+const radio = nome => document.querySelector(`input[name="${nome}"]:checked`).value;
+const setRadio = (nome, v) => { const r = document.querySelector(`input[name="${nome}"][value="${v}"]`); if(r) r.checked = true; };
+const salvarLS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const escaparHTML = t => String(t ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-let ordens = [];
-let rotas = [];
-let transferencias = [];
-
-let editandoOS = null;
-let editandoRota = null;
-let editandoTransferencia = null;
-
+let ordens = [], rotas = [], transferencias = [];
+let editandoOS = null, editandoRota = null, editandoTransferencia = null;
 let categoriaScriptAtual = "saudacao";
-
 let periodoDia = "dia";
-
-let personalizacao = {
-    corDestaque: "#2563eb",
-    corFundo: "#151515"
-};
-
-let editandoScript = null;
-
-let editandoCategoria = null;
+let personalizacao = {};
+let editandoScript = null, editandoCategoria = null;
 
 let categoriasScripts = [
 {id:"saudacao", nome:"Saudação", icone:"👋"},
@@ -1491,1509 +417,946 @@ fidelidade: [
 
 };
 
-function detectarPeriodoAutomatico(){
+/* ===== UTILIDADES COMUNS ===== */
 
-const hora = new Date().getHours();
-
-if(hora >= 5 && hora < 12){
-    return "dia";
-}else if(hora >= 12 && hora < 18){
-    return "tarde";
-}else{
-    return "noite";
-}
-
-}
-
-/* FUNÇÕES PERSONALIZAÇÃO */
-
-function abrirPersonalizacao(){
-
-document.getElementById("corDestaqueCustom").value = personalizacao.corDestaque;
-document.getElementById("corFundoCustom").value = personalizacao.corFundo;
-
-document.getElementById("modalPersonalizacao").style.display = "flex";
-
-}
-
-function fecharPersonalizacao(){
-
-document.getElementById("modalPersonalizacao").style.display = "none";
-
-}
-
-function setCorDestaque(cor){
-
-personalizacao.corDestaque = cor;
-aplicarPersonalizacao();
-
-}
-
-function setCorFundo(cor){
-
-personalizacao.corFundo = cor;
-aplicarPersonalizacao();
-
-}
-
-function salvarPersonalizacao(){
-
-localStorage.setItem("personalizacao", JSON.stringify(personalizacao));
-
-alert("Personalização salva!");
-fecharPersonalizacao();
-
-}
-
-function aplicarPersonalizacao(){
-
-document.documentElement.style.setProperty("--cor-destaque", personalizacao.corDestaque);
-document.documentElement.style.setProperty("--cor-fundo", personalizacao.corFundo);
-
-}
-
-/* CONFIG */
-
-function abrirConfig(){
-
-const menu = document.getElementById("menuConfig");
-
-menu.style.display =
-menu.style.display === "block"
-? "none"
-: "block";
-
-}
-
-function trocarTema(){
-
-document.body.classList.toggle("light-mode");
-
-if(document.body.classList.contains("light-mode")){
-    localStorage.setItem("tema","light");
-}else{
-    localStorage.setItem("tema","dark");
-}
-
-}
-
-const temaSalvo = localStorage.getItem("tema");
-
-if(temaSalvo === "light"){
-    document.body.classList.add("light-mode");
-}
-
-/* ABAS */
-
-function trocarAba(tipo, event){
-
-document.getElementById("paginaOS").style.display =
-tipo === "os" ? "block" : "none";
-
-document.getElementById("paginaRota").style.display =
-tipo === "rota" ? "block" : "none";
-
-document.getElementById("paginaTransferencia").style.display =
-tipo === "transferencia" ? "block" : "none";
-
-document.getElementById("paginaScripts").style.display =
-tipo === "scripts" ? "block" : "none";
-
-document.querySelectorAll(".aba").forEach(btn=>{
-    btn.classList.remove("ativa");
-});
-
-event.target.classList.add("ativa");
-
-}
-
-trocarAba('scripts', {target: document.querySelector('.aba.ativa')});
-
-setTimeout(()=>{
-    const seletor = document.getElementById("seletorPeriodo");
-    if(seletor) seletor.style.display = "block";
-    inicializarPeriodoAutomatico();
-}, 100);
-
-/* O.S */
-
-function gerarTextoOS(os){
-
-return `Problema do Cliente: ${os.problema}
-Disp.: ${os.disp}
-Ref.: ${os.ref}
-Última O.S.: ${os.ultima}
-Contato WhatsApp: ${os.whatsapp}`;
-
-}
-
-function gerarAvisoDiscord(os){
-
-return `${os.contrato} - ${os.codigoProblema} - ${os.pop}`;
-
-}
-
-function salvarOS(){
-
-const problema = document.getElementById("problema");
-const disp = document.getElementById("disp");
-const ref = document.getElementById("ref");
-const ultima = document.getElementById("ultima");
-const whatsapp = document.getElementById("whatsapp");
-const contrato = document.getElementById("contrato");
-const codigoProblema = document.getElementById("codigoProblema");
-const pop = document.getElementById("pop");
-
-if(editandoOS){
-
-ordens = ordens.map(os=>{
-    if(os.id === editandoOS){
-        os.problema = problema.value;
-        os.disp = disp.value;
-        os.ref = ref.value;
-        os.ultima = ultima.value;
-        os.whatsapp = whatsapp.value;
-        os.contrato = contrato.value;
-        os.codigoProblema = codigoProblema.value;
-        os.pop = pop.value.toUpperCase();
-    }
-    return os;
-});
-
-localStorage.setItem("ordens", JSON.stringify(ordens));
-
-renderizarOS();
-
-limparOS();
-
-return;
-}
-
-const nova = {
-
-id:Date.now(),
-
-problema:problema.value,
-disp:disp.value,
-ref:ref.value,
-ultima:ultima.value,
-whatsapp:whatsapp.value,
-
-contrato:contrato.value,
-codigoProblema:codigoProblema.value,
-pop:pop.value.toUpperCase(),
-
-status:"PENDENTE"
-
-};
-
-ordens.unshift(nova);
-
-localStorage.setItem("ordens", JSON.stringify(ordens));
-
-renderizarOS();
-
-limparOS();
-
-}
-
-function limparOS(){
-
-document.getElementById("problema").value="";
-document.getElementById("disp").value="";
-document.getElementById("ref").value="";
-document.getElementById("ultima").value="";
-document.getElementById("whatsapp").value="";
-document.getElementById("contrato").value="";
-document.getElementById("codigoProblema").value="";
-document.getElementById("pop").value="";
-
-cancelarEdicaoOS();
-
-}
-
-function editarOS(id){
-
-const os = ordens.find(o=>o.id === id);
-
-if(!os) return;
-
-document.getElementById("problema").value = os.problema || "";
-document.getElementById("disp").value = os.disp || "";
-document.getElementById("ref").value = os.ref || "";
-document.getElementById("ultima").value = os.ultima || "";
-document.getElementById("whatsapp").value = os.whatsapp || "";
-document.getElementById("contrato").value = os.contrato || "";
-document.getElementById("codigoProblema").value = os.codigoProblema || "";
-document.getElementById("pop").value = os.pop || "";
-
-editandoOS = id;
-
-document.getElementById("tituloOS").textContent = "Editar O.S.";
-document.getElementById("btnCancelarOS").style.display = "inline-block";
-
-window.scrollTo({top:0, behavior:'smooth'});
-
-}
-
-function cancelarEdicaoOS(){
-
-editandoOS = null;
-
-document.getElementById("tituloOS").textContent = "Nova O.S.";
-document.getElementById("btnCancelarOS").style.display = "none";
-
-limparOS();
-
-}
-
-function alterarStatusOS(id, status){
-
-ordens = ordens.map(os=>{
-
-if(os.id === id){
-    os.status = status;
-}
-
-return os;
-
-});
-
-ordens.sort((a,b)=>{
-
-if(a.status === "PENDENTE" && b.status === "LANÇADA"){
-    return -1;
-}
-
-if(a.status === "LANÇADA" && b.status === "PENDENTE"){
-    return 1;
-}
-
-return b.id - a.id;
-
-});
-
-localStorage.setItem("ordens", JSON.stringify(ordens));
-
-renderizarOS();
-
-}
-
-function limparLancadasOS(){
-
-const confirmar = confirm(
-"Deseja remover todas as O.S. lançadas?"
-);
-
-if(!confirmar){
-    return;
-}
-
-ordens = ordens.filter(os =>
-os.status !== "LANÇADA"
-);
-
-localStorage.setItem("ordens", JSON.stringify(ordens));
-
-renderizarOS();
-
-}
-
-function renderizarOS(){
-
-const listaOS = document.getElementById("listaOS");
-
-listaOS.innerHTML="";
-
-const pesquisa = document
-.getElementById("pesquisaOS")
-.value
-.toString()
-.toLowerCase()
-.trim();
-
-let pendentes = 0;
-let lancadas = 0;
-
-ordens
-.filter(os => {
-
-const problema = (os.problema || "").toLowerCase();
-const pop = (os.pop || "").toLowerCase();
-const contrato = String(os.contrato || "").toLowerCase();
-const ref = (os.ref || "").toLowerCase();
-
-const somenteNumero = /^\d+$/.test(pesquisa);
-
-if(somenteNumero){
-
-return contrato === pesquisa;
-
-}
-
-return (
-problema.includes(pesquisa) ||
-pop.includes(pesquisa) ||
-ref.includes(pesquisa)
-);
-
-})
-
-.forEach(os=>{
-
-if(os.status === "PENDENTE"){
-    pendentes++;
-}
-
-if(os.status === "LANÇADA"){
-    lancadas++;
-}
-
-let classeStatus = "";
-
-if(os.status === "PENDENTE"){
-    classeStatus = "status-pendente";
-}
-
-if(os.status === "LANÇADA"){
-    classeStatus = "status-lancada";
-}
-
-listaOS.innerHTML += `
-
-<div class="item ${classeStatus}">
-
-<div class="item-topo">
-
-<div class="info-esquerda">
-
-<div class="badge-id">
-#${os.contrato || "SEM ID"}
-</div>
-
-<div class="status-box">
-
-<input
-type="checkbox"
-${os.status === "PENDENTE" ? "checked" : ""}
-onclick="alterarStatusOS(${os.id}, 'PENDENTE')">
-
-<label>PENDENTE</label>
-
-</div>
-
-<div class="status-box">
-
-<input
-type="checkbox"
-${os.status === "LANÇADA" ? "checked" : ""}
-onclick="alterarStatusOS(${os.id}, 'LANÇADA')">
-
-<label>O.S. LANÇADA</label>
-
-</div>
-
-</div>
-
-</div>
-
-<textarea readonly>${gerarTextoOS(os)}</textarea>
-
-<div class="acoes">
-
-<button class="btn-copiar"
-onclick="copiarTexto(\`${gerarTextoOS(os)}\`)">
-📋 Copiar O.S.
-</button>
-
-<button class="btn-discord"
-onclick="copiarTexto(\`${gerarAvisoDiscord(os)}\`)">
-📢 Copiar Chamado
-</button>
-
-<button class="btn-editar"
-onclick="editarOS(${os.id})">
-✏️ Editar
-</button>
-
-<button class="btn-excluir"
-onclick="excluirOS(${os.id})">
-🗑 Excluir
-</button>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-document.getElementById("contadorOS").innerHTML = `
-
-<span>🟡 Pendentes: ${pendentes}</span>
-<span>🟢 Lançadas: ${lancadas}</span>
-
-`;
-
-}
-
-function excluirOS(id){
-
-ordens = ordens.filter(os=>os.id !== id);
-
-localStorage.setItem("ordens", JSON.stringify(ordens));
-
-renderizarOS();
-
-}
-
-/* ROTAS */
-
-function gerarTextoRota(r){
-
-return `ROTA DOWN
-CIDADE: ${r.cidade}
-NOME DA RUA: ${r.rua}
-BAIRRO: ${r.bairro}
-VLAN: ${r.vlan}
-HORA DA QUEDA: ${r.queda}
-CLIENTE ID: ${r.clienteid}
-${r.tipo}`;
-
-}
-
-function salvarRota(){
-
-const cidade = document.getElementById("cidade");
-const rua = document.getElementById("rua");
-const bairro = document.getElementById("bairro");
-const vlan = document.getElementById("vlan");
-const queda = document.getElementById("queda");
-const clienteid = document.getElementById("clienteid");
-
-if(editandoRota){
-
-rotas = rotas.map(r=>{
-    if(r.id === editandoRota){
-        r.cidade = cidade.value;
-        r.rua = rua.value;
-        r.bairro = bairro.value;
-        r.vlan = vlan.value;
-        r.queda = queda.value;
-        r.clienteid = clienteid.value;
-        r.tipo = document.querySelector('input[name="tipoCliente"]:checked').value;
-    }
-    return r;
-});
-
-localStorage.setItem("rotas", JSON.stringify(rotas));
-
-renderizarRotas();
-
-limparRota();
-
-return;
-}
-
-const nova = {
-
-id:Date.now(),
-
-cidade:cidade.value,
-rua:rua.value,
-bairro:bairro.value,
-vlan:vlan.value,
-queda:queda.value,
-clienteid:clienteid.value,
-
-tipo:document.querySelector('input[name="tipoCliente"]:checked').value,
-
-status:"PENDENTE"
-
-};
-
-rotas.unshift(nova);
-
-localStorage.setItem("rotas", JSON.stringify(rotas));
-
-renderizarRotas();
-
-limparRota();
-
-}
-
-function limparRota(){
-
-document.getElementById("cidade").value="";
-document.getElementById("rua").value="";
-document.getElementById("bairro").value="";
-document.getElementById("vlan").value="";
-document.getElementById("queda").value="";
-document.getElementById("clienteid").value="";
-
-cancelarEdicaoRota();
-
-}
-
-function editarRota(id){
-
-const rota = rotas.find(r=>r.id === id);
-
-if(!rota) return;
-
-document.getElementById("cidade").value = rota.cidade || "";
-document.getElementById("rua").value = rota.rua || "";
-document.getElementById("bairro").value = rota.bairro || "";
-document.getElementById("vlan").value = rota.vlan || "";
-document.getElementById("queda").value = rota.queda || "";
-document.getElementById("clienteid").value = rota.clienteid || "";
-
-const radioTipo = document.querySelector(`input[name="tipoCliente"][value="${rota.tipo}"]`);
-if(radioTipo) radioTipo.checked = true;
-
-editandoRota = id;
-
-document.getElementById("tituloRota").textContent = "Editar Rota Down";
-document.getElementById("btnCancelarRota").style.display = "inline-block";
-
-window.scrollTo({top:0, behavior:'smooth'});
-
-}
-
-function cancelarEdicaoRota(){
-
-editandoRota = null;
-
-document.getElementById("tituloRota").textContent = "Nova Rota Down";
-document.getElementById("btnCancelarRota").style.display = "none";
-
-limparRota();
-
-}
-
-function alterarStatusRota(id, status){
-
-rotas = rotas.map(r=>{
-
-if(r.id === id){
-r.status = status;
-}
-
-return r;
-
-});
-
-rotas.sort((a,b)=>{
-
-if(a.status === "PENDENTE" && b.status === "LANÇADA"){
-    return -1;
-}
-
-if(a.status === "LANÇADA" && b.status === "PENDENTE"){
-    return 1;
-}
-
-return b.id - a.id;
-
-});
-
-localStorage.setItem("rotas", JSON.stringify(rotas));
-
-renderizarRotas();
-
-}
-
-function limparLancadasRotas(){
-
-const confirmar = confirm(
-"Deseja remover todas as rotas lançadas?"
-);
-
-if(!confirmar){
-    return;
-}
-
-rotas = rotas.filter(r =>
-r.status !== "LANÇADA"
-);
-
-localStorage.setItem("rotas", JSON.stringify(rotas));
-
-renderizarRotas();
-
-}
-
-function renderizarRotas(){
-
-const listaRotas = document.getElementById("listaRotas");
-
-listaRotas.innerHTML="";
-
-let pendentes = 0;
-let lancadas = 0;
-
-rotas.forEach(r=>{
-
-if(r.status === "PENDENTE"){
-    pendentes++;
-}
-
-if(r.status === "LANÇADA"){
-    lancadas++;
-}
-
-let classeStatus = "";
-
-if(r.status === "PENDENTE"){
-    classeStatus = "status-pendente";
-}
-
-if(r.status === "LANÇADA"){
-    classeStatus = "status-lancada";
-}
-
-listaRotas.innerHTML += `
-
-<div class="item ${classeStatus}">
-
-<div class="item-topo">
-
-<div class="info-esquerda">
-
-<div class="badge-id">
-#${r.clienteid || "SEM ID"}
-</div>
-
-<div class="status-box">
-
-<input
-type="checkbox"
-${r.status === "PENDENTE" ? "checked" : ""}
-onclick="alterarStatusRota(${r.id}, 'PENDENTE')">
-
-<label>PENDENTE</label>
-
-</div>
-
-<div class="status-box">
-
-<input
-type="checkbox"
-${r.status === "LANÇADA" ? "checked" : ""}
-onclick="alterarStatusRota(${r.id}, 'LANÇADA')">
-
-<label>LANÇADA</label>
-
-</div>
-
-</div>
-
-</div>
-
-<textarea readonly>${gerarTextoRota(r)}</textarea>
-
-<div class="acoes">
-
-<button class="btn-copiar"
-onclick="copiarTexto(\`${gerarTextoRota(r)}\`)">
-📋 Copiar
-</button>
-
-<button class="btn-editar"
-onclick="editarRota(${r.id})">
-✏️ Editar
-</button>
-
-<button class="btn-excluir"
-onclick="excluirRota(${r.id})">
-🗑 Excluir
-</button>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-document.getElementById("contadorRotas").innerHTML = `
-
-<span>🟡 Pendentes: ${pendentes}</span>
-<span>🟢 Lançadas: ${lancadas}</span>
-
-`;
-
-}
-
-function excluirRota(id){
-
-rotas = rotas.filter(r=>r.id !== id);
-
-localStorage.setItem("rotas", JSON.stringify(rotas));
-
-renderizarRotas();
-
-}
-
-/* TRANSFERÊNCIAS */
-
-function gerarTextoTransferencia(t){
-
-return `TRANSFERÊNCIA DE ENDEREÇO -> ${t.tipo}
-ENDEREÇO ANTIGO: ${t.enderecoAntigo}
-ENDEREÇO NOVO: ${t.enderecoNovo}
-DATA: ${t.data}
-PERÍODO: (${t.periodo === "INTEGRAL" ? "X" : " "}) INTEGRAL (${t.periodo === "MANHÃ" ? "X" : " "}) MANHÃ (${t.periodo === "TARDE" ? "X" : " "}) TARDE
-CABO REAPROVEITADO: (${t.cabo === "NÃO" ? "X" : " "}) NÃO (${t.cabo === "SIM" ? "X" : " "}) SIM
-JÁ POSSUI ONU (${t.onu === "SIM" ? "X" : " "}) SIM (${t.onu === "NÃO" ? "X" : " "}) NÃO
-VALOR A SER PAGO: R$ ${t.valor} (${t.pagamento === "PIX" ? "X" : " "}) PIX (${t.pagamento === "À VISTA" ? "X" : " "}) A VISTA (${t.pagamento === "CARTÃO" ? "X" : " "}) CARTÃO
-INFORMAÇÕES ADICIONAIS: - Cliente ciente dos valores a serem pagos. - Para a ativação do serviço somente o titular deverá receber a equipe sendo necessário apresentar aos técnicos documento original do RG e CPF do titular. - Para velocidade acima de 100 MB, é necessário possuir equipamentos adequados para fazer teste de velocidade: Ou roteador Ac 2.4/5.8ghz, com Porta Wan 10/100/1000, e Porta Lan 10/100/1000 e ainda celular/tablet/pc/notebook com Wi-Fi 5,8 Ghz.`;
-
-}
-
-function salvarTransferencia(){
-
-if(editandoTransferencia){
-
-transferencias = transferencias.map(t=>{
-    if(t.id === editandoTransferencia){
-        t.contrato = document.getElementById("tContrato").value;
-        t.tipo = document.querySelector('input[name="tipoTransferencia"]:checked').value;
-        t.enderecoAntigo = document.getElementById("tEnderecoAntigo").value;
-        t.enderecoNovo = document.getElementById("tEnderecoNovo").value;
-        t.data = document.getElementById("tData").value;
-        t.periodo = document.querySelector('input[name="tPeriodo"]:checked').value;
-        t.cabo = document.querySelector('input[name="tCabo"]:checked').value;
-        t.onu = document.querySelector('input[name="tONU"]:checked').value;
-        t.valor = document.getElementById("tValor").value;
-        t.pagamento = document.querySelector('input[name="tPagamento"]:checked').value;
-    }
-    return t;
-});
-
-localStorage.setItem(
-"transferencias",
-JSON.stringify(transferencias)
-);
-
-renderizarTransferencias();
-
-limparTransferencia();
-
-return;
-}
-
-const nova = {
-
-id: Date.now(),
-
-contrato: document.getElementById("tContrato").value,
-
-tipo: document.querySelector(
-'input[name="tipoTransferencia"]:checked'
-).value,
-
-enderecoAntigo: document.getElementById("tEnderecoAntigo").value,
-
-enderecoNovo: document.getElementById("tEnderecoNovo").value,
-
-data: document.getElementById("tData").value,
-
-periodo: document.querySelector(
-'input[name="tPeriodo"]:checked'
-).value,
-
-cabo: document.querySelector(
-'input[name="tCabo"]:checked'
-).value,
-
-onu: document.querySelector(
-'input[name="tONU"]:checked'
-).value,
-
-valor: document.getElementById("tValor").value,
-
-pagamento: document.querySelector(
-'input[name="tPagamento"]:checked'
-).value,
-
-status:"PENDENTE"
-
-};
-
-transferencias.unshift(nova);
-
-localStorage.setItem("transferencias", JSON.stringify(transferencias));
-
-renderizarTransferencias();
-
-limparTransferencia();
-
-}
-
-function limparTransferencia(){
-
-document.getElementById("tContrato").value = "";
-document.getElementById("tEnderecoAntigo").value = "";
-document.getElementById("tEnderecoNovo").value = "";
-document.getElementById("tData").value = "";
-document.getElementById("tValor").value = "";
-
-document.querySelector('input[name="tipoTransferencia"][value="FTTH"]').checked = true;
-
-document.querySelector('input[name="tPeriodo"][value="INTEGRAL"]').checked = true;
-
-document.querySelector('input[name="tCabo"][value="NÃO"]').checked = true;
-
-document.querySelector('input[name="tONU"][value="NÃO"]').checked = true;
-
-document.querySelector('input[name="tPagamento"][value="PIX"]').checked = true;
-
-cancelarEdicaoTransferencia();
-
-}
-
-function editarTransferencia(id){
-
-const transferencia = transferencias.find(t=>t.id === id);
-
-if(!transferencia) return;
-
-document.getElementById("tContrato").value = transferencia.contrato || "";
-document.getElementById("tEnderecoAntigo").value = transferencia.enderecoAntigo || "";
-document.getElementById("tEnderecoNovo").value = transferencia.enderecoNovo || "";
-document.getElementById("tData").value = transferencia.data || "";
-document.getElementById("tValor").value = transferencia.valor || "";
-
-const radioTipo = document.querySelector(`input[name="tipoTransferencia"][value="${transferencia.tipo}"]`);
-if(radioTipo) radioTipo.checked = true;
-
-const radioPeriodo = document.querySelector(`input[name="tPeriodo"][value="${transferencia.periodo}"]`);
-if(radioPeriodo) radioPeriodo.checked = true;
-
-const radioCabo = document.querySelector(`input[name="tCabo"][value="${transferencia.cabo}"]`);
-if(radioCabo) radioCabo.checked = true;
-
-const radioONU = document.querySelector(`input[name="tONU"][value="${transferencia.onu}"]`);
-if(radioONU) radioONU.checked = true;
-
-const radioPagamento = document.querySelector(`input[name="tPagamento"][value="${transferencia.pagamento}"]`);
-if(radioPagamento) radioPagamento.checked = true;
-
-editandoTransferencia = id;
-
-document.getElementById("tituloTransferencia").textContent = "Editar Transferência";
-document.getElementById("btnCancelarTransferencia").style.display = "inline-block";
-
-window.scrollTo({top:0, behavior:'smooth'});
-
-}
-
-function cancelarEdicaoTransferencia(){
-
-editandoTransferencia = null;
-
-document.getElementById("tituloTransferencia").textContent = "Nova Transferência";
-document.getElementById("btnCancelarTransferencia").style.display = "none";
-
-limparTransferencia();
-
-}
-
-function alterarStatusTransferencia(id, status){
-
-transferencias = transferencias.map(t=>{
-
-if(t.id === id){
-t.status = status;
-}
-
-return t;
-
-});
-
-transferencias.sort((a,b)=>{
-
-if(a.status === "PENDENTE" && b.status === "LANÇADA"){
-    return -1;
-}
-
-if(a.status === "LANÇADA" && b.status === "PENDENTE"){
-    return 1;
-}
-
-return b.id - a.id;
-
-});
-
-localStorage.setItem(
-"transferencias",
-JSON.stringify(transferencias)
-);
-
-renderizarTransferencias();
-
+function ordenar(arr){
+    arr.sort((a,b)=> a.status === b.status ? b.id - a.id : (a.status === "PENDENTE" ? -1 : 1));
 }
-
-function limparLancadasTransferencias(){
-
-const confirmar = confirm(
-"Deseja remover todas as transferências lançadas?"
-);
-
-if(!confirmar){
-    return;
-}
-
-transferencias = transferencias.filter(t =>
-t.status !== "LANÇADA"
-);
-
-localStorage.setItem("transferencias", JSON.stringify(transferencias));
-
-renderizarTransferencias();
-
-}
-
-function renderizarTransferencias(){
-
-const lista = document.getElementById("listaTransferencias");
-
-if(!lista) return;
-
-lista.innerHTML = "";
-
-let pendentes = 0;
-let lancadas = 0;
-
-transferencias.forEach(t => {
-
-if(t.status === "PENDENTE"){
-    pendentes++;
-}
-
-if(t.status === "LANÇADA"){
-    lancadas++;
-}
-
-let classeStatus = "";
-
-if(t.status === "PENDENTE"){
-    classeStatus = "status-pendente";
-}
-
-if(t.status === "LANÇADA"){
-    classeStatus = "status-lancada";
-}
-
-lista.innerHTML += `
-
-<div class="item ${classeStatus}">
-
-<div class="item-topo">
-
-<div class="info-esquerda">
-
-<div class="badge-id">
-#${t.contrato || "SEM ID"}
-</div>
-
-<div class="status-box">
-
-<input
-type="checkbox"
-${t.status === "PENDENTE" ? "checked" : ""}
-onclick="alterarStatusTransferencia(${t.id}, 'PENDENTE')">
-
-<label>PENDENTE</label>
-
-</div>
-
-<div class="status-box">
-
-<input
-type="checkbox"
-${t.status === "LANÇADA" ? "checked" : ""}
-onclick="alterarStatusTransferencia(${t.id}, 'LANÇADA')">
-
-<label>LANÇADA</label>
-
-</div>
-
-</div>
-
-</div>
-
-<textarea readonly>${gerarTextoTransferencia(t)}</textarea>
-
-<div class="acoes">
-
-<button class="btn-copiar"
-onclick="copiarTexto(\`${gerarTextoTransferencia(t)}\`)">
-📋 Copiar
-</button>
-
-<button class="btn-editar"
-onclick="editarTransferencia(${t.id})">
-✏️ Editar
-</button>
-
-<button class="btn-excluir"
-onclick="excluirTransferencia(${t.id})">
-🗑 Excluir
-</button>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-document.getElementById("contadorTransferencias").innerHTML = `
-
-<span>🟡 Pendentes: ${pendentes}</span>
-<span>🟢 Lançadas: ${lancadas}</span>
-
-`;
-
-}
-
-function excluirTransferencia(id){
-
-transferencias = transferencias.filter(
-t => t.id !== id
-);
-
-localStorage.setItem("transferencias", JSON.stringify(transferencias));
-
-renderizarTransferencias();
 
+function contar(arr, idContador){
+    const p = arr.filter(x => x.status === "PENDENTE").length;
+    const l = arr.filter(x => x.status === "LANÇADA").length;
+    $(idContador).innerHTML = `<span>🟡 Pendentes: ${p}</span><span>🟢 Lançadas: ${l}</span>`;
 }
 
 function copiarTexto(texto){
-
-navigator.clipboard.writeText(texto);
-
-alert("Copiado!");
-
+    navigator.clipboard.writeText(texto);
+    alert("Copiado!");
 }
 
-/* SCRIPTS DE ATENDIMENTO */
+/* ===== PERSONALIZAÇÃO DE CORES ===== */
 
-function trocarCategoriaScript(categoria, event){
+const CORES = [
+    {chave:"corDestaque",  rotulo:"Cor de destaque",    dica:"Botões e abas ativas", padrao:"#2563eb", padraoClaro:"#2563eb",
+     presets:["#2563eb","#dc2626","#16a34a","#9333ea","#f59e0b","#0891b2"]},
+    {chave:"corFundoSite", rotulo:"Fundo do site",      dica:"O fundo atrás de tudo", padrao:"#050505", padraoClaro:"#e5e7eb",
+     presets:["#050505","#0f172a","#1a1033","#0b1f17","#1f1111"]},
+    {chave:"corFundo",     rotulo:"Fundo dos cards",    dica:"Os painéis grandes", padrao:"#151515", padraoClaro:"#ffffff",
+     presets:["#151515","#1a1a2e","#16213e","#0f0f23"]},
+    {chave:"corBloco",     rotulo:"Blocos internos",    dica:"Scripts, formulário da O.S. e áreas de edição", padrao:"#0b0b0b", padraoClaro:"#f3f4f6",
+     presets:["#0b0b0b","#111827","#1e1b2e","#0f1f1a"]},
+    {chave:"corAbas",      rotulo:"Abas e categorias",  dica:"Botões das abas e das categorias de scripts", padrao:"#151515", padraoClaro:"#ffffff",
+     presets:["#151515","#1e293b","#2a1f3d","#1f2937"]}
+];
 
-categoriaScriptAtual = categoria;
+const PADROES = Object.fromEntries(CORES.map(c => [c.chave, c.padrao]));
+const VARS_COR = {corDestaque:"--cor-destaque", corFundoSite:"--cor-site", corFundo:"--cor-fundo", corBloco:"--cor-bloco", corAbas:"--cor-abas"};
+const VARS_TEXTO = {corDestaque:"--texto-destaque", corFundoSite:"--texto-site", corFundo:"--texto-card", corBloco:"--texto-bloco", corAbas:"--texto-abas"};
 
-renderizarAbasScripts();
-renderizarScripts();
+let personalizacaoOriginal = {};
 
+// Aceita "#B027F5", "B027F5" e "#B2F"; devolve "#b027f5" ou null se for inválido
+function normalizarHex(t){
+    t = String(t || "").trim().replace(/^#/, "");
+    if(/^[0-9a-f]{3}$/i.test(t)) t = t.split("").map(c => c + c).join("");
+    return /^[0-9a-f]{6}$/i.test(t) ? "#" + t.toLowerCase() : null;
 }
 
-function filtrarScripts(){
-
-renderizarScripts();
-
+// Escolhe texto claro ou escuro conforme o brilho da cor, para não ficar ilegível
+function textoPara(hex){
+    const n = parseInt(hex.slice(1), 16);
+    const brilho = (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
+    return brilho > 150 ? "#111827" : "#ffffff";
 }
 
-function mostrarGerenciamento(tipo){
-const gerenciarScripts = document.getElementById("gerenciarScripts");
-const gerenciarCategorias = document.getElementById("gerenciarCategorias");
-const btnGerenciarScripts = document.getElementById("btnGerenciarScripts");
-const btnGerenciarCategorias = document.getElementById("btnGerenciarCategorias");
-
-if(tipo === "scripts"){
-    gerenciarScripts.style.display = "block";
-    gerenciarCategorias.style.display = "none";
-    btnGerenciarScripts.classList.add("ativa");
-    btnGerenciarCategorias.classList.remove("ativa");
-}else{
-    gerenciarScripts.style.display = "none";
-    gerenciarCategorias.style.display = "block";
-    btnGerenciarScripts.classList.remove("ativa");
-    btnGerenciarCategorias.classList.add("ativa");
-}
+// Cor personalizada de verdade (null = usar o padrão do tema atual, claro ou escuro)
+function corCustom(chave){
+    const v = normalizarHex(personalizacao[chave]);
+    return v && v !== PADROES[chave] ? v : null;
 }
 
-function mudarPeriodo(valor){
-
-const periodoMap = {
-    "dia": "Bom dia",
-    "tarde": "Boa tarde",
-    "noite": "Boa noite"
-};
-
-periodoDia = periodoMap[valor] || valor;
-
-renderizarScripts();
-
-}
-
-function inicializarPeriodoAutomatico(){
-
-const periodoDetectado = detectarPeriodoAutomatico();
-
-const radio = document.querySelector(`input[name="periodoDia"][value="${periodoDetectado}"]`);
-if(radio) radio.checked = true;
-
-mudarPeriodo(periodoDetectado);
-
-}
-
-function copiarScript(texto, btn){
-
-navigator.clipboard.writeText(texto);
-
-const textoOriginal = btn.textContent;
-
-btn.textContent = "Copiado ✔";
-btn.classList.add("copiado");
-
-setTimeout(()=>{
-    btn.textContent = textoOriginal;
-    btn.classList.remove("copiado");
-}, 2000);
-
-}
-
-function renderizarAbasScripts(){
-
-const abas = document.getElementById("abasScripts");
-const select = document.getElementById("novaCategoriaScript");
-
-if(!abas || !select) return;
-
-abas.innerHTML = "";
-select.innerHTML = "";
-
-categoriasScripts.forEach(cat=>{
-
-abas.innerHTML += `
-
-<button class="aba-script ${categoriaScriptAtual === cat.id ? 'ativa' : ''}" onclick="trocarCategoriaScript('${cat.id}', event)">
-${cat.icone} ${cat.nome}
-</button>
-
-`;
-
-select.innerHTML += `<option value="${cat.id}">${cat.icone} ${cat.nome}</option>`;
-
-const editarSelect = document.getElementById("editarCategoriaSelect");
-const excluirSelect = document.getElementById("excluirCategoriaSelect");
-
-if(editarSelect && excluirSelect){
-    editarSelect.innerHTML = `<option value="">Selecione uma categoria...</option>`;
-    excluirSelect.innerHTML = `<option value="">Selecione uma categoria...</option>`;
-    
-    categoriasScripts.forEach(cat=>{
-        editarSelect.innerHTML += `<option value="${cat.id}">${cat.icone} ${cat.nome}</option>`;
-        excluirSelect.innerHTML += `<option value="${cat.id}">${cat.icone} ${cat.nome}</option>`;
+function aplicarPersonalizacao(){
+    const st = document.body.style;
+    Object.keys(VARS_COR).forEach(k=>{
+        const c = corCustom(k);
+        if(c){
+            st.setProperty(VARS_COR[k], c);
+            st.setProperty(VARS_TEXTO[k], textoPara(c));
+        }else{
+            st.removeProperty(VARS_COR[k]);
+            st.removeProperty(VARS_TEXTO[k]);
+        }
     });
 }
 
-});
+function corAtual(c){
+    return corCustom(c.chave) || (document.body.classList.contains("light-mode") ? c.padraoClaro : c.padrao);
+}
 
+function renderizarCores(){
+    $("listaCores").innerHTML = CORES.map(c=>`
+        <div class="campo cor-bloco" data-cor="${c.chave}">
+            <label>${c.rotulo}</label>
+            <small style="opacity:.7;display:block;margin-bottom:6px;">${c.dica}</small>
+            <div class="color-picker" style="margin-top:0;">
+                ${c.presets.map(p=>`<button class="color-option" data-hex="${p}" title="${p}" onclick="escolherCor('${c.chave}','${p}')" style="background:${p};box-shadow:inset 0 0 0 1px #444;"></button>`).join("")}
+            </div>
+            <div class="cor-linha">
+                <input type="color" data-picker oninput="escolherCor('${c.chave}', this.value)" title="Escolher no seletor">
+                <input type="text" data-hex-input maxlength="7" placeholder="#B027F5" oninput="digitarCor('${c.chave}', this)">
+                <button class="mini-btn" onclick="resetarCor('${c.chave}')">↺ Padrão</button>
+            </div>
+        </div>
+    `).join("");
+
+    CORES.forEach(c => sincronizarCor(c.chave));
+}
+
+function sincronizarCor(chave, manterTexto){
+    const c = CORES.find(x => x.chave === chave);
+    const atual = corAtual(c);
+    const bloco = document.querySelector(`[data-cor="${chave}"]`);
+    if(!bloco) return;
+
+    bloco.querySelector("[data-picker]").value = atual;
+    if(!manterTexto){
+        const campo = bloco.querySelector("[data-hex-input]");
+        campo.value = atual.toUpperCase();
+        campo.style.borderColor = "";
+    }
+    bloco.querySelectorAll(".color-option").forEach(b => b.classList.toggle("selecionado", b.dataset.hex === atual));
+}
+
+function escolherCor(chave, valor){
+    personalizacao[chave] = normalizarHex(valor);
+    aplicarPersonalizacao();
+    sincronizarCor(chave);
+}
+
+function digitarCor(chave, campo){
+    const hex = normalizarHex(campo.value);
+    campo.style.borderColor = (hex || campo.value.trim() === "") ? "" : "#dc2626";
+    if(!hex) return;
+    personalizacao[chave] = hex;
+    aplicarPersonalizacao();
+    sincronizarCor(chave, true);
+}
+
+function resetarCor(chave){
+    delete personalizacao[chave];
+    aplicarPersonalizacao();
+    sincronizarCor(chave);
+}
+
+function restaurarCoresPadrao(){
+    if(!confirm("Voltar todas as cores para o padrão? (só vale depois de salvar)")) return;
+    personalizacao = {};
+    aplicarPersonalizacao();
+    CORES.forEach(c => sincronizarCor(c.chave));
+}
+
+function abrirPersonalizacao(){
+    personalizacaoOriginal = {...personalizacao};
+    renderizarCores();
+    $("menuConfig").style.display = "none";
+    $("modalPersonalizacao").style.display = "flex";
+}
+
+// Fechar sem salvar desfaz a prévia
+function fecharPersonalizacao(){
+    personalizacao = {...personalizacaoOriginal};
+    aplicarPersonalizacao();
+    $("modalPersonalizacao").style.display = "none";
+}
+
+function salvarPersonalizacao(){
+    const salvar = {};
+    Object.keys(VARS_COR).forEach(k => { const c = corCustom(k); if(c) salvar[k] = c; });
+    personalizacao = salvar;
+    salvarLS("personalizacao", personalizacao);
+    alert("Personalização salva!");
+    $("modalPersonalizacao").style.display = "none";
+}
+
+/* ===== CONFIG / TEMA / ABAS ===== */
+
+function abrirConfig(){
+    const m = $("menuConfig");
+    m.style.display = m.style.display === "block" ? "none" : "block";
+}
+
+function trocarTema(){
+    document.body.classList.toggle("light-mode");
+    localStorage.setItem("tema", document.body.classList.contains("light-mode") ? "light" : "dark");
+}
+
+if(localStorage.getItem("tema") === "light") document.body.classList.add("light-mode");
+
+function trocarAba(tipo, event){
+    $("paginaOS").style.display = tipo === "os" ? "block" : "none";
+    $("paginaRota").style.display = tipo === "rota" ? "block" : "none";
+    $("paginaTransferencia").style.display = tipo === "transferencia" ? "block" : "none";
+    $("paginaScripts").style.display = tipo === "scripts" ? "block" : "none";
+    document.querySelectorAll(".aba").forEach(b => b.classList.remove("ativa"));
+    event.target.classList.add("ativa");
+}
+
+/* ===== MODELOS PERSONALIZÁVEIS: O.S., ROTAS DOWN E TRANSFERÊNCIAS ===== */
+
+const clonar = o => JSON.parse(JSON.stringify(o));
+
+/*
+  Tipos de campo:
+  - texto : caixa de texto            -> "Nome: valor"
+  - opcoes: caixas de marcar/escolher -> estilo "lista" (uma por linha), "linha" (mesma linha) ou "valor" (só a marcada)
+  - fixo  : texto que aparece sempre, sem preencher nada
+  Opcionais: prefixo, semRotulo (não escreve o nome do campo), mesmaLinha (junta na linha anterior), unica (só uma opção)
+*/
+const MODELOS_PADRAO = {
+    os: { maiusculas:false, campos:[
+        {id:"problema", tipo:"texto", rotulo:"Problema do Cliente"},
+        {id:"disp",     tipo:"texto", rotulo:"Disp."},
+        {id:"ref",      tipo:"texto", rotulo:"Ref."},
+        {id:"ultima",   tipo:"texto", rotulo:"Última O.S."},
+        {id:"whatsapp", tipo:"texto", rotulo:"Contato WhatsApp"}
+    ]},
+    rota: { maiusculas:true, campos:[
+        {id:"cabecalho", tipo:"fixo",  texto:"ROTA DOWN"},
+        {id:"cidade",    tipo:"texto", rotulo:"Cidade"},
+        {id:"rua",       tipo:"texto", rotulo:"Nome da Rua"},
+        {id:"bairro",    tipo:"texto", rotulo:"Bairro"},
+        {id:"vlan",      tipo:"texto", rotulo:"VLAN"},
+        {id:"queda",     tipo:"texto", rotulo:"Hora da Queda"},
+        {id:"clienteid", tipo:"texto", rotulo:"Cliente ID", protegido:true},
+        {id:"tipo",      tipo:"opcoes", rotulo:"Tipo de Cliente", opcoes:["LOS","UTP"], unica:true, estilo:"valor", semRotulo:true}
+    ]},
+    transferencia: { maiusculas:true, campos:[
+        {id:"tipo",           tipo:"opcoes", rotulo:"Tipo", opcoes:["FTTH","UTP"], unica:true, estilo:"valor", semRotulo:true, prefixo:"TRANSFERÊNCIA DE ENDEREÇO -> "},
+        {id:"enderecoAntigo", tipo:"texto",  rotulo:"Endereço Antigo"},
+        {id:"enderecoNovo",   tipo:"texto",  rotulo:"Endereço Novo"},
+        {id:"data",           tipo:"texto",  rotulo:"Data"},
+        {id:"periodo",        tipo:"opcoes", rotulo:"Período", opcoes:["INTEGRAL","MANHÃ","TARDE"], unica:true, estilo:"linha"},
+        {id:"cabo",           tipo:"opcoes", rotulo:"Cabo Reaproveitado", opcoes:["NÃO","SIM"], unica:true, estilo:"linha"},
+        {id:"onu",            tipo:"opcoes", rotulo:"Já Possui ONU", opcoes:["SIM","NÃO"], padrao:"NÃO", unica:true, estilo:"linha", semDoisPontos:true},
+        {id:"valor",          tipo:"texto",  rotulo:"Valor a ser Pago", prefixo:"R$ "},
+        {id:"pagamento",      tipo:"opcoes", rotulo:"Forma de Pagamento", opcoes:["PIX","À VISTA","CARTÃO"], unica:true, estilo:"linha", semRotulo:true, mesmaLinha:true},
+        {id:"info",           tipo:"fixo",   texto:"INFORMAÇÕES ADICIONAIS: - Cliente ciente dos valores a serem pagos. - Para a ativação do serviço somente o titular deverá receber a equipe sendo necessário apresentar aos técnicos documento original do RG e CPF do titular. - Para velocidade acima de 100 MB, é necessário possuir equipamentos adequados para fazer teste de velocidade: Ou roteador Ac 2.4/5.8ghz, com Porta Wan 10/100/1000, e Porta Lan 10/100/1000 e ainda celular/tablet/pc/notebook com Wi-Fi 5,8 Ghz."}
+    ]}
+};
+
+const CFG = {
+    os: {
+        nome:"O.S.", icone:"📋", ls:"ordens", lsModelo:"modeloOS",
+        campos:"camposOS", titulo:"tituloOS", novo:"Nova O.S.", editar:"Editar O.S.", cancelar:"btnCancelarOS",
+        lista:"listaOS", contador:"contadorOS", lancada:"O.S. LANÇADA",
+        extras:[{chave:"contrato", id:"contrato"}, {chave:"codigoProblema", id:"codigoProblema"}, {chave:"pop", id:"pop", maiusculas:true}],
+        badge: x => x.contrato
+    },
+    rota: {
+        nome:"Rotas Down", icone:"🛣️", ls:"rotas", lsModelo:"modeloRota",
+        campos:"camposRota", titulo:"tituloRota", novo:"Nova Rota Down", editar:"Editar Rota Down", cancelar:"btnCancelarRota",
+        lista:"listaRotas", contador:"contadorRotas", lancada:"LANÇADA",
+        extras:[],
+        badge: x => valorCampo(x, {id:"clienteid"})
+    },
+    transferencia: {
+        nome:"Transferência", icone:"🏠", ls:"transferencias", lsModelo:"modeloTransferencia",
+        campos:"camposTransferencia", titulo:"tituloTransferencia", novo:"Nova Transferência", editar:"Editar Transferência", cancelar:"btnCancelarTransferencia",
+        lista:"listaTransferencias", contador:"contadorTransferencias", lancada:"LANÇADA",
+        extras:[{chave:"contrato", id:"tContrato"}],
+        badge: x => x.contrato
+    }
+};
+
+let modelos = {os:null, rota:null, transferencia:null};
+const editando = {os:null, rota:null, transferencia:null};
+
+function dados(tipo){
+    return tipo === "os" ? ordens : tipo === "rota" ? rotas : transferencias;
+}
+
+function definirDados(tipo, arr){
+    if(tipo === "os") ordens = arr;
+    else if(tipo === "rota") rotas = arr;
+    else transferencias = arr;
+}
+
+// Aceita o formato antigo (só a lista de campos) e o novo ({campos, maiusculas})
+function carregarModelos(){
+    Object.keys(CFG).forEach(t=>{
+        const m = clonar(MODELOS_PADRAO[t]);
+        try{
+            const s = localStorage.getItem(CFG[t].lsModelo);
+            if(s){
+                const j = JSON.parse(s);
+                if(Array.isArray(j) && j.length){
+                    m.campos = j;
+                }else if(j && Array.isArray(j.campos) && j.campos.length){
+                    m.campos = j.campos;
+                    m.maiusculas = !!j.maiusculas;
+                }
+            }
+        }catch(e){}
+        modelos[t] = m;
+    });
+}
+
+// Lê o valor de um campo, aceitando também itens antigos (x.cidade, x.periodo...)
+function valorCampo(item, campo){
+    const v = (item.valores && item.valores[campo.id] !== undefined) ? item.valores[campo.id] : item[campo.id];
+    if(campo.tipo === "opcoes") return Array.isArray(v) ? v : (v ? [v] : []);
+    return v || "";
+}
+
+function valoresDe(tipo, item){
+    const v = {};
+    modelos[tipo].campos.filter(c => c.tipo !== "fixo").forEach(c => v[c.id] = valorCampo(item, c));
+    return v;
+}
+
+function gerarTexto(tipo, item, modelo){
+    const m = modelo || modelos[tipo];
+    const linhas = [];
+
+    m.campos.forEach(c=>{
+        let parte;
+
+        if(c.tipo === "fixo"){
+            parte = c.texto || "";
+        }else{
+            const v = valorCampo(item, c);
+            const prefixo = c.prefixo || "";
+            const nome = m.maiusculas ? (c.rotulo || "").toUpperCase() : (c.rotulo || "");
+            const cab = c.semRotulo ? "" : nome + (c.semDoisPontos ? "" : ":");
+
+            if(c.tipo === "opcoes"){
+                if(c.estilo === "valor"){
+                    parte = (cab ? cab + " " : "") + prefixo + v.join(", ");
+                }else{
+                    const marcas = (c.opcoes || []).map(o => `(${v.includes(o) ? "X" : " "}) ${o}`);
+                    parte = [cab, ...marcas].filter(Boolean).join(c.estilo === "linha" ? " " : "\n");
+                }
+            }else{
+                parte = (cab ? cab + " " : "") + prefixo + v;
+            }
+        }
+
+        if(c.mesmaLinha && linhas.length) linhas[linhas.length - 1] += " " + parte;
+        else linhas.push(parte);
+    });
+
+    return linhas.join("\n");
+}
+
+function gerarAvisoDiscord(os){
+    return `${os.contrato} - ${os.codigoProblema} - ${os.pop}`;
+}
+
+/* ----- Formulários dinâmicos ----- */
+
+function renderizarFormulario(tipo, valores){
+    valores = valores || {};
+
+    $(CFG[tipo].campos).innerHTML = modelos[tipo].campos.filter(c => c.tipo !== "fixo").map(c=>{
+        if(c.tipo === "opcoes"){
+            const lista = c.opcoes || [];
+            let marcados = Array.isArray(valores[c.id]) ? valores[c.id] : (valores[c.id] ? [valores[c.id]] : []);
+            if(c.unica && !marcados.length && lista.length) marcados = [lista.includes(c.padrao) ? c.padrao : lista[0]];
+
+            const horizontal = c.unica || (c.estilo && c.estilo !== "lista");
+
+            return `<div class="campo">
+                <label>${escaparHTML(c.rotulo)}</label>
+                <div class="opcoes-os${horizontal ? " radio-group" : ""}" data-campo="${c.id}">
+                ${lista.map(o=>`<label><input type="${c.unica ? "radio" : "checkbox"}" name="r_${tipo}_${c.id}" value="${escaparHTML(o)}" ${marcados.includes(o) ? "checked" : ""}> ${escaparHTML(o)}</label>`).join("")}
+                </div>
+            </div>`;
+        }
+
+        return `<div class="campo">
+            <label>${escaparHTML(c.rotulo)}</label>
+            <input type="text" data-campo="${c.id}" placeholder="${escaparHTML((c.prefixo || "").trim())}" value="${escaparHTML(valores[c.id])}">
+        </div>`;
+    }).join("");
+}
+
+function lerValores(tipo){
+    const raiz = "#" + CFG[tipo].campos;
+    const valores = {};
+
+    modelos[tipo].campos.filter(c => c.tipo !== "fixo").forEach(c=>{
+        if(c.tipo === "opcoes"){
+            const box = document.querySelector(`${raiz} .opcoes-os[data-campo="${c.id}"]`);
+            valores[c.id] = box ? [...box.querySelectorAll("input:checked")].map(i => i.value) : [];
+        }else{
+            const inp = document.querySelector(`${raiz} input[type="text"][data-campo="${c.id}"]`);
+            valores[c.id] = inp ? inp.value : "";
+        }
+    });
+
+    return valores;
+}
+
+/* ----- Fila (salvar, editar, status, copiar...) ----- */
+
+function itemHTML(tipo, x){
+    const cfg = CFG[tipo];
+    const cl = x.status === "PENDENTE" ? "status-pendente" : x.status === "LANÇADA" ? "status-lancada" : "";
+    const extra = tipo === "os"
+        ? `<button class="btn-discord" onclick="copiarChamadoOS(${x.id})">📢 Copiar Chamado</button>` : "";
+
+    return `
+    <div class="item ${cl}">
+        <div class="item-topo"><div class="info-esquerda">
+            <div class="badge-id">#${escaparHTML(cfg.badge(x)) || "SEM ID"}</div>
+            <div class="status-box"><input type="checkbox" ${x.status === "PENDENTE" ? "checked" : ""} onclick="alterarStatus('${tipo}', ${x.id}, 'PENDENTE')"><label>PENDENTE</label></div>
+            <div class="status-box"><input type="checkbox" ${x.status === "LANÇADA" ? "checked" : ""} onclick="alterarStatus('${tipo}', ${x.id}, 'LANÇADA')"><label>${cfg.lancada}</label></div>
+        </div></div>
+        <textarea readonly>${escaparHTML(gerarTexto(tipo, x))}</textarea>
+        <div class="acoes">
+            <button class="btn-copiar" onclick="copiar('${tipo}', ${x.id})">📋 Copiar${tipo === "os" ? " O.S." : ""}</button>
+            ${extra}
+            <button class="btn-editar" onclick="editar('${tipo}', ${x.id})">✏️ Editar</button>
+            <button class="btn-excluir" onclick="excluir('${tipo}', ${x.id})">🗑 Excluir</button>
+        </div>
+    </div>`;
+}
+
+function renderizar(tipo){
+    const cfg = CFG[tipo];
+    let arr = dados(tipo);
+
+    if(tipo === "os"){
+        const pesquisa = val("pesquisaOS").toLowerCase().trim();
+        const somenteNumero = /^\d+$/.test(pesquisa);
+        arr = arr.filter(os=>{
+            if(somenteNumero) return String(os.contrato || "").toLowerCase() === pesquisa;
+            return (gerarTexto("os", os) + " " + (os.pop || "")).toLowerCase().includes(pesquisa);
+        });
+    }
+
+    $(cfg.lista).innerHTML = arr.map(x => itemHTML(tipo, x)).join("");
+    contar(arr, cfg.contador);
+}
+
+function salvar(tipo){
+    const cfg = CFG[tipo];
+    const novo = {valores: lerValores(tipo)};
+
+    cfg.extras.forEach(e=>{
+        const v = val(e.id);
+        novo[e.chave] = e.maiusculas ? v.toUpperCase() : v;
+    });
+
+    let arr = dados(tipo);
+
+    if(editando[tipo]){
+        arr = arr.map(x => x.id === editando[tipo] ? {...x, ...novo} : x);
+    }else{
+        arr.unshift({id: Date.now(), ...novo, status: "PENDENTE"});
+    }
+
+    definirDados(tipo, arr);
+    salvarLS(cfg.ls, arr);
+    limpar(tipo);
+    renderizar(tipo);
+}
+
+function limpar(tipo){
+    const cfg = CFG[tipo];
+    renderizarFormulario(tipo, {});
+    cfg.extras.forEach(e => $(e.id).value = "");
+    editando[tipo] = null;
+    $(cfg.titulo).textContent = cfg.novo;
+    $(cfg.cancelar).style.display = "none";
+}
+
+function cancelarEdicao(tipo){ limpar(tipo); }
+
+function editar(tipo, id){
+    const cfg = CFG[tipo];
+    const x = dados(tipo).find(i => i.id === id);
+    if(!x) return;
+
+    renderizarFormulario(tipo, valoresDe(tipo, x));
+    cfg.extras.forEach(e => $(e.id).value = x[e.chave] || "");
+
+    editando[tipo] = id;
+    $(cfg.titulo).textContent = cfg.editar;
+    $(cfg.cancelar).style.display = "inline-block";
+    window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function alterarStatus(tipo, id, status){
+    const arr = dados(tipo);
+    arr.forEach(x => { if(x.id === id) x.status = status; });
+    ordenar(arr);
+    salvarLS(CFG[tipo].ls, arr);
+    renderizar(tipo);
+}
+
+function limparLancadas(tipo){
+    if(!confirm("Deseja remover todos os itens lançados?")) return;
+    const arr = dados(tipo).filter(x => x.status !== "LANÇADA");
+    definirDados(tipo, arr);
+    salvarLS(CFG[tipo].ls, arr);
+    renderizar(tipo);
+}
+
+function copiar(tipo, id){
+    const x = dados(tipo).find(i => i.id === id);
+    if(x) copiarTexto(gerarTexto(tipo, x));
+}
+
+function copiarChamadoOS(id){
+    const os = ordens.find(o => o.id === id);
+    if(os) copiarTexto(gerarAvisoDiscord(os));
+}
+
+function excluir(tipo, id){
+    const arr = dados(tipo).filter(x => x.id !== id);
+    definirDados(tipo, arr);
+    salvarLS(CFG[tipo].ls, arr);
+    renderizar(tipo);
+}
+
+/* ----- Editor dos modelos ----- */
+
+let rascunhos = {};
+let abaModelo = "os";
+
+function camposValidos(m){
+    return m.campos.filter(c => c.protegido || (c.tipo === "fixo" ? (c.texto || "").trim() : (c.rotulo || "").trim()));
+}
+
+function abrirModelos(){
+    rascunhos = {};
+    Object.keys(CFG).forEach(t => rascunhos[t] = clonar(modelos[t]));
+
+    // abre já na aba em que a pessoa está
+    abaModelo = $("paginaRota").style.display === "block" ? "rota"
+              : $("paginaTransferencia").style.display === "block" ? "transferencia" : "os";
+
+    renderizarEditorModelo();
+    $("menuConfig").style.display = "none";
+    $("modalModelo").style.display = "flex";
+}
+
+function fecharModelos(){ $("modalModelo").style.display = "none"; }
+
+function trocarAbaModelo(t){
+    abaModelo = t;
+    renderizarEditorModelo();
+}
+
+function renderizarEditorModelo(){
+    const m = rascunhos[abaModelo];
+
+    $("abasModelo").innerHTML = Object.keys(CFG).map(t =>
+        `<button class="aba-script ${t === abaModelo ? "ativa" : ""}" onclick="trocarAbaModelo('${t}')">${CFG[t].icone} ${CFG[t].nome}</button>`
+    ).join("");
+
+    $("chkMaiusculas").checked = !!m.maiusculas;
+    $("editorModelo").innerHTML = m.campos.map((c, i) => campoEditorHTML(c, i)).join("");
+    atualizarPreviaModelo();
+}
+
+function campoEditorHTML(c, i){
+    const ehFixo = c.tipo === "fixo";
+    const ehOpcoes = c.tipo === "opcoes";
+
+    const nome = ehFixo
+        ? `<strong style="flex:1;">📄 Texto fixo</strong>`
+        : `<input type="text" value="${escaparHTML(c.rotulo)}" placeholder="Nome do campo" oninput="editarCampo(${i}, 'rotulo', this.value)">`;
+
+    const tipoSel = c.protegido ? "" : `
+        <select onchange="mudarTipoCampo(${i}, this.value)">
+            <option value="texto" ${c.tipo === "texto" ? "selected" : ""}>Texto livre</option>
+            <option value="opcoes" ${ehOpcoes ? "selected" : ""}>Opções de marcar</option>
+            <option value="fixo" ${ehFixo ? "selected" : ""}>Texto fixo</option>
+        </select>`;
+
+    const remover = c.protegido ? "" : `<button class="mini-btn" onclick="removerCampoModelo(${i})" title="Remover">🗑</button>`;
+
+    let corpo = "";
+    let extras = "";
+
+    if(ehFixo){
+        corpo += `<textarea style="height:90px;" placeholder="Texto que sempre aparece" oninput="editarCampo(${i}, 'texto', this.value)">${escaparHTML(c.texto || "")}</textarea>`;
+    }else{
+        if(ehOpcoes){
+            corpo += `<textarea placeholder="Uma opção por linha" oninput="editarOpcoes(${i}, this.value)">${escaparHTML((c.opcoes || []).join("\n"))}</textarea>`;
+
+            extras += `<select onchange="editarCampo(${i}, 'estilo', this.value, true)">
+                <option value="lista" ${(c.estilo || "lista") === "lista" ? "selected" : ""}>No texto: uma opção por linha, com ( )</option>
+                <option value="linha" ${c.estilo === "linha" ? "selected" : ""}>No texto: todas na mesma linha, com ( )</option>
+                <option value="valor" ${c.estilo === "valor" ? "selected" : ""}>No texto: só a opção marcada</option>
+            </select>`;
+            extras += `<label><input type="checkbox" ${c.unica ? "checked" : ""} onchange="editarCampo(${i}, 'unica', this.checked)"> Só pode marcar uma opção (a primeira já vem marcada)</label>`;
+        }
+
+        if(!ehOpcoes || c.estilo === "valor"){
+            extras += `<input type="text" value="${escaparHTML(c.prefixo || "")}" placeholder="Texto antes do valor (ex.: R$ )" oninput="editarCampo(${i}, 'prefixo', this.value)">`;
+        }
+
+        extras += `<label><input type="checkbox" ${c.semRotulo ? "checked" : ""} onchange="editarCampo(${i}, 'semRotulo', this.checked)"> Não escrever o nome do campo no texto</label>`;
+    }
+
+    if(i > 0){
+        extras += `<label><input type="checkbox" ${c.mesmaLinha ? "checked" : ""} onchange="editarCampo(${i}, 'mesmaLinha', this.checked)"> Escrever na mesma linha do campo de cima</label>`;
+    }
+
+    if(extras) corpo += `<div class="campo-modelo-extra">${extras}</div>`;
+    if(c.protegido) corpo += `<small style="opacity:.7;display:block;margin-top:8px;">🔒 Este campo aparece na etiqueta #ID da fila e não pode ser removido.</small>`;
+
+    return `<div class="campo-modelo">
+        <div class="campo-modelo-topo">
+            ${nome}
+            ${tipoSel}
+            <button class="mini-btn" onclick="moverCampoModelo(${i}, -1)" title="Subir">⬆</button>
+            <button class="mini-btn" onclick="moverCampoModelo(${i}, 1)" title="Descer">⬇</button>
+            ${remover}
+        </div>
+        ${corpo}
+    </div>`;
+}
+
+function atualizarPreviaModelo(){
+    const m = rascunhos[abaModelo];
+    const campos = camposValidos(m);
+    const exemplo = {valores:{}};
+
+    campos.forEach(c=>{
+        if(c.tipo === "opcoes" && c.unica && c.opcoes && c.opcoes.length) exemplo.valores[c.id] = [c.opcoes.includes(c.padrao) ? c.padrao : c.opcoes[0]];
+    });
+
+    $("previaModelo").value = gerarTexto(abaModelo, exemplo, {...m, campos});
+}
+
+function editarCampo(i, prop, valor, redesenhar){
+    rascunhos[abaModelo].campos[i][prop] = valor;
+    if(redesenhar) renderizarEditorModelo();
+    else atualizarPreviaModelo();
+}
+
+function editarOpcoes(i, texto){
+    rascunhos[abaModelo].campos[i].opcoes = texto.split("\n").map(o => o.trim()).filter(Boolean);
+    atualizarPreviaModelo();
+}
+
+function mudarTipoCampo(i, tipo){
+    const c = rascunhos[abaModelo].campos[i];
+    c.tipo = tipo;
+    if(tipo === "opcoes" && !c.opcoes) c.opcoes = ["Opção 1", "Opção 2"];
+    if(tipo !== "fixo" && c.rotulo === undefined) c.rotulo = "Novo campo";
+    if(tipo === "fixo" && c.texto === undefined) c.texto = "";
+    renderizarEditorModelo();
+}
+
+function adicionarCampoModelo(tipo){
+    const c = {id: "c" + Date.now() + Math.floor(Math.random() * 1000), tipo};
+    if(tipo !== "fixo") c.rotulo = "Novo campo";
+    if(tipo === "opcoes") c.opcoes = ["Opção 1", "Opção 2"];
+    if(tipo === "fixo") c.texto = "";
+    rascunhos[abaModelo].campos.push(c);
+    renderizarEditorModelo();
+}
+
+function removerCampoModelo(i){
+    rascunhos[abaModelo].campos.splice(i, 1);
+    renderizarEditorModelo();
+}
+
+function moverCampoModelo(i, direcao){
+    const campos = rascunhos[abaModelo].campos;
+    const j = i + direcao;
+    if(j < 0 || j >= campos.length) return;
+    [campos[i], campos[j]] = [campos[j], campos[i]];
+    renderizarEditorModelo();
+}
+
+function restaurarModeloPadrao(){
+    if(!confirm(`Voltar o modelo de "${CFG[abaModelo].nome}" para o padrão? (só vale depois de salvar)`)) return;
+    rascunhos[abaModelo] = clonar(MODELOS_PADRAO[abaModelo]);
+    renderizarEditorModelo();
+}
+
+function salvarModelos(){
+    for(const t of Object.keys(CFG)){
+        if(!camposValidos(rascunhos[t]).length){
+            alert(`O modelo de "${CFG[t].nome}" precisa ter pelo menos um campo.`);
+            abaModelo = t;
+            renderizarEditorModelo();
+            return;
+        }
+    }
+
+    Object.keys(CFG).forEach(t=>{
+        const m = rascunhos[t];
+        modelos[t] = {
+            maiusculas: !!m.maiusculas,
+            campos: clonar(camposValidos(m)).map(c => {
+                if(c.tipo === "fixo") return c;
+                return {...c, rotulo: (c.rotulo || "").trim() || "ID"};
+            })
+        };
+        salvarLS(CFG[t].lsModelo, modelos[t]);
+        limpar(t);
+        renderizar(t);
+    });
+
+    fecharModelos();
+}
+
+/* ===== SCRIPTS DE ATENDIMENTO ===== */
+
+function detectarPeriodoAutomatico(){
+    const h = new Date().getHours();
+    if(h >= 5 && h < 12) return "dia";
+    if(h >= 12 && h < 18) return "tarde";
+    return "noite";
+}
+
+function mudarPeriodo(valor){
+    const mapa = {dia:"Bom dia", tarde:"Boa tarde", noite:"Boa noite"};
+    periodoDia = mapa[valor] || valor;
+    renderizarScripts();
+}
+
+function inicializarPeriodoAutomatico(){
+    const p = detectarPeriodoAutomatico();
+    setRadio("periodoDia", p);
+    mudarPeriodo(p);
+}
+
+function trocarCategoriaScript(categoria){
+    categoriaScriptAtual = categoria;
+    renderizarAbasScripts();
+    renderizarScripts();
+}
+
+function mostrarGerenciamento(tipo){
+    const s = tipo === "scripts";
+    $("gerenciarScripts").style.display = s ? "block" : "none";
+    $("gerenciarCategorias").style.display = s ? "none" : "block";
+    $("btnGerenciarScripts").classList.toggle("ativa", s);
+    $("btnGerenciarCategorias").classList.toggle("ativa", !s);
+}
+
+function copiarScript(index, btn){
+    const scripts = scriptsDeAtendimento[categoriaScriptAtual] || [];
+    navigator.clipboard.writeText((scripts[index] || "").replace("PERIODO", periodoDia));
+
+    const original = btn.textContent;
+    btn.textContent = "Copiado ✔";
+    btn.classList.add("copiado");
+    setTimeout(()=>{
+        btn.textContent = original;
+        btn.classList.remove("copiado");
+    }, 2000);
+}
+
+function renderizarAbasScripts(){
+    const abas = $("abasScripts");
+    if(!abas) return;
+
+    abas.innerHTML = categoriasScripts.map(cat => `
+        <button class="aba-script ${categoriaScriptAtual === cat.id ? 'ativa' : ''}" onclick="trocarCategoriaScript('${cat.id}')">${cat.icone} ${escaparHTML(cat.nome)}</button>
+    `).join("");
+
+    const opcoes = categoriasScripts.map(cat => `<option value="${cat.id}">${cat.icone} ${escaparHTML(cat.nome)}</option>`).join("");
+    const vazio = `<option value="">Selecione uma categoria...</option>`;
+
+    $("novaCategoriaScript").innerHTML = opcoes;
+    $("editarCategoriaSelect").innerHTML = vazio + opcoes;
+    $("excluirCategoriaSelect").innerHTML = vazio + opcoes;
 }
 
 function renderizarScripts(){
+    const lista = $("listaScripts");
+    if(!lista) return;
 
-const lista = document.getElementById("listaScripts");
-const seletorPeriodo = document.getElementById("seletorPeriodo");
+    const pesquisa = val("pesquisaScripts").toLowerCase().trim();
+    const scripts = scriptsDeAtendimento[categoriaScriptAtual] || [];
+    let html = "";
 
-if(!lista) return;
+    // o índice (i) é sempre o da lista original, mesmo com a busca ativa
+    scripts.forEach((script, i)=>{
+        const texto = script.replace("PERIODO", periodoDia);
 
-seletorPeriodo.style.display = "block";
+        if(texto.trim() === ""){
+            if(!pesquisa) html += `<div class="script-item" style="padding:8px;"><hr style="border-color:#262626;"></div>`;
+            return;
+        }
 
-lista.innerHTML = "";
+        if(!texto.toLowerCase().includes(pesquisa)) return;
 
-const pesquisa = document
-.getElementById("pesquisaScripts")
-.value
-.toString()
-.toLowerCase()
-.trim();
+        html += `
+        <div class="script-item">
+            <div class="script-text">${escaparHTML(texto).replace(/\n/g, "<br>")}</div>
+            <button class="script-btn" onclick="copiarScript(${i}, this)">📋 Copiar Script</button>
+            <div class="script-acoes">
+                <button class="btn-editar-script" onclick="editarScript(${i})">✏️ Editar</button>
+                <button class="btn-excluir-script" onclick="excluirScript(${i})">🗑 Excluir</button>
+            </div>
+        </div>`;
+    });
 
-const scripts = scriptsDeAtendimento[categoriaScriptAtual] || [];
-
-scripts
-.filter(script=>{
-    let textoParaFiltrar = script.replace("PERIODO", periodoDia);
-    return textoParaFiltrar.toLowerCase().includes(pesquisa);
-})
-.forEach((script, index)=>{
-
-let textoExibir = script.replace("PERIODO", periodoDia);
-
-if(textoExibir.trim() === ""){
-    lista.innerHTML += `<div class="script-item" style="padding:8px;"><hr style="border-color:#262626;"></div>`;
-    return;
-}
-
-lista.innerHTML += `
-
-<div class="script-item">
-
-<div class="script-text">${textoExibir.replace(/\n/g, "<br>")}</div>
-
-<button class="script-btn" onclick="copiarScript(\`${textoExibir.replace(/`/g, "\\`").replace(/\n/g, "\\n")}\`, this)">
-📋 Copiar Script
-</button>
-
-<div class="script-acoes">
-
-<button class="btn-editar-script" onclick="editarScript(${index})">
-✏️ Editar
-</button>
-
-<button class="btn-excluir-script" onclick="excluirScript(${index})">
-🗑 Excluir
-</button>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-if(lista.innerHTML === ""){
-    lista.innerHTML = "<p style='text-align:center; color:#666; padding:20px;'>Nenhum script encontrado.</p>";
-}
-
+    lista.innerHTML = html || "<p style='text-align:center; color:#666; padding:20px;'>Nenhum script encontrado.</p>";
 }
 
 function adicionarScript(){
+    const categoria = val("novaCategoriaScript");
+    const texto = val("novoScriptTexto").trim();
 
-const categoria = document.getElementById("novaCategoriaScript").value;
-const texto = document.getElementById("novoScriptTexto").value.trim();
+    if(!texto){ alert("Por favor, digite o texto do script."); return; }
+    if(!categoria){ alert("Por favor, selecione uma categoria."); return; }
 
-if(!texto){
-    alert("Por favor, digite o texto do script.");
-    return;
-}
+    if(editandoScript !== null){
+        scriptsDeAtendimento[categoria][editandoScript] = texto;
+        editandoScript = null;
+        $("btnAddScript").textContent = "➕ Adicionar Script";
+    }else{
+        scriptsDeAtendimento[categoria].push(texto);
+    }
 
-if(!categoria){
-    alert("Por favor, selecione uma categoria.");
-    return;
-}
-
-if(editandoScript !== null){
-    scriptsDeAtendimento[categoria][editandoScript] = texto;
-    editandoScript = null;
-    document.querySelector(".salvar").textContent = "➕ Adicionar Script";
-}else{
-    scriptsDeAtendimento[categoria].push(texto);
-}
-
-localStorage.setItem("scriptsDeAtendimento", JSON.stringify(scriptsDeAtendimento));
-
-document.getElementById("novoScriptTexto").value = "";
-
-renderizarScripts();
-
+    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+    $("novoScriptTexto").value = "";
+    renderizarScripts();
 }
 
 function editarScript(index){
-
-const script = scriptsDeAtendimento[categoriaScriptAtual][index];
-
-document.getElementById("novaCategoriaScript").value = categoriaScriptAtual;
-document.getElementById("novoScriptTexto").value = script;
-
-editandoScript = index;
-
-document.querySelector(".salvar").textContent = "💾 Salvar Alterações";
-
-window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
-
+    $("novaCategoriaScript").value = categoriaScriptAtual;
+    $("novoScriptTexto").value = scriptsDeAtendimento[categoriaScriptAtual][index];
+    editandoScript = index;
+    $("btnAddScript").textContent = "💾 Salvar Alterações";
+    mostrarGerenciamento("scripts");
+    window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
 }
 
 function excluirScript(index){
-
-if(!confirm("Tem certeza que deseja excluir este script?")){
-    return;
-}
-
-scriptsDeAtendimento[categoriaScriptAtual].splice(index, 1);
-
-localStorage.setItem("scriptsDeAtendimento", JSON.stringify(scriptsDeAtendimento));
-
-renderizarScripts();
-
+    if(!confirm("Tem certeza que deseja excluir este script?")) return;
+    scriptsDeAtendimento[categoriaScriptAtual].splice(index, 1);
+    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+    renderizarScripts();
 }
 
 function adicionarCategoria(){
+    const nome = val("novaCategoriaNome").trim();
+    const icone = val("novaCategoriaIcone").trim() || "📋";
 
-const nome = document.getElementById("novaCategoriaNome").value.trim();
-const icone = document.getElementById("novaCategoriaIcone").value.trim() || "📋";
+    if(!nome){ alert("Por favor, digite o nome da categoria."); return; }
 
-if(!nome){
-    alert("Por favor, digite o nome da categoria.");
-    return;
-}
+    const id = nome.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") || ("cat" + Date.now());
 
-const id = nome.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
-
-if(categoriasScripts.find(c=>c.id === id)){
-    alert("Já existe uma categoria com este nome.");
-    return;
-}
-
-if(editandoCategoria !== null){
-    const cat = categoriasScripts.find(c=>c.id === editandoCategoria);
-    if(cat){
-        const oldId = cat.id;
-        cat.nome = nome;
-        cat.icone = icone;
-        cat.id = id;
-        
-        if(oldId !== id){
-            scriptsDeAtendimento[id] = scriptsDeAtendimento[oldId] || [];
-            delete scriptsDeAtendimento[oldId];
-        }
+    if(categoriasScripts.find(c => c.id === id && c.id !== editandoCategoria)){
+        alert("Já existe uma categoria com este nome.");
+        return;
     }
-    editandoCategoria = null;
-    document.querySelector(".salvar").textContent = "➕ Adicionar Categoria";
-}else{
-    categoriasScripts.push({id, nome, icone});
-    scriptsDeAtendimento[id] = [];
-}
 
-localStorage.setItem("categoriasScripts", JSON.stringify(categoriasScripts));
-localStorage.setItem("scriptsDeAtendimento", JSON.stringify(scriptsDeAtendimento));
+    if(editandoCategoria !== null){
+        const cat = categoriasScripts.find(c => c.id === editandoCategoria);
+        if(cat){
+            const antigo = cat.id;
+            cat.nome = nome;
+            cat.icone = icone;
+            cat.id = id;
+            if(antigo !== id){
+                scriptsDeAtendimento[id] = scriptsDeAtendimento[antigo] || [];
+                delete scriptsDeAtendimento[antigo];
+                if(categoriaScriptAtual === antigo) categoriaScriptAtual = id;
+            }
+        }
+        editandoCategoria = null;
+        $("btnAddCategoria").textContent = "➕ Adicionar Categoria";
+    }else{
+        categoriasScripts.push({id, nome, icone});
+        scriptsDeAtendimento[id] = [];
+    }
 
-document.getElementById("novaCategoriaNome").value = "";
-document.getElementById("novaCategoriaIcone").value = "";
+    salvarLS("categoriasScripts", categoriasScripts);
+    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
 
-renderizarAbasScripts();
-renderizarScripts();
+    $("novaCategoriaNome").value = "";
+    $("novaCategoriaIcone").value = "";
 
+    renderizarAbasScripts();
+    renderizarScripts();
 }
 
 function carregarCategoriaParaEdicao(){
+    const id = val("editarCategoriaSelect");
+    if(!id){ alert("Por favor, selecione uma categoria para editar."); return; }
 
-const id = document.getElementById("editarCategoriaSelect").value;
+    const cat = categoriasScripts.find(c => c.id === id);
+    if(!cat) return;
 
-if(!id){
-    alert("Por favor, selecione uma categoria para editar.");
-    return;
-}
-
-const cat = categoriasScripts.find(c=>c.id === id);
-
-if(!cat) return;
-
-document.getElementById("novaCategoriaNome").value = cat.nome;
-document.getElementById("novaCategoriaIcone").value = cat.icone;
-
-editandoCategoria = id;
-
-document.querySelector(".salvar").textContent = "💾 Salvar Alterações";
-
-window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
-
+    $("novaCategoriaNome").value = cat.nome;
+    $("novaCategoriaIcone").value = cat.icone;
+    editandoCategoria = id;
+    $("btnAddCategoria").textContent = "💾 Salvar Alterações";
+    window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
 }
 
 function excluirCategoriaSelecionada(){
+    const id = val("excluirCategoriaSelect");
+    if(!id){ alert("Por favor, selecione uma categoria para excluir."); return; }
 
-const id = document.getElementById("excluirCategoriaSelect").value;
+    if(!confirm("Tem certeza que deseja excluir esta categoria e todos os scripts dela?")) return;
 
-if(!id){
-    alert("Por favor, selecione uma categoria para excluir.");
-    return;
+    categoriasScripts = categoriasScripts.filter(c => c.id !== id);
+    delete scriptsDeAtendimento[id];
+
+    if(categoriaScriptAtual === id) categoriaScriptAtual = categoriasScripts[0]?.id || "";
+
+    salvarLS("categoriasScripts", categoriasScripts);
+    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+
+    renderizarAbasScripts();
+    renderizarScripts();
 }
 
-if(!confirm("Tem certeza que deseja excluir esta categoria e todos os scripts dela?")){
-    return;
-}
+/* ===== CARREGAR DADOS SALVOS ===== */
 
-categoriasScripts = categoriasScripts.filter(c=>c.id !== id);
-delete scriptsDeAtendimento[id];
-
-if(categoriaScriptAtual === id){
-    categoriaScriptAtual = categoriasScripts[0]?.id || "";
-}
-
-localStorage.setItem("categoriasScripts", JSON.stringify(categoriasScripts));
-localStorage.setItem("scriptsDeAtendimento", JSON.stringify(scriptsDeAtendimento));
-
-renderizarAbasScripts();
-renderizarScripts();
-
-}
-
-
-// Carregar dados do localStorage
-const ordensData = localStorage.getItem("ordens");
-const rotasData = localStorage.getItem("rotas");
-const transferenciasData = localStorage.getItem("transferencias");
-const categoriasData = localStorage.getItem("categoriasScripts");
-const scriptsData = localStorage.getItem("scriptsDeAtendimento");
-const personalizacaoData = localStorage.getItem("personalizacao");
-
-// Se não houver dados nas chaves globais, tentar migrar das chaves antigas (com UID)
-if(!ordensData || !rotasData || !transferenciasData || !categoriasData || !scriptsData){
-    // Buscar todas as chaves do localStorage
+// Migração das chaves antigas (com UID) para as chaves globais
+["ordens","rotas","transferencias","categoriasScripts","scriptsDeAtendimento","personalizacao"].forEach(nome=>{
+    if(localStorage.getItem(nome)) return;
     for(let i = 0; i < localStorage.length; i++){
-        const key = localStorage.key(i);
-        
-        // Migrar dados das chaves antigas com UID para as novas chaves globais
-        if(key.startsWith("ordens_") && !localStorage.getItem("ordens")){
-            localStorage.setItem("ordens", localStorage.getItem(key));
-        }
-        if(key.startsWith("rotas_") && !localStorage.getItem("rotas")){
-            localStorage.setItem("rotas", localStorage.getItem(key));
-        }
-        if(key.startsWith("transferencias_") && !localStorage.getItem("transferencias")){
-            localStorage.setItem("transferencias", localStorage.getItem(key));
-        }
-        if(key.startsWith("categoriasScripts_") && !localStorage.getItem("categoriasScripts")){
-            localStorage.setItem("categoriasScripts", localStorage.getItem(key));
-        }
-        if(key.startsWith("scriptsDeAtendimento_") && !localStorage.getItem("scriptsDeAtendimento")){
-            localStorage.setItem("scriptsDeAtendimento", localStorage.getItem(key));
-        }
-        if(key.startsWith("personalizacao_") && !localStorage.getItem("personalizacao")){
-            localStorage.setItem("personalizacao", localStorage.getItem(key));
+        const k = localStorage.key(i);
+        if(k.startsWith(nome + "_")){
+            localStorage.setItem(nome, localStorage.getItem(k));
+            break;
         }
     }
-    
-    // Recarregar após migração
-    const ordensDataMigrated = localStorage.getItem("ordens");
-    const rotasDataMigrated = localStorage.getItem("rotas");
-    const transferenciasDataMigrated = localStorage.getItem("transferencias");
-    const categoriasDataMigrated = localStorage.getItem("categoriasScripts");
-    const scriptsDataMigrated = localStorage.getItem("scriptsDeAtendimento");
-    const personalizacaoDataMigrated = localStorage.getItem("personalizacao");
-    
-    if(ordensDataMigrated) ordens = JSON.parse(ordensDataMigrated);
-    if(rotasDataMigrated) rotas = JSON.parse(rotasDataMigrated);
-    if(transferenciasDataMigrated) transferencias = JSON.parse(transferenciasDataMigrated);
-    if(categoriasDataMigrated) categoriasScripts = JSON.parse(categoriasDataMigrated);
-    if(scriptsDataMigrated) scriptsDeAtendimento = JSON.parse(scriptsDataMigrated);
-    if(personalizacaoDataMigrated) personalizacao = JSON.parse(personalizacaoDataMigrated);
-}else{
-    if(ordensData) ordens = JSON.parse(ordensData);
-    if(rotasData) rotas = JSON.parse(rotasData);
-    if(transferenciasData) transferencias = JSON.parse(transferenciasData);
-    if(categoriasData) categoriasScripts = JSON.parse(categoriasData);
-    if(scriptsData) scriptsDeAtendimento = JSON.parse(scriptsData);
-    if(personalizacaoData) personalizacao = JSON.parse(personalizacaoData);
+});
+
+function lerLS(chave, padrao){
+    try{
+        const s = localStorage.getItem(chave);
+        return s ? JSON.parse(s) : padrao;
+    }catch(e){
+        return padrao;
+    }
 }
 
+ordens = lerLS("ordens", ordens);
+rotas = lerLS("rotas", rotas);
+transferencias = lerLS("transferencias", transferencias);
+categoriasScripts = lerLS("categoriasScripts", categoriasScripts);
+scriptsDeAtendimento = lerLS("scriptsDeAtendimento", scriptsDeAtendimento);
+personalizacao = lerLS("personalizacao", personalizacao);
+
+carregarModelos();
 aplicarPersonalizacao();
 
-// Inicializar após o DOM estar carregado
+trocarAba('scripts', {target: document.querySelector('.aba.ativa')});
+
 document.addEventListener('DOMContentLoaded', function(){
+    Object.keys(CFG).forEach(t => { renderizarFormulario(t, {}); renderizar(t); });
     renderizarAbasScripts();
     renderizarScripts();
     inicializarPeriodoAutomatico();
 });
-
 </script>
 
 </body>
