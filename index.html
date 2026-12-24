@@ -1,1899 +1,680 @@
+
+Changes
+1 file
++487
+−35
+painel.html
+C:\Users\Jacaré\Desktop
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel</title>
+<title>Assistente NOC</title>
 <style>
-:root{--cor-destaque:#2563eb;--cor-site:#050505;--cor-fundo:#151515;--cor-bloco:#0b0b0b;--cor-abas:#151515;--texto-destaque:#fff;--texto-site:#fff;--texto-card:#fff;--texto-bloco:#e5e7eb;--texto-abas:#fff}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:var(--cor-site);color:var(--texto-site);padding:20px;transition:.3s}
-.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:15px}
-h1{font-size:28px}
-.config{position:relative;width:45px}
-.btn-config{width:45px;height:45px;border:none;border-radius:12px;background:#151515;color:#fff;cursor:pointer;font-size:20px}
-.menu-config{position:absolute;top:55px;left:50%;transform:translateX(-50%);background:#151515;padding:10px;border-radius:12px;display:none;border:1px solid #2a2a2a;z-index:100;width:200px}
-.menu-config button{width:100%;padding:10px;border:none;border-radius:8px;background:#202020;color:#fff;cursor:pointer;text-align:left;margin-bottom:6px}
-.abas{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
-.aba{padding:12px 20px;border:none;border-radius:10px;cursor:pointer;background:var(--cor-abas);color:var(--texto-abas);font-weight:bold}
-.aba.ativa{background:var(--cor-destaque);color:var(--texto-destaque)}
-.container{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{background:var(--cor-fundo);color:var(--texto-card);padding:20px;border-radius:18px;border:1px solid #1f1f1f}
-.subcard{background:var(--cor-bloco);color:var(--texto-bloco);border:1px solid #1f1f1f;border-radius:16px;padding:18px;margin-bottom:20px}
-.subtitulo{font-size:18px;margin-bottom:18px;color:#60a5fa}
-.subtitulo-roxo{color:#a855f7}
-.campo{margin-bottom:15px}
-label{display:block;margin-bottom:6px;font-weight:bold}
-input{width:100%;padding:12px;border-radius:10px;background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}
-input:focus{outline:none;border:1px solid var(--cor-destaque)}
-button{padding:12px 18px;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
-.salvar{background:var(--cor-destaque);color:var(--texto-destaque)}
-.limpar{background:#dc2626;color:#fff;margin-left:10px}
-.item{padding:15px;border-radius:14px;margin-bottom:15px;border:1px solid #262626;transition:.3s}
-.status-pendente{background:#3a2e00}
-.status-lancada{background:#052e16;opacity:.88}
-.item-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px}
-.info-esquerda{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.badge-id{background:#2563eb;color:#fff;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:bold}
-.status-box{display:flex;align-items:center;gap:8px;background:#0d0d0d;padding:8px 12px;border-radius:10px;border:1px solid #262626}
-.status-box label{margin:0;font-size:14px;cursor:pointer}
-.status-box input{width:auto}
-textarea{width:100%;height:125px;border-radius:10px;padding:10px;resize:none;background:#090909;color:#fff;margin-top:10px;border:1px solid #202020;font-size:14px}
-.acoes{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
-.btn-copiar{background:var(--cor-destaque);color:var(--texto-destaque)}
-.btn-discord{background:#7c3aed;color:#fff}
-.btn-excluir{background:#dc2626;color:#fff}
-.btn-editar{background:#f59e0b;color:#fff}
-.abas-scripts{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
-.aba-script{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;background:var(--cor-abas);color:var(--texto-abas);font-size:14px;font-weight:bold;transition:.3s}
-.aba-script:hover{background:#202020}
-.aba-script.ativa{background:var(--cor-destaque);color:var(--texto-destaque)}
-.script-item{padding:16px;border-radius:12px;margin-bottom:12px;border:1px solid #262626;background:var(--cor-bloco);color:var(--texto-bloco);transition:.3s}
-.script-item:hover{border-color:var(--cor-destaque)}
-.script-text{font-size:14px;line-height:1.6;margin-bottom:12px;color:var(--texto-bloco)}
-.script-btn{width:100%;padding:8px 12px;border:none;border-radius:6px;background:var(--cor-destaque);color:var(--texto-destaque);cursor:pointer;font-weight:600;font-size:13px;transition:.3s;margin-bottom:8px}
-.script-btn:hover{background:#1d4ed8}
-.script-btn.copiado{background:#16a34a}
-.color-picker{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.color-option{width:40px;height:40px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:.3s;padding:0}
-.color-option:hover{border-color:#fff;transform:scale(1.1)}
-.color-picker input[type=color]{width:40px;height:40px;padding:2px}
-.script-acoes{display:flex;gap:8px;margin-top:8px}
-.btn-editar-script,.btn-excluir-script{flex:1;padding:8px 12px;border:none;border-radius:6px;color:#fff;cursor:pointer;font-weight:600;font-size:13px;transition:.3s}
-.btn-editar-script{background:#f59e0b}.btn-editar-script:hover{background:#d97706}
-.btn-excluir-script{background:#dc2626}.btn-excluir-script:hover{background:#b91c1c}
-.radio-group{display:flex;gap:20px;margin-top:10px;flex-wrap:wrap}
-.radio-group label{display:flex;align-items:center;gap:8px}
-.radio-group input{width:auto}
-.input-pesquisa{width:100%;padding:14px 16px;border:1px solid #2a2a2a;border-radius:12px;background:#0a0a0a;color:#fff;font-size:14px;transition:.3s}
-.input-pesquisa:focus{outline:none;border-color:var(--cor-destaque);background:#0f0f0f}
-.periodo-selector{display:flex;gap:8px;flex-wrap:wrap}
-.periodo-label{display:flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid #2a2a2a;border-radius:10px;cursor:pointer;transition:.3s;background:var(--cor-abas);color:var(--texto-abas);margin:0}
-.periodo-label:hover{border-color:var(--cor-destaque);background:#0f0f0f}
-.periodo-label input{display:none}
-.periodo-label span{font-size:13px;font-weight:500}
-.gerenciamento-scripts{margin-top:20px}
-.gerenciamento-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #2a2a2a;flex-wrap:wrap;gap:10px}
-.gerenciamento-header h2{font-size:18px}
-.abas-gerenciamento{display:flex;gap:8px}
-.aba-gerenciamento{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;background:var(--cor-abas);color:#888;font-weight:600;font-size:13px;transition:.3s}
-.aba-gerenciamento:hover{background:#1a1a1a;color:#fff}
-.aba-gerenciamento.ativa{background:var(--cor-destaque);color:var(--texto-destaque)}
-.conteudo-gerenciamento{animation:fadeIn .3s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-.input-select,.input-text,.input-textarea{width:100%;padding:12px 14px;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a;color:#fff;font-size:14px;transition:.3s}
-.input-select:focus,.input-text:focus,.input-textarea:focus{outline:none;border-color:var(--cor-destaque);background:#0f0f0f}
-.input-textarea{resize:vertical;min-height:100px;font-family:Arial,sans-serif;line-height:1.5;margin-top:0}
-.btn-primario{width:100%;padding:12px 20px;border:none;border-radius:10px;background:var(--cor-destaque);color:var(--texto-destaque);font-weight:600;font-size:14px;cursor:pointer;transition:.3s}
-.btn-primario:hover{filter:brightness(.85);transform:translateY(-2px)}
-.btn-secundario{padding:10px 16px;border:none;border-radius:8px;background:#3b82f6;color:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:.3s}
-.btn-secundario:hover{background:#2563eb}
-.btn-danger{padding:10px 16px;border:none;border-radius:8px;background:#dc2626;color:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:.3s}
-.btn-danger:hover{background:#b91c1c}
-.divider{height:1px;background:#2a2a2a;margin:20px 0}
-.input-group{display:flex;gap:10px}
-.input-group select{flex:1}
-.input-group button{flex-shrink:0}
-.contador{background:var(--cor-fundo);padding:15px;border-radius:14px;margin-bottom:20px;border:1px solid #262626;font-weight:bold;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.contador-info{display:flex;gap:20px;flex-wrap:wrap}
-.btn-limpar-mini{background:#b91c1c;color:#fff;border:none;width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:18px;padding:0}
-/* Editor do modelo da O.S. */
-.campo-modelo{background:var(--cor-bloco);border:1px solid #262626;border-radius:12px;padding:12px;margin-bottom:10px}
-.campo-modelo-topo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.campo-modelo-topo input{flex:1;min-width:140px}
-.campo-modelo-topo select,.campo-modelo-extra select{padding:10px;border-radius:8px;background:#151515;color:#fff;border:1px solid #2a2a2a}
-.campo-modelo textarea{height:80px}
-.mini-btn{padding:8px 12px;background:#202020;color:#fff;border-radius:8px}
-.opcoes-os label{display:flex;align-items:center;gap:8px;font-weight:normal;margin-bottom:4px}
-.opcoes-os input{width:auto}
-.campo-modelo-extra{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.campo-modelo-extra label{display:flex;align-items:center;gap:8px;font-weight:normal;font-size:13px;margin:0}
-.campo-modelo-extra input[type=checkbox]{width:auto}
-.chk{display:flex;align-items:center;gap:8px;font-weight:normal;font-size:14px;margin:0 0 6px}
-.chk input{width:auto}
-/* Cores personalizáveis */
-.color-option.selecionado{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.5)}
-.cor-linha{display:flex;gap:10px;align-items:center;margin-top:10px}
-.cor-linha input[type=text]{flex:1;font-family:monospace;text-transform:uppercase}
-.cor-linha input[type=color]{width:46px;height:42px;padding:2px;flex-shrink:0}
-.cor-bloco{padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid #2a2a2a}
-/* Tema claro */
-.light-mode{--cor-site:#e5e7eb;--cor-fundo:#fff;--cor-bloco:#f3f4f6;--cor-abas:#fff;--texto-site:#111827;--texto-card:#111827;--texto-bloco:#111827;--texto-abas:#000}
-.light-mode textarea,.light-mode input{background:#fff;color:#000}
-.light-mode .btn-config,.light-mode .menu-config,.light-mode .campo-modelo-topo select,.light-mode .campo-modelo-extra select,.light-mode .mini-btn{background:#fff;color:#000}
-.light-mode .menu-config button{background:#f3f4f6;color:#000}
+/* ===== Base ===== */
+:root{
+.btn-copiar:hover,.script-btn:hover{background:color-mix(in srgb,var(--cor-destaque) 18%,transparent)}
+.script-btn.copiado{color:var(--lancada);border-color:var(--lancada);background:color-mix(in srgb,var(--lancada) 12%,transparent)}
+.btn-discord{color:#a78bfa}
+.btn-sgp{color:var(--lancada);border-color:color-mix(in srgb,var(--lancada) 40%,transparent);background:color-mix(in srgb,var(--lancada) 9%,transparent)}
+.btn-sgp:hover{background:color-mix(in srgb,var(--lancada) 18%,transparent)}
+.btn-sgp:disabled{opacity:.6;cursor:wait}
+.btn-excluir,.btn-excluir-script,.btn-danger{color:var(--perigo)}
+.btn-excluir:hover,.btn-excluir-script:hover,.btn-danger:hover{background:color-mix(in srgb,var(--perigo) 12%,transparent)}
+.mini-btn,.btn-limpar-mini{padding:5px 10px;font-size:12.5px}
+.btn-editar-script:hover,.btn-excluir-script:hover{opacity:1}
+ 
+/* ===== Gerenciar ===== */
+.gerenciamento-scripts{margin-top:18px}
+.btn-gerenciar{
+    display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+    padding:11px;border:1px dashed var(--borda);border-radius:12px;
+    background:transparent;color:inherit;opacity:.65;font-size:13px;font-weight:500;
+    margin-bottom:14px;transition:opacity .15s,border-color .15s,background .15s;
+}
+.btn-gerenciar:hover{opacity:1;border-color:color-mix(in srgb,var(--cor-destaque) 45%,transparent);background:var(--hover)}
+.btn-gerenciar .bg-icone{
+    display:grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:12px;
+    background:color-mix(in srgb,var(--cor-destaque) 12%,transparent);color:var(--cor-destaque);
+}
+.btn-gerenciar .seta{transition:transform .2s ease;font-size:11px}
+.btn-gerenciar.aberto .seta{transform:rotate(180deg)}
+.gerenciamento-scripts{margin-top:0;border-top:2px solid color-mix(in srgb,var(--cor-destaque) 35%,transparent)}
+.gerenciamento-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--borda)}
+.gerenciamento-header h2{margin:0}
+.abas-gerenciamento{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--borda);border-radius:9px}
+}
+ 
+/* ===== Janelas ===== */
+#modalPersonalizacao,#modalModelo,#modalSync,#modalAbas{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(3px);padding:16px}
+#modalPersonalizacao .card,#modalModelo .card,#modalSync .card,#modalAbas .card{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#modalPersonalizacao,#modalModelo,#modalSync,#modalAbas,#modalSGP{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(3px);padding:16px}
+#modalPersonalizacao .card,#modalModelo .card,#modalSync .card,#modalAbas .card,#modalSGP .card{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#avisoSync{background:var(--cor-bloco)!important;color:var(--texto-site)!important;border:1px solid var(--borda);border-radius:10px!important;padding:8px 12px!important;font-size:13px!important;margin-bottom:16px!important}
+ 
+/* ===== Tema claro ===== */
+    --texto-site:#1b1f27;--texto-card:#1b1f27;--texto-bloco:#1b1f27;--texto-abas:#1b1f27;
+    --borda:rgba(60,64,80,.16);--hover:rgba(60,64,80,.07);--campo:rgba(60,64,80,.045);
+}
+.light-mode .menu-config,.light-mode #modalPersonalizacao .card,.light-mode #modalModelo .card,.light-mode #modalSync .card,.light-mode #modalAbas .card{box-shadow:0 10px 30px rgba(20,24,40,.14)}
+.light-mode .menu-config,.light-mode #modalPersonalizacao .card,.light-mode #modalModelo .card,.light-mode #modalSync .card,.light-mode #modalAbas .card,.light-mode #modalSGP .card{box-shadow:0 10px 30px rgba(20,24,40,.14)}
+ 
+/* ===== Responsivo e acessibilidade ===== */
 @media(max-width:900px){.container{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-
-<div id="conteudoPrincipal">
-
-<div id="avisoSync" style="display:none;background:#1e3a8a;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:15px;font-size:14px;">
-☁️ Entre na sua conta para carregar seus scripts neste computador.
-<button class="mini-btn" style="margin-left:10px;" onclick="abrirSync()">Entrar</button>
 </div>
-
+ 
 <div class="topo">
 <h1>Painel</h1>
+<h1>Assistente NOC</h1>
 <div class="config">
-<button class="btn-config" onclick="abrirConfig()">⚙️</button>
+<button class="btn-config" onclick="abrirConfig()" title="Configurações">⚙</button>
 <div class="menu-config" id="menuConfig">
-<button onclick="trocarTema()">🌙 Alternar Tema</button>
-<button onclick="abrirPersonalizacao()">🎨 Personalizar</button>
-<button onclick="abrirModelos()">📝 Modelos de texto</button>
-<button onclick="abrirSync()">☁️ Backup e sincronização</button>
+<button onclick="trocarTema()">Alternar tema</button>
+<button onclick="abrirPersonalizacao()">Cores</button>
+<button onclick="abrirAbas()">Abas e layout</button>
+<button onclick="abrirModelos()">Modelos de texto</button>
+<button onclick="abrirSGP()">Integração SGP</button>
+<button onclick="abrirSync()">Conta e backup</button>
 </div>
 </div>
-</div>
-
-<div class="abas">
-<button class="aba ativa" onclick="trocarAba('scripts', event)">📋 Scripts de Atendimento</button>
-<button class="aba" onclick="trocarAba('os', event)">Ordens de Serviço</button>
-<button class="aba" onclick="trocarAba('rota', event)">Rotas Down</button>
-<button class="aba" onclick="trocarAba('transferencia', event)">Transferência de Endereço</button>
-</div>
-
-<!-- O.S -->
-<div id="paginaOS">
-<div class="container">
-
-<div class="card">
-<h2 id="tituloOS">Nova O.S.</h2>
-
-<div class="subcard">
-<h3 class="subtitulo">📋 Dados da O.S.</h3>
-<div id="camposOS"></div>
-</div>
-
-<div class="subcard">
-<h3 class="subtitulo subtitulo-roxo">📢 Dados do Chamado</h3>
-<div class="campo"><label>ID Contrato</label><input type="text" id="contrato"></div>
-<div class="campo"><label>Código Problema</label><input type="text" id="codigoProblema"></div>
-<div class="campo"><label>POP / Bairro</label><input type="text" id="pop"></div>
-</div>
-
-<button class="salvar" onclick="salvar('os')">Salvar</button>
-<button class="limpar" onclick="limpar('os')">Limpar</button>
-<button class="limpar" id="btnCancelarOS" onclick="cancelarEdicao('os')" style="display:none;">Cancelar Edição</button>
-</div>
-
-<div class="card">
-<h2>Fila de O.S.</h2>
-<div class="contador">
-<div class="contador-info" id="contadorOS"><span>🟡 Pendentes: 0</span><span>🟢 Lançadas: 0</span></div>
-<button class="btn-limpar-mini" onclick="limparLancadas('os')" title="Limpar lançadas">🧹</button>
-</div>
-<div class="campo"><input type="text" id="pesquisaOS" placeholder="Pesquisar por ID ou texto..." onkeyup="renderizar('os')"></div>
-<div id="listaOS"></div>
-</div>
-
-</div>
-</div>
-
-<!-- ROTAS -->
-<div id="paginaRota" style="display:none;">
-<div class="container">
-
-<div class="card">
-<h2 id="tituloRota">Nova Rota Down</h2>
-<div id="camposRota"></div>
-<button class="salvar" onclick="salvar('rota')">Salvar</button>
-<button class="limpar" onclick="limpar('rota')">Limpar</button>
-<button class="limpar" id="btnCancelarRota" onclick="cancelarEdicao('rota')" style="display:none;">Cancelar Edição</button>
-</div>
-
-<div class="card">
-<h2>Fila de Rotas</h2>
-<div class="contador">
-<div class="contador-info" id="contadorRotas"><span>🟡 Pendentes: 0</span><span>🟢 Lançadas: 0</span></div>
-<button class="btn-limpar-mini" onclick="limparLancadas('rota')" title="Limpar lançadas">🧹</button>
-</div>
-<div id="listaRotas"></div>
-</div>
-
-</div>
-</div>
-
-<!-- TRANSFERÊNCIA -->
-<div id="paginaTransferencia" style="display:none;">
-<div class="container">
-
-<div class="card">
-<h2 id="tituloTransferencia">Nova Transferência</h2>
-<div class="campo"><label>ID Contrato</label><input type="text" id="tContrato"></div>
-<div id="camposTransferencia"></div>
-<button class="salvar" onclick="salvar('transferencia')">Salvar</button>
-<button class="limpar" onclick="limpar('transferencia')">Limpar</button>
-<button class="limpar" id="btnCancelarTransferencia" onclick="cancelarEdicao('transferencia')" style="display:none;">Cancelar Edição</button>
-</div>
-
-<div class="card">
-<h2>Transferências</h2>
-<div class="contador">
-<div class="contador-info" id="contadorTransferencias"><span>🟡 Pendentes: 0</span><span>🟢 Lançadas: 0</span></div>
-<button class="btn-limpar-mini" onclick="limparLancadas('transferencia')" title="Limpar lançadas">🧹</button>
-</div>
-<div id="listaTransferencias"></div>
-</div>
-
-</div>
-</div>
-
-<!-- PERSONALIZAÇÃO -->
-<div id="modalPersonalizacao" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
-<div class="card" style="max-width:520px;width:92%;max-height:90vh;overflow-y:auto;">
-<h2>🎨 Personalização</h2>
-<p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Escolha uma cor pronta ou digite o código da cor que quiser (ex.: #B027F5). Você vê o resultado na hora.</p>
-<div id="listaCores"></div>
-<div class="acoes">
-<button class="salvar" onclick="salvarPersonalizacao()">💾 Salvar</button>
-<button class="btn-excluir" onclick="restaurarCoresPadrao()">↺ Restaurar padrão</button>
-<button class="limpar" style="margin-left:0;" onclick="fecharPersonalizacao()">✖ Fechar</button>
-</div>
-</div>
-</div>
-
-<!-- MODELOS DE TEXTO -->
-<div id="modalModelo" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
-<div class="card" style="max-width:640px;width:92%;max-height:90vh;overflow-y:auto;">
-<h2>📝 Modelos de texto</h2>
-<p style="margin:10px 0 15px;font-size:14px;opacity:.8;">Monte os campos do jeito que você usa. O texto copiado segue exatamente essa ordem.</p>
-
-<div class="abas-scripts" id="abasModelo"></div>
-
-<label style="display:flex;align-items:center;gap:8px;font-weight:normal;margin-bottom:15px;">
-<input type="checkbox" id="chkMaiusculas" style="width:auto;" onchange="rascunhos[abaModelo].maiusculas=this.checked; atualizarPreviaModelo()">
-Escrever os nomes dos campos em MAIÚSCULAS no texto
-</label>
-
-<div id="editorModelo"></div>
-
-<div class="acoes" style="margin-top:0;">
-<button class="btn-secundario" onclick="adicionarCampoModelo('texto')">➕ Campo de texto</button>
-<button class="btn-secundario" onclick="adicionarCampoModelo('opcoes')">➕ Opções de marcar</button>
-<button class="btn-secundario" onclick="adicionarCampoModelo('fixo')">➕ Texto fixo</button>
-</div>
-
-<div class="divider"></div>
-
-<label>Prévia</label>
-<textarea id="previaModelo" readonly style="height:170px;"></textarea>
-
-<div class="acoes">
-<button class="salvar" onclick="salvarModelos()">💾 Salvar modelos</button>
-<button class="btn-excluir" onclick="restaurarModeloPadrao()">↺ Restaurar padrão desta aba</button>
-<button class="limpar" style="margin-left:0;" onclick="fecharModelos()">✖ Fechar</button>
-</div>
-
-</div>
-</div>
-
-<!-- BACKUP E SINCRONIZAÇÃO -->
-<div id="modalSync" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
-<div class="card" style="max-width:620px;width:92%;max-height:90vh;overflow-y:auto;">
-<h2>☁️ Backup e sincronização</h2>
-<p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Entre na sua conta para seus scripts, modelos e cores acompanharem você em qualquer computador. O backup em arquivo é uma segurança extra.</p>
-
-<div class="subcard">
-<h3 class="subtitulo">☁️ Conta na nuvem</h3>
-
-<p id="nuvemNaoConfigurada" style="display:none;font-size:14px;line-height:1.5;"></p>
-
-<div id="nuvemConfigurada" style="display:none;">
-<p style="font-size:14px;opacity:.85;margin-bottom:12px;line-height:1.5;">Entre com seu e-mail e senha em qualquer computador: seus scripts, categorias, modelos e cores aparecem sozinhos e ficam sempre atualizados.</p>
-<p id="statusSync" style="font-weight:bold;margin-bottom:12px;font-size:14px;"></p>
-
-<div id="nuvemDeslogado">
-<div class="campo"><label>E-mail</label><input type="email" id="syncEmail" autocomplete="username"></div>
-<div class="campo"><label>Senha</label><input type="password" id="syncSenha" autocomplete="current-password"></div>
-<label class="chk"><input type="checkbox" id="syncManter"> Manter conectado neste computador (use só no seu computador pessoal)</label>
-<div class="acoes" style="align-items:center;">
-<button class="salvar" onclick="entrarNuvem()">Entrar</button>
-<button class="btn-secundario" id="btnCriarConta" onclick="criarContaNuvem()">Criar conta</button>
-<button class="mini-btn" onclick="esqueciSenhaNuvem()">Esqueci a senha</button>
-</div>
-</div>
-
-<div id="nuvemLogado" style="display:none;">
-<label class="chk"><input type="checkbox" id="syncFilasChk" onchange="alternarSyncFilas(this.checked)"> Sincronizar também as filas (O.S., Rotas e Transferências)</label>
-<small style="opacity:.7;display:block;margin-bottom:10px;">Ao ligar, as filas deste computador passam a valer na nuvem.</small>
-<div class="acoes">
-<button class="btn-secundario" onclick="sincronizarAgora()">🔄 Sincronizar agora</button>
-<button class="btn-danger" onclick="sairNuvem()">Sair</button>
-<button class="mini-btn" onclick="restaurarAntesSync()">↩ Desfazer a última sincronização</button>
-</div>
-</div>
-</div>
-</div>
-
-<div class="subcard">
-<h3 class="subtitulo">⬇ Exportar backup</h3>
-<label class="chk"><input type="checkbox" id="expScripts" checked> Scripts e categorias</label>
-<label class="chk"><input type="checkbox" id="expModelos" checked> Modelos de texto</label>
-<label class="chk"><input type="checkbox" id="expCores" checked> Cores</label>
-<label class="chk"><input type="checkbox" id="expFilas"> Filas (O.S., Rotas e Transferências)</label>
-<button class="btn-primario" style="margin-top:10px;" onclick="exportarBackup()">⬇ Baixar arquivo de backup</button>
-</div>
-
-<div class="subcard">
-<h3 class="subtitulo subtitulo-roxo">⬆ Importar backup</h3>
-<div class="campo"><input type="file" id="arqImportar" accept=".json,application/json"></div>
-<label class="chk"><input type="checkbox" id="impScripts" checked> Scripts e categorias</label>
-<label class="chk"><input type="checkbox" id="impModelos" checked> Modelos de texto</label>
-<label class="chk"><input type="checkbox" id="impCores" checked> Cores</label>
-<label class="chk"><input type="checkbox" id="impFilas"> Filas (O.S., Rotas e Transferências)</label>
-<div class="campo" style="margin-top:10px;">
-<select id="impModo" class="input-select">
-<option value="mesclar">Somar ao que já tenho (não apaga nada)</option>
-<option value="substituir">Substituir o que tenho</option>
-</select>
-<small style="opacity:.7;display:block;margin-top:6px;">Modelos e cores sempre substituem os atuais quando marcados.</small>
-</div>
-<button class="btn-primario" onclick="importarBackup()">⬆ Importar</button>
-</div>
-
-<div class="acoes"><button class="limpar" style="margin-left:0;" onclick="fecharSync()">✖ Fechar</button></div>
-</div>
-</div>
-
-<!-- SCRIPTS DE ATENDIMENTO -->
-<div id="paginaScripts" style="display:none;">
-
-<div class="card">
-<h2>📋 Scripts de Atendimento</h2>
-<div class="campo"><input type="text" id="pesquisaScripts" class="input-pesquisa" placeholder="🔍 Pesquisar scripts..." onkeyup="renderizarScripts()"></div>
-<div class="campo" id="seletorPeriodo">
-<div class="periodo-selector">
-<label class="periodo-label"><input type="radio" name="periodoDia" value="dia" checked onchange="mudarPeriodo(this.value)"><span>🌅 Dia</span></label>
-<label class="periodo-label"><input type="radio" name="periodoDia" value="tarde" onchange="mudarPeriodo(this.value)"><span>🌤️ Tarde</span></label>
-<label class="periodo-label"><input type="radio" name="periodoDia" value="noite" onchange="mudarPeriodo(this.value)"><span>🌙 Noite</span></label>
-</div>
-</div>
-<div class="abas-scripts" id="abasScripts"></div>
 <div id="listaScripts"></div>
 </div>
-
+ 
 <div class="card gerenciamento-scripts">
+<button class="btn-gerenciar" id="btnGerenciar" onclick="alternarGerenciamento()">
+<span class="bg-icone">⚙</span><span>Gerenciar scripts e categorias</span><span class="seta">▾</span>
+</button>
+ 
+<div class="card gerenciamento-scripts" id="cardGerenciar" style="display:none;">
 <div class="gerenciamento-header">
-<h2>✏️ Gerenciar</h2>
+<h2>Gerenciar</h2>
 <div class="abas-gerenciamento">
-<button class="aba-gerenciamento ativa" onclick="mostrarGerenciamento('scripts')" id="btnGerenciarScripts">📝 Scripts</button>
-<button class="aba-gerenciamento" onclick="mostrarGerenciamento('categorias')" id="btnGerenciarCategorias">📁 Categorias</button>
-</div>
-</div>
-
+ 
 <div id="gerenciarScripts" class="conteudo-gerenciamento">
 <div class="campo"><label>Categoria</label><select id="novaCategoriaScript" class="input-select"></select></div>
 <div class="campo"><label>Texto do Script</label><textarea id="novoScriptTexto" class="input-textarea" rows="4" placeholder="Digite o texto do script aqui... (use PERIODO para saudações dinâmicas)"></textarea></div>
-<button class="btn-primario" id="btnAddScript" onclick="adicionarScript()">➕ Adicionar Script</button>
+<button class="btn-primario" id="btnAddScript" onclick="adicionarScript()">Adicionar script</button>
+<div class="campo"><label>Script</label><textarea id="novoScriptTexto" class="input-textarea" rows="4" placeholder="Digite o script… (PERIODO vira Bom dia/tarde/noite)"></textarea></div>
+<button class="btn-primario" id="btnAddScript" onclick="adicionarScript()">Adicionar</button>
 </div>
-
+ 
 <div id="gerenciarCategorias" class="conteudo-gerenciamento" style="display:none;">
 <div class="campo"><label>Nome da Categoria</label><input type="text" id="novaCategoriaNome" class="input-text" placeholder="Ex: Suporte Técnico"></div>
 <div class="campo"><label>Ícone (emoji)</label><input type="text" id="novaCategoriaIcone" class="input-text" placeholder="Ex: 🔧" maxlength="2"></div>
-<button class="btn-primario" id="btnAddCategoria" onclick="adicionarCategoria()">➕ Adicionar Categoria</button>
+<button class="btn-primario" id="btnAddCategoria" onclick="adicionarCategoria()">Adicionar categoria</button>
 <div class="divider"></div>
 <div class="campo">
 <label>Editar Categoria</label>
+<div class="campo"><label>Nova categoria</label>
 <div class="input-group">
 <select id="editarCategoriaSelect" class="input-select"><option value="">Selecione uma categoria...</option></select>
-<button class="btn-secundario" onclick="carregarCategoriaParaEdicao()">✏️ Editar</button>
+<input type="text" id="novaCategoriaNome" class="input-text" placeholder="Nome">
+<input type="text" id="novaCategoriaIcone" class="input-text" placeholder="😊" maxlength="2" style="max-width:64px;flex-shrink:0;">
+<button class="btn-primario" id="btnAddCategoria" onclick="adicionarCategoria()">Adicionar</button>
+</div></div>
+<div class="campo"><label>Editar ou excluir</label>
+<div class="input-group">
+<select id="editarCategoriaSelect" class="input-select"><option value="">Selecione…</option></select>
+<button class="btn-secundario" onclick="carregarCategoriaParaEdicao()">Editar</button>
 </div>
 </div>
 <div class="campo">
 <label>Excluir Categoria</label>
 <div class="input-group">
 <select id="excluirCategoriaSelect" class="input-select"><option value="">Selecione uma categoria...</option></select>
-<button class="btn-danger" onclick="excluirCategoriaSelecionada()">🗑 Excluir</button>
+<div class="input-group" style="margin-top:6px;">
+<select id="excluirCategoriaSelect" class="input-select"><option value="">Selecione…</option></select>
+<button class="btn-danger" onclick="excluirCategoriaSelecionada()">Excluir</button>
+</div></div>
 </div>
 </div>
 </div>
 </div>
-
+ 
 </div>
 </div>
-
+<div id="modalPersonalizacao" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:520px;width:92%;max-height:90vh;overflow-y:auto;">
+<h2>🎨 Personalização</h2>
+<p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Escolha uma cor pronta ou digite o código da cor que quiser (ex.: #B027F5). Você vê o resultado na hora.</p>
+<p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Escolha uma cor pronta ou digite o código (ex.: #B027F5). A mudança aparece na hora.</p>
+<div id="listaCores"></div>
+<div class="acoes">
+<button class="salvar" onclick="salvarPersonalizacao()">💾 Salvar</button>
+</div>
+</div>
+ 
+<!-- INTEGRAÇÃO SGP -->
+<div id="modalSGP" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:520px;width:92%;max-height:90vh;overflow-y:auto;">
+<h2>🔌 Integração SGP</h2>
+<p style="margin:10px 0 18px;font-size:14px;opacity:.8;line-height:1.5;">Conecte o Assistente NOC ao SGP da empresa para enviar as O.S. direto de lá. Cada operador usa o <b>próprio login e senha</b> do SGP — ficam salvos só neste computador.</p>
+ 
+<div class="subcard">
+<h3 class="subtitulo">Conexão</h3>
+<div class="campo"><label>Endereço do SGP</label><input type="text" id="sgpUrl" placeholder="https://alternativaip.sgp.net.br"></div>
+<div class="campo"><label>Usuário do SGP</label><input type="text" id="sgpUsuario" autocomplete="username"></div>
+<div class="campo"><label>Senha do SGP</label><input type="password" id="sgpSenha" autocomplete="current-password"></div>
+<label class="chk"><input type="checkbox" id="sgpLembrar"> Lembrar senha neste computador</label>
+<p id="statusSGP" style="font-size:13px;margin-top:10px;min-height:18px;"></p>
+<div class="acoes" style="align-items:center;">
+<button class="salvar" onclick="salvarSGP()">Salvar</button>
+<button class="btn-secundario" onclick="testarSGP()">Testar conexão</button>
+<button class="mini-btn" onclick="debugOcorrencias()" title="Diagnóstico">Debug</button>
+<button class="limpar" style="margin-left:0;" onclick="fecharSGP()">Fechar</button>
+</div>
+</div>
+ 
+<div class="subcard">
+<h3 class="subtitulo">Envio de O.S.</h3>
+<p style="font-size:13px;opacity:.8;line-height:1.5;">Nas O.S. da fila aparece o botão <b>"Enviar pro SGP"</b>. Ele cria a ordem de serviço no SGP com os dados preenchidos no Assistente NOC.</p>
+<p style="font-size:12px;opacity:.6;margin-top:8px;">⚠️ O mapeamento dos campos do SGP está sendo ajustado — se o envio falhar, me avise o erro que aparece.</p>
+</div>
+</div>
+</div>
+ 
+</div>
+ 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-/* =====================================================================
-   SINCRONIZAÇÃO NA NUVEM (Firebase)
-   Cole abaixo os dados do seu projeto (passo a passo no guia-nuvem.md).
-   Enquanto "apiKey" estiver vazio, o painel funciona normalmente, só sem nuvem.
-   ===================================================================== */
-const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyDJSOICMfAkqAOKof2_shwczeChA40oB-s",
-    authDomain: "painel-atendimento-9d693.firebaseapp.com",
-    projectId: "painel-atendimento-9d693",
-    storageBucket: "painel-atendimento-9d693.firebasestorage.app",
-    messagingSenderId: "563449937279",
-    appId: "1:563449937279:web:439c9d8755f72ffe322e4a"
-};
-
-// true = cada pessoa pode criar a própria conta na tela de login.
-// false = só entra quem você cadastrar no painel do Firebase.
-const PERMITIR_CRIAR_CONTA = true;
-
-const $ = id => document.getElementById(id);
-const val = id => $(id).value;
-const radio = nome => document.querySelector(`input[name="${nome}"]:checked`).value;
-const setRadio = (nome, v) => { const r = document.querySelector(`input[name="${nome}"][value="${v}"]`); if(r) r.checked = true; };
-// Chaves que fazem parte da configuração pessoal (sincronizadas com a nuvem)
-const CHAVES_FILAS = ["ordens","rotas","transferencias"];
-const CHAVES_SYNC = ["scriptsDeAtendimento","categoriasScripts","personalizacao","modeloOS","modeloRota","modeloTransferencia"];
-const salvarLS = (k, v) => {
-    localStorage.setItem(k, JSON.stringify(v));
-    if(CHAVES_SYNC.includes(k) || (CHAVES_FILAS.includes(k) && syncFilasAtivo())) agendarSync();
-};
-const escaparHTML = t => String(t ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-
-let ordens = [], rotas = [], transferencias = [];
-let editandoOS = null, editandoRota = null, editandoTransferencia = null;
-let categoriaScriptAtual = "saudacao";
-let periodoDia = "dia";
-let personalizacao = {};
-let editandoScript = null, editandoCategoria = null;
-
-let categoriasScripts = [
-{id:"saudacao", nome:"Saudação", icone:"👋"},
-{id:"suporte", nome:"Suporte Técnico", icone:"🔧"},
-{id:"visita", nome:"Visita Técnica", icone:"🏠"},
-{id:"rota", nome:"Rota / Indisponibilidade", icone:"🛣️"},
-{id:"procedimentos", nome:"Procedimentos", icone:"⚙️"},
-{id:"fidelidade", nome:"Fidelidade", icone:"🔄"}
-];
-
-let scriptsDeAtendimento = {
-
-saudacao: [
-"PERIODO, em que posso te ajudar?",
-"PERIODO, irei verificar para você, só um momento.",
-"PERIODO! Sou do setor de Suporte da Alternativa. Sua localidade estava passando por uma indisponibilidade, Os reparos já foram finalizado e em sistema consta conectado, poderia verificar se normalizou ?"
-],
-
-suporte: [
-"Poderia me informar se seriam dois aparelhos(FIBRA + ROTEADOR) ou se seria apenas um aparelho(ROTEADOR)?"
-],
-
-visita: [
-"Nesse caso, seria preciso uma visita técnica para o técnico estar verificando, a visita técnica teria o prazo de 24h uteis com nossos técnicos podendo ir o quanto antes. você me autoriza abrir a ordem de serviço?",
-"",
-`Preciso que confirme o endereço completo, por gentileza.
-Nome da rua:
-Número da casa:
-Bairro:
-Cidade:
-
-Qual o ponto de referência mais próximo da sua casa?
-
-Sua disponibilidade para receber o técnico manhã, tarde ou o dia todo?
-
-*CASO NÃO CONFIRME TODAS AS INFORMAÇÕES ACIMA A ORDEM DE SERVIÇO NÃO SERÁ ABERTA*`,
-"",
-"Verifiquei em sistema que existe uma ordem de serviço em aberta para o técnico estar indo ao local, mas a empresa dispõe do prazo de 24 horas úteis a partir da data e hora em que foi aberto a ordem de serviço para efetuar esse atendimento. No caso horas úteis conta das 9hrs da manhã até as 18hrs de segunda a sexta. Trabalhamos nos finais de semana, mas com uma equipe reduzida. Nesse caso, somente estar aguardando. Referente ao meu atendimento, ajudo em algo mais?",
-"",
-`Sua ordem de serviço já se encontra com nossa equipe técnica, é só aguardar. A empresa dispõe do prazo máximo de 24 horas úteis (aproximadamente dois dias e meios, não sendo contabilizados finais de semana e/ou feriados) a partir da data e hora em que foi aberto a ordem de serviço para efetuar esse atendimento, contudo nossa equipe técnica faz o máximo para realizar esse atendimento o mais rápido possível.
-Numero do Protocolo de solicitação:`
-],
-
-rota: [
-"Pedimos desculpas pelo transtorno. No momento estamos com uma aparente indisponibilidade no local, nossa equipe está tomando todas as medidas cabíveis para normalizar a conexão. O prazo para normalização no momento é até o fim do dia, porém não se prenda a este prazo, somente aguardar com o equipamento ligado que a conexão retornará automaticamente após a indisponibilidade. Caso precise de uma nova informação, somente nos enviar uma nova mensagem. Ajudo em algo mais?"
-],
-
-procedimentos: [
-`Vou realizar alguns procedimentos em sistema
-Poderia por gentileza retirar seu roteador da tomada, aguardar de 15s segundos e ligar novamente?
-Apôs isso, Verifica se normalizou por gentileza. Assim que verificar me avisa.`,
-"",
-`Vou realizar algumas atualizações em sistema
-Poderia por gentileza retirar seu roteador da tomada, aguardar de 15s segundos e ligar novamente?
-Apôs isso, Verifica se normalizou por gentileza. Assim que verificar me avisa.`
-],
-
-fidelidade: [
-"Obrigado por aguardar, sua fidelidade foi renovada, A partir de 2026, a fidelidade será renovada automaticamente após cada ciclo de 12 meses. Caso deseje cancelar o plano sem pagar a taxa de quebra de contrato, é necessário entrar em contato com até 30 dias de antecedência da renovação e solicitar o cancelamento da fidelidade. Após o término dos 12 meses, você poderá encerrar o contrato sem custos adicionais.",
-"",
-"Sua fidelidade foi renovada com sucesso! A partir de 2026, a renovação será automática a cada 12 meses. Caso queira cancelar sem multa, entre em contato até 30 dias antes da renovação."
-]
-
-};
-
-/* ===== UTILIDADES COMUNS ===== */
-
-function ordenar(arr){
-    arr.sort((a,b)=> a.status === b.status ? b.id - a.id : (a.status === "PENDENTE" ? -1 : 1));
-}
-
-function contar(arr, idContador){
-    const p = arr.filter(x => x.status === "PENDENTE").length;
-    const l = arr.filter(x => x.status === "LANÇADA").length;
-    $(idContador).innerHTML = `<span>🟡 Pendentes: ${p}</span><span>🟢 Lançadas: ${l}</span>`;
-}
-
-function copiarTexto(texto){
-    navigator.clipboard.writeText(texto);
-    alert("Copiado!");
-}
-
 /* ===== PERSONALIZAÇÃO DE CORES ===== */
-
+ 
 const CORES = [
     {chave:"corDestaque",  rotulo:"Cor de destaque",    dica:"Botões e abas ativas", padrao:"#2563eb", padraoClaro:"#2563eb",
+    {chave:"corDestaque",  rotulo:"Cor principal",       dica:"Botões e itens selecionados", padrao:"#2563eb", padraoClaro:"#2563eb",
      presets:["#2563eb","#dc2626","#16a34a","#9333ea","#f59e0b","#0891b2"]},
-    {chave:"corFundoSite", rotulo:"Fundo do site",      dica:"O fundo atrás de tudo", padrao:"#050505", padraoClaro:"#e5e7eb",
-     presets:["#050505","#0f172a","#1a1033","#0b1f17","#1f1111"]},
-    {chave:"corFundo",     rotulo:"Fundo dos cards",    dica:"Os painéis grandes", padrao:"#151515", padraoClaro:"#ffffff",
-     presets:["#151515","#1a1a2e","#16213e","#0f0f23"]},
-    {chave:"corBloco",     rotulo:"Blocos internos",    dica:"Scripts, formulário da O.S. e áreas de edição", padrao:"#0b0b0b", padraoClaro:"#f3f4f6",
-     presets:["#0b0b0b","#111827","#1e1b2e","#0f1f1a"]},
-    {chave:"corAbas",      rotulo:"Abas e categorias",  dica:"Botões das abas e das categorias de scripts", padrao:"#151515", padraoClaro:"#ffffff",
-     presets:["#151515","#1e293b","#2a1f3d","#1f2937"]}
+    {chave:"corFundoSite", rotulo:"Fundo do site",      dica:"O fundo atrás de tudo", padrao:"#0e1015", padraoClaro:"#f3f4f6",
+    {chave:"corFundoSite", rotulo:"Fundo da página",     dica:"O fundo geral do painel", padrao:"#0e1015", padraoClaro:"#f3f4f6",
+     presets:["#0e1015","#0f172a","#1a1033","#0b1f17","#1f1111"]},
+    {chave:"corFundo",     rotulo:"Fundo dos cards",    dica:"Os painéis grandes", padrao:"#181b22", padraoClaro:"#ffffff",
+    {chave:"corFundo",     rotulo:"Fundo dos cartões",   dica:"Os painéis grandes da tela", padrao:"#181b22", padraoClaro:"#ffffff",
+     presets:["#181b22","#1a1a2e","#16213e","#0f0f23"]},
+    {chave:"corBloco",     rotulo:"Blocos internos",    dica:"Scripts, formulário da O.S. e áreas de edição", padrao:"#13161c", padraoClaro:"#f7f8fa",
+    {chave:"corBloco",     rotulo:"Blocos internos",     dica:"Áreas dentro dos cartões", padrao:"#13161c", padraoClaro:"#f7f8fa",
+     presets:["#13161c","#111827","#1e1b2e","#0f1f1a"]},
+    {chave:"corAbas",      rotulo:"Abas e categorias",  dica:"Botões das abas e das categorias de scripts", padrao:"#181b22", padraoClaro:"#e8eaee",
+    {chave:"corAbas",      rotulo:"Abas e categorias",   dica:"Barra de abas e botões de categoria", padrao:"#181b22", padraoClaro:"#e8eaee",
+     presets:["#181b22","#1e293b","#2a1f3d","#1f2937"]}
 ];
-
-const PADROES = Object.fromEntries(CORES.map(c => [c.chave, c.padrao]));
-const VARS_COR = {corDestaque:"--cor-destaque", corFundoSite:"--cor-site", corFundo:"--cor-fundo", corBloco:"--cor-bloco", corAbas:"--cor-abas"};
-const VARS_TEXTO = {corDestaque:"--texto-destaque", corFundoSite:"--texto-site", corFundo:"--texto-card", corBloco:"--texto-bloco", corAbas:"--texto-abas"};
-
-let personalizacaoOriginal = {};
-
-// Aceita "#B027F5", "B027F5" e "#B2F"; devolve "#b027f5" ou null se for inválido
-function normalizarHex(t){
-    t = String(t || "").trim().replace(/^#/, "");
-    if(/^[0-9a-f]{3}$/i.test(t)) t = t.split("").map(c => c + c).join("");
-    return /^[0-9a-f]{6}$/i.test(t) ? "#" + t.toLowerCase() : null;
-}
-
-// Escolhe texto claro ou escuro conforme o brilho da cor, para não ficar ilegível
-function textoPara(hex){
-    const n = parseInt(hex.slice(1), 16);
-    const brilho = (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
-    return brilho > 150 ? "#111827" : "#ffffff";
-}
-
-// Cor personalizada de verdade (null = usar o padrão do tema atual, claro ou escuro)
-function corCustom(chave){
-    const v = normalizarHex(personalizacao[chave]);
-    return v && v !== PADROES[chave] ? v : null;
-}
-
-function aplicarPersonalizacao(){
-    const st = document.body.style;
-    Object.keys(VARS_COR).forEach(k=>{
-        const c = corCustom(k);
-        if(c){
-            st.setProperty(VARS_COR[k], c);
-            st.setProperty(VARS_TEXTO[k], textoPara(c));
-        }else{
-            st.removeProperty(VARS_COR[k]);
-            st.removeProperty(VARS_TEXTO[k]);
-        }
-    });
-}
-
-function corAtual(c){
-    return corCustom(c.chave) || (document.body.classList.contains("light-mode") ? c.padraoClaro : c.padrao);
-}
-
-function renderizarCores(){
-    $("listaCores").innerHTML = CORES.map(c=>`
-        <div class="campo cor-bloco" data-cor="${c.chave}">
-            <label>${c.rotulo}</label>
-            <small style="opacity:.7;display:block;margin-bottom:6px;">${c.dica}</small>
-            <div class="color-picker" style="margin-top:0;">
-                ${c.presets.map(p=>`<button class="color-option" data-hex="${p}" title="${p}" onclick="escolherCor('${c.chave}','${p}')" style="background:${p};box-shadow:inset 0 0 0 1px #444;"></button>`).join("")}
-            </div>
-            <div class="cor-linha">
-                <input type="color" data-picker oninput="escolherCor('${c.chave}', this.value)" title="Escolher no seletor">
-                <input type="text" data-hex-input maxlength="7" placeholder="#B027F5" oninput="digitarCor('${c.chave}', this)">
-                <button class="mini-btn" onclick="resetarCor('${c.chave}')">↺ Padrão</button>
-            </div>
-        </div>
-    `).join("");
-
-    CORES.forEach(c => sincronizarCor(c.chave));
-}
-
-function sincronizarCor(chave, manterTexto){
-    const c = CORES.find(x => x.chave === chave);
-    const atual = corAtual(c);
-    const bloco = document.querySelector(`[data-cor="${chave}"]`);
-    if(!bloco) return;
-
-    bloco.querySelector("[data-picker]").value = atual;
-    if(!manterTexto){
-        const campo = bloco.querySelector("[data-hex-input]");
-        campo.value = atual.toUpperCase();
-        campo.style.borderColor = "";
-    }
-    bloco.querySelectorAll(".color-option").forEach(b => b.classList.toggle("selecionado", b.dataset.hex === atual));
-}
-
-function escolherCor(chave, valor){
-    personalizacao[chave] = normalizarHex(valor);
-    aplicarPersonalizacao();
-    sincronizarCor(chave);
-}
-
-function digitarCor(chave, campo){
-    const hex = normalizarHex(campo.value);
-    campo.style.borderColor = (hex || campo.value.trim() === "") ? "" : "#dc2626";
-    if(!hex) return;
-    personalizacao[chave] = hex;
-    aplicarPersonalizacao();
-    sincronizarCor(chave, true);
-}
-
-function resetarCor(chave){
-    delete personalizacao[chave];
-    aplicarPersonalizacao();
-    sincronizarCor(chave);
-}
-
-function restaurarCoresPadrao(){
-    if(!confirm("Voltar todas as cores para o padrão? (só vale depois de salvar)")) return;
-    personalizacao = {};
-    aplicarPersonalizacao();
-    CORES.forEach(c => sincronizarCor(c.chave));
-}
-
-function abrirPersonalizacao(){
-    personalizacaoOriginal = {...personalizacao};
-    renderizarCores();
-    $("menuConfig").style.display = "none";
-    $("modalPersonalizacao").style.display = "flex";
-}
-
-// Fechar sem salvar desfaz a prévia
-function fecharPersonalizacao(){
-    personalizacao = {...personalizacaoOriginal};
-    aplicarPersonalizacao();
-    $("modalPersonalizacao").style.display = "none";
-}
-
-function salvarPersonalizacao(){
-    const salvar = {};
-    Object.keys(VARS_COR).forEach(k => { const c = corCustom(k); if(c) salvar[k] = c; });
-    personalizacao = salvar;
-    salvarLS("personalizacao", personalizacao);
-    alert("Personalização salva!");
-    $("modalPersonalizacao").style.display = "none";
-}
-
-/* ===== CONFIG / TEMA / ABAS ===== */
-
-function abrirConfig(){
-    const m = $("menuConfig");
-    m.style.display = m.style.display === "block" ? "none" : "block";
-}
-
-function trocarTema(){
-    document.body.classList.toggle("light-mode");
-    localStorage.setItem("tema", document.body.classList.contains("light-mode") ? "light" : "dark");
-}
-
-if(localStorage.getItem("tema") === "light") document.body.classList.add("light-mode");
-
-function trocarAba(tipo, event){
-    $("paginaOS").style.display = tipo === "os" ? "block" : "none";
-    $("paginaRota").style.display = tipo === "rota" ? "block" : "none";
-    $("paginaTransferencia").style.display = tipo === "transferencia" ? "block" : "none";
-    $("paginaScripts").style.display = tipo === "scripts" ? "block" : "none";
-    document.querySelectorAll(".aba").forEach(b => b.classList.remove("ativa"));
-    event.target.classList.add("ativa");
-}
-
-/* ===== MODELOS PERSONALIZÁVEIS: O.S., ROTAS DOWN E TRANSFERÊNCIAS ===== */
-
-const clonar = o => JSON.parse(JSON.stringify(o));
-
-/*
-  Tipos de campo:
-  - texto : caixa de texto            -> "Nome: valor"
-  - opcoes: caixas de marcar/escolher -> estilo "lista" (uma por linha), "linha" (mesma linha) ou "valor" (só a marcada)
-  - fixo  : texto que aparece sempre, sem preencher nada
-  Opcionais: prefixo, semRotulo (não escreve o nome do campo), mesmaLinha (junta na linha anterior), unica (só uma opção)
-*/
-const MODELOS_PADRAO = {
-    os: { maiusculas:false, campos:[
-        {id:"problema", tipo:"texto", rotulo:"Problema do Cliente"},
+ 
         {id:"disp",     tipo:"texto", rotulo:"Disp."},
         {id:"ref",      tipo:"texto", rotulo:"Ref."},
         {id:"ultima",   tipo:"texto", rotulo:"Última O.S."},
         {id:"whatsapp", tipo:"texto", rotulo:"Contato WhatsApp"}
+        {id:"whatsapp", tipo:"texto", rotulo:"Contato WhatsApp"},
+        {id:"canal",    tipo:"opcoes", rotulo:"Contato via", opcoes:["WhatsApp","Ligação"], unica:true, estilo:"valor"}
     ]},
     rota: { maiusculas:true, campos:[
         {id:"cabecalho", tipo:"fixo",  texto:"ROTA DOWN"},
-        {id:"cidade",    tipo:"texto", rotulo:"Cidade"},
-        {id:"rua",       tipo:"texto", rotulo:"Nome da Rua"},
-        {id:"bairro",    tipo:"texto", rotulo:"Bairro"},
-        {id:"vlan",      tipo:"texto", rotulo:"VLAN"},
-        {id:"queda",     tipo:"texto", rotulo:"Hora da Queda"},
-        {id:"clienteid", tipo:"texto", rotulo:"Cliente ID", protegido:true},
-        {id:"tipo",      tipo:"opcoes", rotulo:"Tipo de Cliente", opcoes:["LOS","UTP"], unica:true, estilo:"valor", semRotulo:true}
-    ]},
-    transferencia: { maiusculas:true, campos:[
-        {id:"tipo",           tipo:"opcoes", rotulo:"Tipo", opcoes:["FTTH","UTP"], unica:true, estilo:"valor", semRotulo:true, prefixo:"TRANSFERÊNCIA DE ENDEREÇO -> "},
-        {id:"enderecoAntigo", tipo:"texto",  rotulo:"Endereço Antigo"},
-        {id:"enderecoNovo",   tipo:"texto",  rotulo:"Endereço Novo"},
-        {id:"data",           tipo:"texto",  rotulo:"Data"},
-        {id:"periodo",        tipo:"opcoes", rotulo:"Período", opcoes:["INTEGRAL","MANHÃ","TARDE"], unica:true, estilo:"linha"},
-        {id:"cabo",           tipo:"opcoes", rotulo:"Cabo Reaproveitado", opcoes:["NÃO","SIM"], unica:true, estilo:"linha"},
-        {id:"onu",            tipo:"opcoes", rotulo:"Já Possui ONU", opcoes:["SIM","NÃO"], padrao:"NÃO", unica:true, estilo:"linha", semDoisPontos:true},
-        {id:"valor",          tipo:"texto",  rotulo:"Valor a ser Pago", prefixo:"R$ "},
-        {id:"pagamento",      tipo:"opcoes", rotulo:"Forma de Pagamento", opcoes:["PIX","À VISTA","CARTÃO"], unica:true, estilo:"linha", semRotulo:true, mesmaLinha:true},
-        {id:"info",           tipo:"fixo",   texto:"INFORMAÇÕES ADICIONAIS: - Cliente ciente dos valores a serem pagos. - Para a ativação do serviço somente o titular deverá receber a equipe sendo necessário apresentar aos técnicos documento original do RG e CPF do titular. - Para velocidade acima de 100 MB, é necessário possuir equipamentos adequados para fazer teste de velocidade: Ou roteador Ac 2.4/5.8ghz, com Porta Wan 10/100/1000, e Porta Lan 10/100/1000 e ainda celular/tablet/pc/notebook com Wi-Fi 5,8 Ghz."}
-    ]}
-};
-
-const CFG = {
-    os: {
-        nome:"O.S.", icone:"📋", ls:"ordens", lsModelo:"modeloOS",
-        campos:"camposOS", titulo:"tituloOS", novo:"Nova O.S.", editar:"Editar O.S.", cancelar:"btnCancelarOS",
-        lista:"listaOS", contador:"contadorOS", lancada:"O.S. LANÇADA",
-        extras:[{chave:"contrato", id:"contrato"}, {chave:"codigoProblema", id:"codigoProblema"}, {chave:"pop", id:"pop", maiusculas:true}],
-        badge: x => x.contrato
-    },
-    rota: {
-        nome:"Rotas Down", icone:"🛣️", ls:"rotas", lsModelo:"modeloRota",
-        campos:"camposRota", titulo:"tituloRota", novo:"Nova Rota Down", editar:"Editar Rota Down", cancelar:"btnCancelarRota",
-        lista:"listaRotas", contador:"contadorRotas", lancada:"LANÇADA",
-        extras:[],
-        badge: x => valorCampo(x, {id:"clienteid"})
-    },
-    transferencia: {
-        nome:"Transferência", icone:"🏠", ls:"transferencias", lsModelo:"modeloTransferencia",
-        campos:"camposTransferencia", titulo:"tituloTransferencia", novo:"Nova Transferência", editar:"Editar Transferência", cancelar:"btnCancelarTransferencia",
-        lista:"listaTransferencias", contador:"contadorTransferencias", lancada:"LANÇADA",
-        extras:[{chave:"contrato", id:"tContrato"}],
-        badge: x => x.contrato
-    }
-};
-
-let modelos = {os:null, rota:null, transferencia:null};
-const editando = {os:null, rota:null, transferencia:null};
-
-function dados(tipo){
-    return tipo === "os" ? ordens : tipo === "rota" ? rotas : transferencias;
-}
-
-function definirDados(tipo, arr){
-    if(tipo === "os") ordens = arr;
-    else if(tipo === "rota") rotas = arr;
-    else transferencias = arr;
-}
-
-// Aceita o formato antigo (só a lista de campos) e o novo ({campos, maiusculas})
-function carregarModelos(){
-    Object.keys(CFG).forEach(t=>{
-        const m = clonar(MODELOS_PADRAO[t]);
-        try{
-            const s = localStorage.getItem(CFG[t].lsModelo);
-            if(s){
-                const j = JSON.parse(s);
-                if(Array.isArray(j) && j.length){
-                    m.campos = j;
-                }else if(j && Array.isArray(j.campos) && j.campos.length){
-                    m.campos = j.campos;
-                    m.maiusculas = !!j.maiusculas;
                 }
             }
         }catch(e){}
+        // garante o campo "canal" mesmo em modelos de O.S. já salvos
+        if(t === "os" && !m.campos.some(c => c.id === "canal")){
+            const padrao = MODELOS_PADRAO.os.campos.find(c => c.id === "canal");
+            if(padrao) m.campos.push(clonar(padrao));
+        }
         modelos[t] = m;
     });
 }
-
-// Lê o valor de um campo, aceitando também itens antigos (x.cidade, x.periodo...)
-function valorCampo(item, campo){
-    const v = (item.valores && item.valores[campo.id] !== undefined) ? item.valores[campo.id] : item[campo.id];
-    if(campo.tipo === "opcoes") return Array.isArray(v) ? v : (v ? [v] : []);
-    return v || "";
-}
-
-function valoresDe(tipo, item){
-    const v = {};
-    modelos[tipo].campos.filter(c => c.tipo !== "fixo").forEach(c => v[c.id] = valorCampo(item, c));
-    return v;
-}
-
-function gerarTexto(tipo, item, modelo){
-    const m = modelo || modelos[tipo];
-    const linhas = [];
-
-    m.campos.forEach(c=>{
-        let parte;
-
-        if(c.tipo === "fixo"){
-            parte = c.texto || "";
-        }else{
-            const v = valorCampo(item, c);
-            const prefixo = c.prefixo || "";
-            const nome = m.maiusculas ? (c.rotulo || "").toUpperCase() : (c.rotulo || "");
-            const cab = c.semRotulo ? "" : nome + (c.semDoisPontos ? "" : ":");
-
-            if(c.tipo === "opcoes"){
-                if(c.estilo === "valor"){
-                    parte = (cab ? cab + " " : "") + prefixo + v.join(", ");
-                }else{
-                    const marcas = (c.opcoes || []).map(o => `(${v.includes(o) ? "X" : " "}) ${o}`);
-                    parte = [cab, ...marcas].filter(Boolean).join(c.estilo === "linha" ? " " : "\n");
-                }
-            }else{
-                parte = (cab ? cab + " " : "") + prefixo + v;
-            }
-        }
-
-        if(c.mesmaLinha && linhas.length) linhas[linhas.length - 1] += " " + parte;
-        else linhas.push(parte);
-    });
-
-    return linhas.join("\n");
-}
-
-function gerarAvisoDiscord(os){
-    return `${os.contrato} - ${os.codigoProblema} - ${os.pop}`;
-}
-
-/* ----- Formulários dinâmicos ----- */
-
-function renderizarFormulario(tipo, valores){
-    valores = valores || {};
-
-    $(CFG[tipo].campos).innerHTML = modelos[tipo].campos.filter(c => c.tipo !== "fixo").map(c=>{
-        if(c.tipo === "opcoes"){
-            const lista = c.opcoes || [];
-            let marcados = Array.isArray(valores[c.id]) ? valores[c.id] : (valores[c.id] ? [valores[c.id]] : []);
-            if(c.unica && !marcados.length && lista.length) marcados = [lista.includes(c.padrao) ? c.padrao : lista[0]];
-
-            const horizontal = c.unica || (c.estilo && c.estilo !== "lista");
-
-            return `<div class="campo">
-                <label>${escaparHTML(c.rotulo)}</label>
-                <div class="opcoes-os${horizontal ? " radio-group" : ""}" data-campo="${c.id}">
-                ${lista.map(o=>`<label><input type="${c.unica ? "radio" : "checkbox"}" name="r_${tipo}_${c.id}" value="${escaparHTML(o)}" ${marcados.includes(o) ? "checked" : ""}> ${escaparHTML(o)}</label>`).join("")}
-                </div>
-            </div>`;
-        }
-
-        return `<div class="campo">
-            <label>${escaparHTML(c.rotulo)}</label>
-            <input type="text" data-campo="${c.id}" placeholder="${escaparHTML((c.prefixo || "").trim())}" value="${escaparHTML(valores[c.id])}">
-        </div>`;
-    }).join("");
-}
-
-function lerValores(tipo){
-    const raiz = "#" + CFG[tipo].campos;
-    const valores = {};
-
-    modelos[tipo].campos.filter(c => c.tipo !== "fixo").forEach(c=>{
-        if(c.tipo === "opcoes"){
-            const box = document.querySelector(`${raiz} .opcoes-os[data-campo="${c.id}"]`);
-            valores[c.id] = box ? [...box.querySelectorAll("input:checked")].map(i => i.value) : [];
-        }else{
-            const inp = document.querySelector(`${raiz} input[type="text"][data-campo="${c.id}"]`);
-            valores[c.id] = inp ? inp.value : "";
-        }
-    });
-
-    return valores;
-}
-
-/* ----- Fila (salvar, editar, status, copiar...) ----- */
-
-function itemHTML(tipo, x){
-    const cfg = CFG[tipo];
     const cl = x.status === "PENDENTE" ? "status-pendente" : x.status === "LANÇADA" ? "status-lancada" : "";
-    const extra = tipo === "os"
-        ? `<button class="btn-discord" onclick="copiarChamadoOS(${x.id})">📢 Copiar Chamado</button>` : "";
-
+    const extra = cfg.chamado
+        ? `<button class="btn-discord" onclick="copiarChamadoOS(${x.id})">Copiar chamado</button>` : "";
+    const extraSGP = tipo === "os"
+        ? `<button class="btn-sgp" onclick="enviarOSProSGP(${x.id}, this)">Enviar pro SGP</button>` : "";
+ 
     return `
     <div class="item ${cl}">
-        <div class="item-topo"><div class="info-esquerda">
-            <div class="badge-id">#${escaparHTML(cfg.badge(x)) || "SEM ID"}</div>
-            <div class="status-box"><input type="checkbox" ${x.status === "PENDENTE" ? "checked" : ""} onclick="alterarStatus('${tipo}', ${x.id}, 'PENDENTE')"><label>PENDENTE</label></div>
-            <div class="status-box"><input type="checkbox" ${x.status === "LANÇADA" ? "checked" : ""} onclick="alterarStatus('${tipo}', ${x.id}, 'LANÇADA')"><label>${cfg.lancada}</label></div>
-        </div></div>
-        <textarea readonly>${escaparHTML(gerarTexto(tipo, x))}</textarea>
         <div class="acoes">
-            <button class="btn-copiar" onclick="copiar('${tipo}', ${x.id})">📋 Copiar${tipo === "os" ? " O.S." : ""}</button>
+            <button class="btn-copiar" onclick="copiar('${tipo}', ${x.id})">Copiar${tipo === "os" ? " O.S." : ""}</button>
             ${extra}
-            <button class="btn-editar" onclick="editar('${tipo}', ${x.id})">✏️ Editar</button>
-            <button class="btn-excluir" onclick="excluir('${tipo}', ${x.id})">🗑 Excluir</button>
+            ${extraSGP}
+            <button class="btn-editar" onclick="editar('${tipo}', ${x.id})">Editar</button>
+            <button class="btn-excluir" onclick="excluir('${tipo}', ${x.id})">Excluir</button>
         </div>
-    </div>`;
-}
-
-function renderizar(tipo){
-    const cfg = CFG[tipo];
-    let arr = dados(tipo);
-
-    if(tipo === "os"){
-        const pesquisa = val("pesquisaOS").toLowerCase().trim();
-        const somenteNumero = /^\d+$/.test(pesquisa);
-        arr = arr.filter(os=>{
-            if(somenteNumero) return String(os.contrato || "").toLowerCase() === pesquisa;
-            return (gerarTexto("os", os) + " " + (os.pop || "")).toLowerCase().includes(pesquisa);
-        });
-    }
-
-    $(cfg.lista).innerHTML = arr.map(x => itemHTML(tipo, x)).join("");
-    contar(arr, cfg.contador);
-}
-
-function salvar(tipo){
-    const cfg = CFG[tipo];
-    const novo = {valores: lerValores(tipo)};
-
-    cfg.extras.forEach(e=>{
-        const v = val(e.id);
-        novo[e.chave] = e.maiusculas ? v.toUpperCase() : v;
-    });
-
-    let arr = dados(tipo);
-
-    if(editando[tipo]){
-        arr = arr.map(x => x.id === editando[tipo] ? {...x, ...novo} : x);
-    }else{
-        arr.unshift({id: Date.now(), ...novo, status: "PENDENTE"});
-    }
-
-    definirDados(tipo, arr);
-    salvarLS(cfg.ls, arr);
-    limpar(tipo);
-    renderizar(tipo);
-}
-
-function limpar(tipo){
-    const cfg = CFG[tipo];
-    renderizarFormulario(tipo, {});
-    cfg.extras.forEach(e => $(e.id).value = "");
-    editando[tipo] = null;
-    $(cfg.titulo).textContent = cfg.novo;
-    $(cfg.cancelar).style.display = "none";
-}
-
-function cancelarEdicao(tipo){ limpar(tipo); }
-
-function editar(tipo, id){
-    const cfg = CFG[tipo];
-    const x = dados(tipo).find(i => i.id === id);
-    if(!x) return;
-
-    renderizarFormulario(tipo, valoresDe(tipo, x));
-    cfg.extras.forEach(e => $(e.id).value = x[e.chave] || "");
-
-    editando[tipo] = id;
-    $(cfg.titulo).textContent = cfg.editar;
-    $(cfg.cancelar).style.display = "inline-block";
-    window.scrollTo({top:0, behavior:'smooth'});
-}
-
-function alterarStatus(tipo, id, status){
-    const arr = dados(tipo);
-    arr.forEach(x => { if(x.id === id) x.status = status; });
-    ordenar(arr);
-    salvarLS(CFG[tipo].ls, arr);
-    renderizar(tipo);
-}
-
-function limparLancadas(tipo){
-    if(!confirm("Deseja remover todos os itens lançados?")) return;
-    const arr = dados(tipo).filter(x => x.status !== "LANÇADA");
-    definirDados(tipo, arr);
-    salvarLS(CFG[tipo].ls, arr);
-    renderizar(tipo);
-}
-
-function copiar(tipo, id){
-    const x = dados(tipo).find(i => i.id === id);
-    if(x) copiarTexto(gerarTexto(tipo, x));
-}
-
-function copiarChamadoOS(id){
-    const os = ordens.find(o => o.id === id);
-    if(os) copiarTexto(gerarAvisoDiscord(os));
-}
-
-function excluir(tipo, id){
-    const arr = dados(tipo).filter(x => x.id !== id);
-    definirDados(tipo, arr);
-    salvarLS(CFG[tipo].ls, arr);
-    renderizar(tipo);
-}
-
-/* ----- Editor dos modelos ----- */
-
-let rascunhos = {};
-let abaModelo = "os";
-
-function camposValidos(m){
-    return m.campos.filter(c => c.protegido || (c.tipo === "fixo" ? (c.texto || "").trim() : (c.rotulo || "").trim()));
-}
-
-function abrirModelos(){
-    rascunhos = {};
-    Object.keys(CFG).forEach(t => rascunhos[t] = clonar(modelos[t]));
-
-    // abre já na aba em que a pessoa está
-    abaModelo = $("paginaRota").style.display === "block" ? "rota"
-              : $("paginaTransferencia").style.display === "block" ? "transferencia" : "os";
-
-    renderizarEditorModelo();
-    $("menuConfig").style.display = "none";
-    $("modalModelo").style.display = "flex";
-}
-
-function fecharModelos(){ $("modalModelo").style.display = "none"; }
-
-function trocarAbaModelo(t){
-    abaModelo = t;
-    renderizarEditorModelo();
-}
-
-function renderizarEditorModelo(){
-    const m = rascunhos[abaModelo];
-
-    $("abasModelo").innerHTML = Object.keys(CFG).map(t =>
-        `<button class="aba-script ${t === abaModelo ? "ativa" : ""}" onclick="trocarAbaModelo('${t}')">${CFG[t].icone} ${CFG[t].nome}</button>`
-    ).join("");
-
-    $("chkMaiusculas").checked = !!m.maiusculas;
-    $("editorModelo").innerHTML = m.campos.map((c, i) => campoEditorHTML(c, i)).join("");
-    atualizarPreviaModelo();
-}
-
-function campoEditorHTML(c, i){
-    const ehFixo = c.tipo === "fixo";
-    const ehOpcoes = c.tipo === "opcoes";
-
-    const nome = ehFixo
-        ? `<strong style="flex:1;">📄 Texto fixo</strong>`
-        : `<input type="text" value="${escaparHTML(c.rotulo)}" placeholder="Nome do campo" oninput="editarCampo(${i}, 'rotulo', this.value)">`;
-
-    const tipoSel = c.protegido ? "" : `
-        <select onchange="mudarTipoCampo(${i}, this.value)">
-            <option value="texto" ${c.tipo === "texto" ? "selected" : ""}>Texto livre</option>
-            <option value="opcoes" ${ehOpcoes ? "selected" : ""}>Opções de marcar</option>
-            <option value="fixo" ${ehFixo ? "selected" : ""}>Texto fixo</option>
-        </select>`;
-
-    const remover = c.protegido ? "" : `<button class="mini-btn" onclick="removerCampoModelo(${i})" title="Remover">🗑</button>`;
-
-    let corpo = "";
-    let extras = "";
-
-    if(ehFixo){
-        corpo += `<textarea style="height:90px;" placeholder="Texto que sempre aparece" oninput="editarCampo(${i}, 'texto', this.value)">${escaparHTML(c.texto || "")}</textarea>`;
-    }else{
-        if(ehOpcoes){
-            corpo += `<textarea placeholder="Uma opção por linha" oninput="editarOpcoes(${i}, this.value)">${escaparHTML((c.opcoes || []).join("\n"))}</textarea>`;
-
-            extras += `<select onchange="editarCampo(${i}, 'estilo', this.value, true)">
-                <option value="lista" ${(c.estilo || "lista") === "lista" ? "selected" : ""}>No texto: uma opção por linha, com ( )</option>
-                <option value="linha" ${c.estilo === "linha" ? "selected" : ""}>No texto: todas na mesma linha, com ( )</option>
-                <option value="valor" ${c.estilo === "valor" ? "selected" : ""}>No texto: só a opção marcada</option>
-            </select>`;
-            extras += `<label><input type="checkbox" ${c.unica ? "checked" : ""} onchange="editarCampo(${i}, 'unica', this.checked)"> Só pode marcar uma opção (a primeira já vem marcada)</label>`;
-        }
-
-        if(!ehOpcoes || c.estilo === "valor"){
-            extras += `<input type="text" value="${escaparHTML(c.prefixo || "")}" placeholder="Texto antes do valor (ex.: R$ )" oninput="editarCampo(${i}, 'prefixo', this.value)">`;
-        }
-
-        extras += `<label><input type="checkbox" ${c.semRotulo ? "checked" : ""} onchange="editarCampo(${i}, 'semRotulo', this.checked)"> Não escrever o nome do campo no texto</label>`;
-    }
-
-    if(i > 0){
-        extras += `<label><input type="checkbox" ${c.mesmaLinha ? "checked" : ""} onchange="editarCampo(${i}, 'mesmaLinha', this.checked)"> Escrever na mesma linha do campo de cima</label>`;
-    }
-
-    if(extras) corpo += `<div class="campo-modelo-extra">${extras}</div>`;
-    if(c.protegido) corpo += `<small style="opacity:.7;display:block;margin-top:8px;">🔒 Este campo aparece na etiqueta #ID da fila e não pode ser removido.</small>`;
-
-    return `<div class="campo-modelo">
-        <div class="campo-modelo-topo">
-            ${nome}
-            ${tipoSel}
-            <button class="mini-btn" onclick="moverCampoModelo(${i}, -1)" title="Subir">⬆</button>
-            <button class="mini-btn" onclick="moverCampoModelo(${i}, 1)" title="Descer">⬇</button>
-            ${remover}
-        </div>
-        ${corpo}
-    </div>`;
-}
-
-function atualizarPreviaModelo(){
-    const m = rascunhos[abaModelo];
-    const campos = camposValidos(m);
-    const exemplo = {valores:{}};
-
-    campos.forEach(c=>{
-        if(c.tipo === "opcoes" && c.unica && c.opcoes && c.opcoes.length) exemplo.valores[c.id] = [c.opcoes.includes(c.padrao) ? c.padrao : c.opcoes[0]];
-    });
-
-    $("previaModelo").value = gerarTexto(abaModelo, exemplo, {...m, campos});
-}
-
-function editarCampo(i, prop, valor, redesenhar){
-    rascunhos[abaModelo].campos[i][prop] = valor;
-    if(redesenhar) renderizarEditorModelo();
-    else atualizarPreviaModelo();
-}
-
-function editarOpcoes(i, texto){
-    rascunhos[abaModelo].campos[i].opcoes = texto.split("\n").map(o => o.trim()).filter(Boolean);
-    atualizarPreviaModelo();
-}
-
-function mudarTipoCampo(i, tipo){
-    const c = rascunhos[abaModelo].campos[i];
-    c.tipo = tipo;
-    if(tipo === "opcoes" && !c.opcoes) c.opcoes = ["Opção 1", "Opção 2"];
-    if(tipo !== "fixo" && c.rotulo === undefined) c.rotulo = "Novo campo";
-    if(tipo === "fixo" && c.texto === undefined) c.texto = "";
-    renderizarEditorModelo();
-}
-
-function adicionarCampoModelo(tipo){
-    const c = {id: "c" + Date.now() + Math.floor(Math.random() * 1000), tipo};
-    if(tipo !== "fixo") c.rotulo = "Novo campo";
-    if(tipo === "opcoes") c.opcoes = ["Opção 1", "Opção 2"];
-    if(tipo === "fixo") c.texto = "";
-    rascunhos[abaModelo].campos.push(c);
-    renderizarEditorModelo();
-}
-
-function removerCampoModelo(i){
-    rascunhos[abaModelo].campos.splice(i, 1);
-    renderizarEditorModelo();
-}
-
-function moverCampoModelo(i, direcao){
-    const campos = rascunhos[abaModelo].campos;
-    const j = i + direcao;
-    if(j < 0 || j >= campos.length) return;
-    [campos[i], campos[j]] = [campos[j], campos[i]];
-    renderizarEditorModelo();
-}
-
-function restaurarModeloPadrao(){
-    if(!confirm(`Voltar o modelo de "${CFG[abaModelo].nome}" para o padrão? (só vale depois de salvar)`)) return;
-    rascunhos[abaModelo] = clonar(MODELOS_PADRAO[abaModelo]);
-    renderizarEditorModelo();
-}
-
-function salvarModelos(){
-    for(const t of Object.keys(CFG)){
-        if(!camposValidos(rascunhos[t]).length){
-            alert(`O modelo de "${CFG[t].nome}" precisa ter pelo menos um campo.`);
-            abaModelo = t;
-            renderizarEditorModelo();
-            return;
-        }
-    }
-
-    Object.keys(CFG).forEach(t=>{
-        const m = rascunhos[t];
-        modelos[t] = {
-            maiusculas: !!m.maiusculas,
-            campos: clonar(camposValidos(m)).map(c => {
-                if(c.tipo === "fixo") return c;
-                return {...c, rotulo: (c.rotulo || "").trim() || "ID"};
-            })
-        };
-        salvarLS(CFG[t].lsModelo, modelos[t]);
-        limpar(t);
-        renderizar(t);
-    });
-
-    fecharModelos();
-}
-
-/* ===== SCRIPTS DE ATENDIMENTO ===== */
-
-function detectarPeriodoAutomatico(){
-    const h = new Date().getHours();
-    if(h >= 5 && h < 12) return "dia";
-    if(h >= 12 && h < 18) return "tarde";
-    return "noite";
-}
-
-function mudarPeriodo(valor){
-    const mapa = {dia:"Bom dia", tarde:"Boa tarde", noite:"Boa noite"};
-    periodoDia = mapa[valor] || valor;
     renderizarScripts();
 }
-
-function inicializarPeriodoAutomatico(){
-    const p = detectarPeriodoAutomatico();
-    setRadio("periodoDia", p);
-    mudarPeriodo(p);
+ 
+function alternarGerenciamento(){
+    const card = $("cardGerenciar");
+    const abrir = card.style.display === "none";
+    card.style.display = abrir ? "block" : "none";
+    $("btnGerenciar").classList.toggle("aberto", abrir);
+    card.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
-
-function trocarCategoriaScript(categoria){
-    categoriaScriptAtual = categoria;
-    renderizarAbasScripts();
-    renderizarScripts();
-}
-
+ 
 function mostrarGerenciamento(tipo){
+    const card = $("cardGerenciar");
+    if(card && card.style.display === "none"){
+        card.style.display = "block";
+        $("btnGerenciar").classList.add("aberto");
+    }
     const s = tipo === "scripts";
     $("gerenciarScripts").style.display = s ? "block" : "none";
     $("gerenciarCategorias").style.display = s ? "none" : "block";
-    $("btnGerenciarScripts").classList.toggle("ativa", s);
-    $("btnGerenciarCategorias").classList.toggle("ativa", !s);
-}
-
-function copiarScript(index, btn){
-    const scripts = scriptsDeAtendimento[categoriaScriptAtual] || [];
-    navigator.clipboard.writeText((scripts[index] || "").replace("PERIODO", periodoDia));
-
-    const original = btn.textContent;
-    btn.textContent = "Copiado ✔";
-    btn.classList.add("copiado");
-    setTimeout(()=>{
-        btn.textContent = original;
-        btn.classList.remove("copiado");
-    }, 2000);
-}
-
-function renderizarAbasScripts(){
-    const abas = $("abasScripts");
-    if(!abas) return;
-
-    abas.innerHTML = categoriasScripts.map(cat => `
-        <button class="aba-script ${categoriaScriptAtual === cat.id ? 'ativa' : ''}" onclick="trocarCategoriaScript('${cat.id}')">${cat.icone} ${escaparHTML(cat.nome)}</button>
-    `).join("");
-
-    const opcoes = categoriasScripts.map(cat => `<option value="${cat.id}">${cat.icone} ${escaparHTML(cat.nome)}</option>`).join("");
-    const vazio = `<option value="">Selecione uma categoria...</option>`;
-
-    $("novaCategoriaScript").innerHTML = opcoes;
-    $("editarCategoriaSelect").innerHTML = vazio + opcoes;
-    $("excluirCategoriaSelect").innerHTML = vazio + opcoes;
-}
-
-function renderizarScripts(){
-    const lista = $("listaScripts");
-    if(!lista) return;
-
-    const pesquisa = val("pesquisaScripts").toLowerCase().trim();
-    const scripts = scriptsDeAtendimento[categoriaScriptAtual] || [];
-    let html = "";
-
-    // o índice (i) é sempre o da lista original, mesmo com a busca ativa
-    scripts.forEach((script, i)=>{
-        const texto = script.replace("PERIODO", periodoDia);
-
-        if(texto.trim() === ""){
-            if(!pesquisa) html += `<div class="script-item" style="padding:8px;"><hr style="border-color:#262626;"></div>`;
-            return;
-        }
-
-        if(!texto.toLowerCase().includes(pesquisa)) return;
-
-        html += `
-        <div class="script-item">
-            <div class="script-text">${escaparHTML(texto).replace(/\n/g, "<br>")}</div>
-            <button class="script-btn" onclick="copiarScript(${i}, this)">📋 Copiar Script</button>
-            <div class="script-acoes">
-                <button class="btn-editar-script" onclick="editarScript(${i})">✏️ Editar</button>
-                <button class="btn-excluir-script" onclick="excluirScript(${i})">🗑 Excluir</button>
-            </div>
-        </div>`;
-    });
-
-    lista.innerHTML = html || "<p style='text-align:center; color:#666; padding:20px;'>Nenhum script encontrado.</p>";
-}
-
-function adicionarScript(){
-    const categoria = val("novaCategoriaScript");
-    const texto = val("novoScriptTexto").trim();
-
-    if(!texto){ alert("Por favor, digite o texto do script."); return; }
-    if(!categoria){ alert("Por favor, selecione uma categoria."); return; }
-
     if(editandoScript !== null){
         scriptsDeAtendimento[categoria][editandoScript] = texto;
         editandoScript = null;
-        $("btnAddScript").textContent = "➕ Adicionar Script";
+        $("btnAddScript").textContent = "Adicionar script";
+        $("btnAddScript").textContent = "Adicionar";
     }else{
         scriptsDeAtendimento[categoria].push(texto);
     }
-
-    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
-    $("novoScriptTexto").value = "";
-    renderizarScripts();
-}
-
-function editarScript(index){
-    $("novaCategoriaScript").value = categoriaScriptAtual;
-    $("novoScriptTexto").value = scriptsDeAtendimento[categoriaScriptAtual][index];
-    editandoScript = index;
-    $("btnAddScript").textContent = "💾 Salvar Alterações";
-    mostrarGerenciamento("scripts");
-    window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
-}
-
-function excluirScript(index){
-    if(!confirm("Tem certeza que deseja excluir este script?")) return;
-    scriptsDeAtendimento[categoriaScriptAtual].splice(index, 1);
-    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
-    renderizarScripts();
-}
-
-function adicionarCategoria(){
-    const nome = val("novaCategoriaNome").trim();
-    const icone = val("novaCategoriaIcone").trim() || "📋";
-
-    if(!nome){ alert("Por favor, digite o nome da categoria."); return; }
-
-    const id = nome.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") || ("cat" + Date.now());
-
-    if(categoriasScripts.find(c => c.id === id && c.id !== editandoCategoria)){
-        alert("Já existe uma categoria com este nome.");
-        return;
-    }
-
-    if(editandoCategoria !== null){
-        const cat = categoriasScripts.find(c => c.id === editandoCategoria);
-        if(cat){
-            const antigo = cat.id;
-            cat.nome = nome;
-            cat.icone = icone;
-            cat.id = id;
-            if(antigo !== id){
-                scriptsDeAtendimento[id] = scriptsDeAtendimento[antigo] || [];
-                delete scriptsDeAtendimento[antigo];
-                if(categoriaScriptAtual === antigo) categoriaScriptAtual = id;
             }
         }
         editandoCategoria = null;
-        $("btnAddCategoria").textContent = "➕ Adicionar Categoria";
+        $("btnAddCategoria").textContent = "Adicionar categoria";
+        $("btnAddCategoria").textContent = "Adicionar";
     }else{
         categoriasScripts.push({id, nome, icone});
         scriptsDeAtendimento[id] = [];
-    }
-
-    salvarLS("categoriasScripts", categoriasScripts);
-    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
-
-    $("novaCategoriaNome").value = "";
-    $("novaCategoriaIcone").value = "";
-
-    renderizarAbasScripts();
-    renderizarScripts();
-}
-
-function carregarCategoriaParaEdicao(){
-    const id = val("editarCategoriaSelect");
-    if(!id){ alert("Por favor, selecione uma categoria para editar."); return; }
-
-    const cat = categoriasScripts.find(c => c.id === id);
-    if(!cat) return;
-
-    $("novaCategoriaNome").value = cat.nome;
-    $("novaCategoriaIcone").value = cat.icone;
-    editandoCategoria = id;
-    $("btnAddCategoria").textContent = "💾 Salvar Alterações";
-    window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
-}
-
-function excluirCategoriaSelecionada(){
-    const id = val("excluirCategoriaSelect");
-    if(!id){ alert("Por favor, selecione uma categoria para excluir."); return; }
-
-    if(!confirm("Tem certeza que deseja excluir esta categoria e todos os scripts dela?")) return;
-
-    categoriasScripts = categoriasScripts.filter(c => c.id !== id);
-    delete scriptsDeAtendimento[id];
-
-    if(categoriaScriptAtual === id) categoriaScriptAtual = categoriasScripts[0]?.id || "";
-
-    salvarLS("categoriasScripts", categoriasScripts);
-    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
-
-    renderizarAbasScripts();
-    renderizarScripts();
-}
-
-/* ===== BACKUP E SINCRONIZAÇÃO ===== */
-
-let estadoSync = "ok";       // ok | erro
-let ultimaSync = null;
-let sincronizando = false;   // evita que aplicar os dados da nuvem gere nova gravação (ping-pong entre PCs)
-let timerSync = null;
-
-function montarBackup(sec, atualizadoEm){
-    const b = {versao:1, atualizadoEm: atualizadoEm || Date.now()};
-    if(sec.scripts){ b.categoriasScripts = categoriasScripts; b.scriptsDeAtendimento = scriptsDeAtendimento; }
-    if(sec.modelos){ b.modelos = modelos; }
-    if(sec.cores){ b.personalizacao = personalizacao; }
-    if(sec.filas){ b.ordens = ordens; b.rotas = rotas; b.transferencias = transferencias; }
-    return b;
-}
-
-function mesclarScripts(b){
-    (b.categoriasScripts || []).forEach(cat=>{
-        if(!categoriasScripts.find(c => c.id === cat.id)) categoriasScripts.push(clonar(cat));
-    });
-
-    Object.keys(b.scriptsDeAtendimento || {}).forEach(id=>{
-        if(!categoriasScripts.find(c => c.id === id)) return;
-        const atuais = scriptsDeAtendimento[id] = scriptsDeAtendimento[id] || [];
-        b.scriptsDeAtendimento[id].forEach(t=>{
-            if(t.trim() && !atuais.includes(t)) atuais.push(t);
-        });
-    });
-}
-
-function reRenderizarTudo(){
-    if(!categoriasScripts.find(c => c.id === categoriaScriptAtual)) categoriaScriptAtual = categoriasScripts[0]?.id || "";
-    aplicarPersonalizacao();
-    renderizarAbasScripts();
-    renderizarScripts();
-    Object.keys(CFG).forEach(t => { limpar(t); renderizar(t); });
-}
-
-// modo: "mesclar" (soma o que falta) ou "substituir"
-function aplicarBackup(b, sec, modo){
-    if(sec.scripts && Array.isArray(b.categoriasScripts) && b.scriptsDeAtendimento){
-        if(modo === "mesclar"){
-            mesclarScripts(b);
-        }else{
-            categoriasScripts = clonar(b.categoriasScripts);
-            scriptsDeAtendimento = clonar(b.scriptsDeAtendimento);
-        }
-        salvarLS("categoriasScripts", categoriasScripts);
-        salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
-    }
-
-    if(sec.modelos && b.modelos){
-        Object.keys(CFG).forEach(t=>{
-            if(b.modelos[t] && Array.isArray(b.modelos[t].campos) && b.modelos[t].campos.length){
-                modelos[t] = clonar(b.modelos[t]);
-                salvarLS(CFG[t].lsModelo, modelos[t]);
-            }
-        });
-    }
-
-    if(sec.cores && b.personalizacao){
-        personalizacao = clonar(b.personalizacao);
-        salvarLS("personalizacao", personalizacao);
-    }
-
-    if(sec.filas){
-        [["ordens","os"], ["rotas","rota"], ["transferencias","transferencia"]].forEach(([chave, t])=>{
-            if(!Array.isArray(b[chave])) return;
-            const atuais = dados(t);
-            const arr = modo === "mesclar"
-                ? [...atuais, ...b[chave].filter(n => !atuais.some(x => x.id === n.id))]
-                : clonar(b[chave]);
-            ordenar(arr);
-            definirDados(t, arr);
-            salvarLS(CFG[t].ls, arr);
-        });
-    }
-
-    reRenderizarTudo();
-}
-
-/* ----- Janela ----- */
-
-function abrirSync(){
-    $("menuConfig").style.display = "none";
-    atualizarStatusSync();
-    $("modalSync").style.display = "flex";
-}
-
-function fecharSync(){ $("modalSync").style.display = "none"; }
-
-/* ----- Backup manual ----- */
-
-function exportarBackup(){
-    const sec = {
-        scripts: $("expScripts").checked,
-        modelos: $("expModelos").checked,
-        cores:   $("expCores").checked,
-        filas:   $("expFilas").checked
-    };
-
-    if(!Object.values(sec).some(Boolean)){ alert("Marque pelo menos uma opção para exportar."); return; }
-
-    const blob = new Blob([JSON.stringify(montarBackup(sec), null, 1)], {type:"application/json"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `painel-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-
-function importarBackup(){
-    const arquivo = $("arqImportar").files[0];
-    if(!arquivo){ alert("Escolha primeiro o arquivo de backup."); return; }
-
-    const sec = {
-        scripts: $("impScripts").checked,
-        modelos: $("impModelos").checked,
-        cores:   $("impCores").checked,
-        filas:   $("impFilas").checked
-    };
-    const modo = $("impModo").value;
-
-    if(!Object.values(sec).some(Boolean)){ alert("Marque pelo menos uma opção para importar."); return; }
-
-    const leitor = new FileReader();
     leitor.onload = ()=>{
         let b;
         try{ b = JSON.parse(leitor.result); }catch(e){ alert("Esse arquivo não é válido."); return; }
         if(!b || !b.versao){ alert("Esse arquivo não parece ser um backup do painel."); return; }
-
+        if(!b || !b.versao){ alert("Esse arquivo não parece ser um backup do Assistente NOC."); return; }
+ 
         const aviso = modo === "substituir"
             ? "Isso vai SUBSTITUIR o que está marcado neste computador. Continuar?"
-            : "Vou somar o que está faltando (nada será apagado). Continuar?";
-        if(!confirm(aviso)) return;
-
-        aplicarBackup(b, sec, modo);
-        $("arqImportar").value = "";
-        alert("Backup importado!");
-    };
-    leitor.readAsText(arquivo);
-}
-
-/* ----- Sincronização na nuvem (Firebase) ----- */
-
-let auth = null;
-let db = null;
-let usuarioSync = null;
-let authPronta = false;
-let cancelarListener = null;
-
-const syncFilasAtivo = () => localStorage.getItem("syncFilas") === "1";
-const secoesSync = () => ({scripts:true, modelos:true, cores:true, filas:syncFilasAtivo()});
-
-const CHAVES_LOCAIS = ["scriptsDeAtendimento","categoriasScripts","personalizacao","modeloOS","modeloRota","modeloTransferencia",
-                       "ordens","rotas","transferencias","configAlteradaEm","syncUid","backupAntesSync","syncFilas"];
-
-// Apaga os dados pessoais deste computador (usado ao sair, para o próximo operador não ver os seus)
-function limparDadosLocais(){
-    CHAVES_LOCAIS.forEach(k => localStorage.removeItem(k));
-}
-
-// Este computador já tem scripts/modelos/cores personalizados?
-function localTemDados(){
-    if(Number(localStorage.getItem("configAlteradaEm")) > 0) return true;
-    return ["scriptsDeAtendimento","categoriasScripts","personalizacao","modeloOS","modeloRota","modeloTransferencia"]
-        .some(k => localStorage.getItem(k) !== null);
-}
-
-function lerDocNuvem(d){
-    try{
-        const b = JSON.parse(d.dados);
-        b.atualizadoEm = d.atualizadoEm || b.atualizadoEm || 0;
-        return b;
-    }catch(e){
-        return null;
-    }
-}
-
-async function escreverNuvem(novo){
-    const em = novo ? Date.now() : (Number(localStorage.getItem("configAlteradaEm")) || Date.now());
-    localStorage.setItem("configAlteradaEm", String(em));
-
-    await db.collection("usuarios").doc(usuarioSync.uid).set({
-        dados: JSON.stringify(montarBackup(secoesSync(), em)),
-        atualizadoEm: em,
-        email: usuarioSync.email || ""
-    });
-}
-
-function aplicarDaNuvem(nuvem){
-    // guarda uma cópia do que existia, para poder desfazer
-    localStorage.setItem("backupAntesSync", JSON.stringify(montarBackup(secoesSync())));
-
-    sincronizando = true;
-    try{ aplicarBackup(nuvem, secoesSync(), "substituir"); }
-    finally{ sincronizando = false; }
-
-    localStorage.setItem("configAlteradaEm", String(nuvem.atualizadoEm || Date.now()));
-}
-
-// Chamada a cada alteração de scripts, categorias, modelos, cores (e filas, se ligado)
-function agendarSync(){
-    if(sincronizando) return;
-    localStorage.setItem("configAlteradaEm", String(Date.now()));
-    if(!usuarioSync || !db) return;
-
-    clearTimeout(timerSync);
-    timerSync = setTimeout(async ()=>{
-        try{
-            await escreverNuvem();
-            estadoSync = "ok";
-            ultimaSync = new Date();
-        }catch(e){
-            console.error(e);
-            estadoSync = "erro";
-        }
-        atualizarStatusSync();
-    }, 800);
-}
-
-function desligarListener(){
-    if(cancelarListener){ cancelarListener(); cancelarListener = null; }
-}
-
-// Fica "ouvindo" a nuvem: se outro computador alterar, este atualiza sozinho
-function ligarListener(ref){
-    desligarListener();
-    cancelarListener = ref.onSnapshot(snap=>{
-        if(!snap.exists || snap.metadata.hasPendingWrites) return;
-        const nuvem = lerDocNuvem(snap.data());
-        const localEm = Number(localStorage.getItem("configAlteradaEm")) || 0;
-        if(nuvem && (nuvem.atualizadoEm || 0) > localEm){
-            aplicarDaNuvem(nuvem);
-            estadoSync = "ok";
-            ultimaSync = new Date();
-            atualizarStatusSync();
-        }
-    }, err=>{
-        console.error(err);
-        estadoSync = "erro";
-        atualizarStatusSync();
-    });
-}
-
-async function iniciarNuvem(){
-    try{
-        const ref = db.collection("usuarios").doc(usuarioSync.uid);
-        const snap = await ref.get();
-        const nuvem = snap.exists ? lerDocNuvem(snap.data()) : null;
-        const localEm = Number(localStorage.getItem("configAlteradaEm")) || 0;
-        const mesmoUsuario = localStorage.getItem("syncUid") === usuarioSync.uid;
-
-        if(!nuvem){
-            await escreverNuvem(true);                       // conta nova: sobe o que existe aqui
-        }else if(!localTemDados()){
-            aplicarDaNuvem(nuvem);                           // computador "zerado": só baixa
-        }else if(mesmoUsuario){
-            if((nuvem.atualizadoEm || 0) > localEm) aplicarDaNuvem(nuvem);
-            else if((nuvem.atualizadoEm || 0) < localEm) await escreverNuvem();
-        }else{
-            const usarNuvem = confirm(
-                "Você já tem scripts salvos na nuvem, e este computador também tem os dele.\n\n" +
-                "OK = usar os da NUVEM (substitui os deste computador)\n" +
-                "Cancelar = enviar os DESTE computador para a nuvem (substitui os da nuvem)"
-            );
-            if(usarNuvem) aplicarDaNuvem(nuvem);
-            else await escreverNuvem(true);
-        }
-
-        localStorage.setItem("syncUid", usuarioSync.uid);
-        ligarListener(ref);
-        estadoSync = "ok";
-        ultimaSync = new Date();
-    }catch(e){
-        console.error(e);
-        estadoSync = "erro";
-    }
-}
-
-function msgErroAuth(e){
-    const m = {
-        "auth/invalid-email":"E-mail inválido.",
-        "auth/missing-password":"Digite a senha.",
-        "auth/invalid-credential":"E-mail ou senha incorretos.",
-        "auth/wrong-password":"E-mail ou senha incorretos.",
-        "auth/user-not-found":"Não existe conta com esse e-mail.",
-        "auth/email-already-in-use":"Já existe uma conta com esse e-mail. Use o botão Entrar.",
-        "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
-        "auth/network-request-failed":"Sem conexão com a internet.",
-        "auth/too-many-requests":"Muitas tentativas. Aguarde alguns minutos e tente de novo.",
-        "auth/operation-not-allowed":"O login por e-mail e senha não está ativado no Firebase."
-    };
-    return m[e.code] || ("Não foi possível concluir: " + (e.message || e));
-}
-
-async function definirPersistencia(){
-    const P = firebase.auth.Auth.Persistence;
-    await auth.setPersistence($("syncManter").checked ? P.LOCAL : P.SESSION);
-}
-
-async function entrarNuvem(){
-    if(!auth) return;
-    const email = val("syncEmail").trim(), senha = val("syncSenha");
-    if(!email || !senha){ alert("Digite o e-mail e a senha."); return; }
-    try{
-        await definirPersistencia();
-        await auth.signInWithEmailAndPassword(email, senha);
-        $("syncSenha").value = "";
-    }catch(e){ alert(msgErroAuth(e)); }
-}
-
-async function criarContaNuvem(){
-    if(!auth) return;
-    const email = val("syncEmail").trim(), senha = val("syncSenha");
-    if(!email || !senha){ alert("Digite o e-mail e a senha que você quer usar."); return; }
-    try{
-        await definirPersistencia();
-        await auth.createUserWithEmailAndPassword(email, senha);
-        $("syncSenha").value = "";
-    }catch(e){ alert(msgErroAuth(e)); }
-}
-
-async function esqueciSenhaNuvem(){
-    if(!auth) return;
-    const email = val("syncEmail").trim();
-    if(!email){ alert("Digite seu e-mail no campo acima e clique de novo."); return; }
-    try{
-        await auth.sendPasswordResetEmail(email);
-        alert("Enviei um e-mail para você criar uma nova senha.");
-    }catch(e){ alert(msgErroAuth(e)); }
-}
-
-async function sairNuvem(){
-    if(!usuarioSync) return;
-    if(!confirm("Sair da conta? Seus dados continuam salvos na nuvem e saem deste computador.")) return;
-
-    clearTimeout(timerSync);
-    try{
-        await escreverNuvem();    // garante que a última alteração foi enviada
-    }catch(e){
-        if(!confirm("Não consegui enviar as últimas alterações para a nuvem. Sair mesmo assim?")) return;
-    }
-    await auth.signOut();         // ao sair, os dados deste computador são apagados (ver iniciarSync)
-}
-
-async function sincronizarAgora(){
-    if(!usuarioSync) return;
-    await iniciarNuvem();
-    atualizarStatusSync();
-}
-
-function alternarSyncFilas(ligado){
-    localStorage.setItem("syncFilas", ligado ? "1" : "0");
-    if(usuarioSync) agendarSync();
-}
-
-function restaurarAntesSync(){
-    const s = localStorage.getItem("backupAntesSync");
-    if(!s){ alert("Não há nenhuma cópia anterior guardada."); return; }
-    if(!confirm("Voltar para como estava neste computador antes da última sincronização?")) return;
-    aplicarBackup(JSON.parse(s), secoesSync(), "substituir");
-    alert("Pronto!");
-}
-
-function atualizarStatusSync(){
-    const configurado = !!FIREBASE_CONFIG.apiKey;
-    const sdkOk = typeof firebase !== "undefined";
-    const pronto = configurado && sdkOk && !!auth;
-
+ 
     $("nuvemNaoConfigurada").style.display = pronto ? "none" : "block";
     $("nuvemNaoConfigurada").textContent = configurado
         ? "Não consegui carregar o serviço de nuvem (sem internet?). O painel continua funcionando com os dados deste computador."
         : "A sincronização na nuvem ainda não foi configurada neste painel. Siga o passo a passo do guia para ligar (leva uns 10 minutos). Até lá, use o backup manual abaixo.";
+        ? "Não consegui carregar o serviço de nuvem (sem internet?). O Assistente NOC continua funcionando com os dados deste computador."
+        : "A sincronização na nuvem ainda não foi configurada no Assistente NOC. Siga o passo a passo do guia para ligar (leva uns 10 minutos). Até lá, use o backup manual abaixo.";
     $("nuvemConfigurada").style.display = pronto ? "block" : "none";
-
+ 
     $("nuvemDeslogado").style.display = usuarioSync ? "none" : "block";
-    $("nuvemLogado").style.display = usuarioSync ? "block" : "none";
-    $("btnCriarConta").style.display = PERMITIR_CRIAR_CONTA ? "inline-block" : "none";
-    $("syncFilasChk").checked = syncFilasAtivo();
-
-    let texto = "⚪ Você não está conectado";
-    if(usuarioSync){
-        texto = estadoSync === "erro"
-            ? `🔴 Sem conexão com a nuvem (${usuarioSync.email}). Tento de novo na próxima alteração.`
-            : `🟢 Conectado como ${usuarioSync.email}` +
-              (ultimaSync ? ` · atualizado às ${ultimaSync.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})}` : "");
-    }
-    $("statusSync").textContent = texto;
-
-    // aviso no topo: convida a entrar para carregar os scripts neste computador
-    $("avisoSync").style.display = (pronto && authPronta && !usuarioSync) ? "block" : "none";
-}
-
-function iniciarSync(){
-    atualizarStatusSync();
-    if(!FIREBASE_CONFIG.apiKey || typeof firebase === "undefined") return;
-
-    try{
-        firebase.initializeApp(FIREBASE_CONFIG);
-        auth = firebase.auth();
-        db = firebase.firestore();
-    }catch(e){
-        console.error(e);
-        auth = null;
-        atualizarStatusSync();
-        return;
-    }
-
-    auth.onAuthStateChanged(async user=>{
-        authPronta = true;
-
-        if(user){
-            usuarioSync = user;
-            atualizarStatusSync();
-            await iniciarNuvem();
-        }else{
-            usuarioSync = null;
-            desligarListener();
-
-            // a sessão acabou (ou a pessoa saiu): tira do computador os dados da pessoa anterior
-            if(localStorage.getItem("syncUid")){
-                limparDadosLocais();
-                location.reload();
-                return;
-            }
-        }
-
-        atualizarStatusSync();
     });
 }
-
-/* ===== CARREGAR DADOS SALVOS ===== */
-
-// Migração das chaves antigas (com UID) para as chaves globais
-["ordens","rotas","transferencias","categoriasScripts","scriptsDeAtendimento","personalizacao"].forEach(nome=>{
-    if(localStorage.getItem(nome)) return;
-    for(let i = 0; i < localStorage.length; i++){
-        const k = localStorage.key(i);
-        if(k.startsWith(nome + "_")){
-            localStorage.setItem(nome, localStorage.getItem(k));
-            break;
-        }
+ 
+/* ===== INTEGRAÇÃO SGP (TSMX) ===== */
+ 
+// API REST do SGP — o sgpFetch adiciona o prefixo /api automaticamente
+const SGP_ROTAS = {
+    chamado:          "/ura/chamado/",
+    tiposOS:          "/os/ocorrencia/tipo/list/",
+    motivosOS:        "/os/ocorrencia/motivo/list/",
+    metodosOS:        "/os/ocorrencia/metodo/list/",
+    setoresOS:        "/os/ocorrencia/setor/list/",
+    ocorrencias:      "/ura/ocorrencia/list/",
+    osList:           "/os/list/",
+    clientes:         "/clientes/",
+    consultaCliente:  "/ura/consultacliente/",
+    listaContrato:    "/ura/listacontrato/"
+};
+ 
+// credenciais ficam só neste computador (não sobem pra nuvem)
+function cfgSGP(rascunho){
+    if(rascunho){
+        return {url: val("sgpUrl").trim().replace(/\/+$/, ""), usuario: val("sgpUsuario").trim(), senha: val("sgpSenha")};
     }
-});
-
-function lerLS(chave, padrao){
+    const c = lerLS("sgpConfig", null);
+    return (c && c.url && c.usuario) ? c : null;
+}
+ 
+function abrirSGP(){
+    const c = lerLS("sgpConfig", {});
+    $("sgpUrl").value = c.url || "https://alternativaip.sgp.net.br";
+    $("sgpUsuario").value = c.usuario || "";
+    $("sgpSenha").value = c.senha || "";
+    $("sgpLembrar").checked = !!c.senha;
+    $("statusSGP").textContent = cfgSGP() ? "✔ Conectado como " + cfgSGP().usuario : "";
+    $("menuConfig").style.display = "none";
+    $("modalSGP").style.display = "flex";
+}
+ 
+function fecharSGP(){ $("modalSGP").style.display = "none"; }
+ 
+function salvarSGP(){
+    const cfg = {url: val("sgpUrl").trim().replace(/\/+$/, ""), usuario: val("sgpUsuario").trim(), senha: $("sgpLembrar").checked ? val("sgpSenha") : ""};
+    if(!cfg.url || !cfg.usuario){ alert("Preencha o endereço e o usuário do SGP."); return; }
+    salvarLS("sgpConfig", cfg);
+    alert("Configuração salva!");
+    fecharSGP();
+}
+ 
+// senha: usa a salva; se não houver, pede na hora (não fica gravada)
+async function sgpFetch(rota, opcoes = {}, rascunho){
+    const c = cfgSGP(rascunho);
+    if(!c || !c.url || !c.usuario) throw new Error("Configure a integração SGP primeiro (menu ⚙ → Integração SGP).");
+ 
+    let senha = c.senha;
+    if(!senha){
+        senha = prompt("Senha do SGP (" + c.usuario + "):");
+        if(senha === null) throw new Error("Cancelado.");
+    }
+ 
+    const headers = Object.assign({"Content-Type":"application/json"}, opcoes.headers || {});
+    headers["Authorization"] = "Basic " + btoa(unescape(encodeURIComponent(c.usuario + ":" + senha)));
+ 
+    const caminho = rota.startsWith("/api") ? rota : "/api" + rota;
+    const res = await fetch(c.url + caminho, Object.assign({}, opcoes, {headers}));
+    let corpo = null;
+    try{ corpo = await res.json(); }catch(e){}
+    if(!res.ok) throw new Error("SGP respondeu HTTP " + res.status + " em " + caminho + (corpo ? " — " + JSON.stringify(corpo).slice(0, 200) : ""));
+    return corpo;
+}
+ 
+async function testarSGP(){
+    const st = $("statusSGP");
+    st.textContent = "Testando…";
     try{
-        const s = localStorage.getItem(chave);
-        return s ? JSON.parse(s) : padrao;
+        const c = cfgSGP(true);
+        if(!c.url || !c.usuario){ st.textContent = "Preencha endereço e usuário."; return; }
+        let senha = c.senha;
+        if(!senha){
+            senha = prompt("Senha do SGP (" + c.usuario + "):");
+            if(senha === null){ st.textContent = ""; return; }
+        }
+        const res = await fetch(c.url + "/api" + SGP_ROTAS.tiposOS, {headers:{"Authorization":"Basic "+btoa(unescape(encodeURIComponent(c.usuario+":"+senha)))}});
+        if(res.status === 401 || res.status === 403){
+            st.textContent = "⚠️ Conectou no servidor, mas login ou senha recusados (HTTP " + res.status + ").";
+        }else{
+            st.textContent = "✔ Conexão OK (HTTP " + res.status + ").";
+        }
     }catch(e){
-        return padrao;
+        st.textContent = "✖ Sem resposta do SGP. " + (e.message || e) + " (se for erro de CORS/rede, o navegador pode estar bloqueando.)";
     }
 }
-
-ordens = lerLS("ordens", ordens);
-rotas = lerLS("rotas", rotas);
-transferencias = lerLS("transferencias", transferencias);
-categoriasScripts = lerLS("categoriasScripts", categoriasScripts);
-scriptsDeAtendimento = lerLS("scriptsDeAtendimento", scriptsDeAtendimento);
-personalizacao = lerLS("personalizacao", personalizacao);
-
-carregarModelos();
-aplicarPersonalizacao();
-
-trocarAba('scripts', {target: document.querySelector('.aba.ativa')});
-
-document.addEventListener('DOMContentLoaded', function(){
-    Object.keys(CFG).forEach(t => { renderizarFormulario(t, {}); renderizar(t); });
-    renderizarAbasScripts();
-    renderizarScripts();
-    inicializarPeriodoAutomatico();
-    iniciarSync();
-});
-</script>
-
-</body>
-</html>
+ 
+// ---- resolução de cliente/contrato e tipo de O.S. ----
+ 
+// O SGP devolve formatos diferentes conforme o endpoint; pegamos o primeiro item útil
+function primeiroDaLista(r){
+    if(Array.isArray(r)) return r;
+    if(r && Array.isArray(r.data)) return r.data;
+    if(r && Array.isArray(r.clientes)) return r.clientes;
+    if(r && Array.isArray(r.results)) return r.results;
+    if(r && Array.isArray(r.contratos)) return r.contratos;
+    if(r && Array.isArray(r.ocorrencias)) return r.ocorrencias;
+    if(r && Array.isArray(r.ordens_servicos)) return r.ordens_servicos;
+    if(r && typeof r === "object"){
+        for(const k of ["cliente","contrato","ordem","os","item","data"]){
+            if(r[k] && typeof r[k] === "object" && !Array.isArray(r[k])) return [r[k]];
+        }
+    }
+    return [];
+}
+ 
+function idDe(obj, ...chaves){
+    for(const k of chaves){
+        const v = obj && obj[k];
+        if(v !== undefined && v !== null && v !== "") return v;
+    }
+    return undefined;
+}
+ 
+// Acha o cliente e o contrato pelo número do contrato digitado no painel
+async function resolverClienteSGP(contrato){
+    const numero = String(contrato || "").replace(/\D/g, "");
+    if(!numero) throw new Error("A O.S. precisa do campo ID Contrato preenchido para localizar o cliente no SGP.");
+ 
+    // tenta os endpoints de consulta conhecidos, um por um
+    const tentativas = [
+        [SGP_ROTAS.listaContrato, {method:"POST", body: JSON.stringify({contrato: numero})}],
+        [SGP_ROTAS.listaContrato, {method:"POST", body: JSON.stringify({numero: numero})}],
+        [SGP_ROTAS.listaContrato, {method:"POST", body: JSON.stringify({numero_contrato: numero})}],
+        [SGP_ROTAS.consultaCliente, {method:"POST", body: JSON.stringify({contrato: numero})}],
+        [SGP_ROTAS.clientes + "?contrato=" + encodeURIComponent(numero), {method:"GET"}],
+        [SGP_ROTAS.clientes + "?numero=" + encodeURIComponent(numero), {method:"GET"}]
+    ];
+ 
+    let respostas = [];
+    let ultimoRetorno = "";
+    let ultimoErro = "";
+    for(const [rota, opcoes] of tentativas){
+        try{
+            const r = await sgpFetch(rota, opcoes);
+            ultimoRetorno = JSON.stringify(r).slice(0, 300);
+            respostas = primeiroDaLista(r);
+            if(respostas.length) break;
+        }catch(e){
+            ultimoErro = e.message || String(e);
+        }
+    }
+    if(!respostas.length){
+        const detalhe = ultimoRetorno ? " Última resposta do SGP: " + ultimoRetorno : (ultimoErro ? " Último erro: " + ultimoErro : "");
+        throw new Error("Não consegui consultar o contrato " + numero + " no SGP (todos os métodos de busca falharam)." + detalhe);
+    }
+ 
+    for(const c of respostas){
+        const contratos = primeiroDaLista(c.contratos || c.contracts || c.servicos || []);
+        const ct = contratos.find(x => String(idDe(x,"contrato","numero","id") ?? "") === numero)
+                || contratos[0] || c;
+        const clienteId = idDe(c, "id", "cliente_id", "id_cliente", "codigo", "codigo_cliente");
+        const contratoId = idDe(ct, "id", "contrato_id", "id_contrato", "contrato", "numero_contrato", "numero");
+        if(clienteId !== undefined) return {cliente_id: clienteId, contrato_id: contratoId};
+    }
+ 
+    const bruto = respostas.length ? JSON.stringify(respostas[0]).slice(0, 400) : "";
+    throw new Error("Não encontrei o contrato " + numero + " no SGP. Confira o ID Contrato." + (bruto ? " Resposta do SGP: " + bruto : ""));
+}
+ 
+// Lista os tipos de O.S. (filas) do SGP, com cache local
+async function listarTiposOS(){
+    const cache = lerLS("sgpTiposOS", null);
+    if(Array.isArray(cache) && cache.length) return cache;
+    const r = await sgpFetch(SGP_ROTAS.tiposOS);
+    const lista = primeiroDaLista(r);
+    if(lista.length) salvarLS("sgpTiposOS", lista);
+    return lista;
+}
+ 
+// A fila no SGP é o "tipo de O.S." — casa a POP do painel com o nome do tipo (ex.: Lagomar → "Visita Técnica - MCE/Lagomar")
+function escolherTipoOS(pop, tipos){
+    if(!pop) return null;
+    const p = String(pop).toLowerCase();
+    const nome = t => String(idDe(t, "nome", "descricao", "tipo", "name") || "").toLowerCase();
+    const ativas = tipos.filter(t => t.ativo !== false);
+    const busca = lista => lista.find(t => nome(t).includes(p))
+        || lista.find(t => p.split(/[\s\/_-]+/).some(w => w.length > 2 && nome(t).includes(w)));
+    return busca(ativas) || busca(tipos) || null;
+}
+ 
+// Lista um cadastro auxiliar do SGP (motivos, métodos, setores), com cache local
+async function listarAuxOS(rota, chaveCache){
+    const cache = lerLS(chaveCache, null);
+    if(Array.isArray(cache) && cache.length) return cache;
+    const r = await sgpFetch(rota);
+    const lista = primeiroDaLista(r);
+    if(lista.length) salvarLS(chaveCache, lista);
+    return lista;
+}
+ 
+const listarMotivosOS = () => listarAuxOS(SGP_ROTAS.motivosOS, "sgpMotivosOS");
+const listarMetodosOS = () => listarAuxOS(SGP_ROTAS.metodosOS, "sgpMetodosOS");
+const listarSetoresOS = () => listarAuxOS(SGP_ROTAS.setoresOS, "sgpSetoresOS");
+ 
+// Acha um item da lista pelo texto (ex.: "corretiva", "whatsapp", "suporte")
+function escolherPorNome(lista, termo){
+    const t = String(termo).toLowerCase();
+    const nome = x => String(idDe(x, "nome", "descricao", "motivo", "metodo", "setor", "name") || "").toLowerCase();
+    const ativos = lista.filter(x => x.ativo !== false);
+    const busca = l => l.find(x => nome(x) === t) || l.find(x => nome(x).includes(t));
+    return busca(ativos) || busca(lista) || null;
+}
+ 
+// Monta os campos do POST /api/ura/chamado/ (form-data)
+// Documentação: ocorrência + O.S. nascem juntas; sem desativa_os/status_encerrado => O.S. aberta
+function montarChamadoOS(os, tipo, motivo, metodo, setor, usuario){
+    const texto = gerarTexto("os", os);
+    const codigo = x => x ? (x.codigo ?? idDe(x, "id", "tipo_id", "motivo_id", "metodo_id")) : undefined;
+ 
+    const p = new URLSearchParams();
+    p.set("contrato", String(os.contrato).replace(/\D/g, ""));
+    p.set("conteudo", texto);
+    if(tipo)   p.set("ocorrenciatipo", String(codigo(tipo)));
+    if(motivo) p.set("motivoos", String(codigo(motivo)));
+    if(metodo) p.set("metodo", String(codigo(metodo)));
+    if(setor)  p.set("setor", String(idDe(setor, "id", "setor_id")));
+    if(usuario){ p.set("usuario", usuario); p.set("responsaveloc", usuario); }
+    const tel = (os.valores && os.valores.whatsapp) || "";
+    if(tel) p.set("contato_telefone", tel);
+ 
+    return p;
+}
+ 
+// Diagnóstico: lista as ocorrências de um contrato e mostra o JSON cru
+async function debugOcorrencias(){
+    const entrada = prompt("ID do contrato (ex.: 4206) ou pk:<id da ocorrência>:");
+    if(!entrada) return;
+    const pkM = entrada.trim().match(/^pk:(\d+)$/i);
+    if(pkM){ debugOcorrenciaPorPk(pkM[1]); return; }
+    const contrato = entrada;
+    try{
+        const r = await sgpFetch(SGP_ROTAS.ocorrencias, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: new URLSearchParams({contrato: String(contrato).replace(/\D/g,"")}).toString()});
+        const lista = primeiroDaLista(r);
+        if(!lista.length){ alert("Nenhuma ocorrência encontrada. Resposta: " + JSON.stringify(r).slice(0,500)); return; }
+        const o = lista[0];
+        const RE = /protocolo|tipo|motivo|setor|origem|metodo|status|numero|prioridade|conteudo|observa|os_id|ordem|servico/i;
+        function filtrar(x){
+            if(Array.isArray(x)) return x.map(filtrar);
+            if(x && typeof x === "object"){
+                const r = {};
+                Object.keys(x).forEach(k => {
+                    if(RE.test(k)) r[k] = filtrar(x[k]);
+                });
+                return r;
+            }
+            return x;
+        }
+        alert("Ocorrência " + (o.numero || o.id) + ":\n\n" + JSON.stringify(filtrar(o), null, 1).slice(0, 8000));
+ 
+        // também busca a O.S. vinculada pra ver os campos dela
+        try{
+            const tentOS = [
+                {contrato_id: String(contrato).replace(/\D/g,"")},
+                {contrato: String(contrato).replace(/\D/g,"")}
+            ];
+            try{
+                const cli = await resolverClienteSGP(contrato);
+                if(cli && cli.cliente_id !== undefined) tentOS.push({cliente_id: String(cli.cliente_id)});
+            }catch(e3){}
+            let osLista = [];
+            let r2 = null;
+            for(const params of tentOS){
+                try{
+                    r2 = await sgpFetch(SGP_ROTAS.osList, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: new URLSearchParams(params).toString()});
+                    osLista = primeiroDaLista(r2);
+                    if(osLista.length) break;
+                }catch(e4){}
+            }
+            // fallback: lista geral e filtra pelo contrato aqui
+            if(!osLista.length){
+                try{
+                    r2 = await sgpFetch(SGP_ROTAS.osList, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: ""});
+                    const todas = primeiroDaLista(r2);
+                    osLista = todas.filter(x => String(x.contrato_id ?? x.contrato ?? "") === String(contrato).replace(/\D/g,""));
+                }catch(e5){}
+            }
+            if(osLista.length){
+                alert("O.S. mais recente:\n\n" + JSON.stringify(filtrar(osLista[0]), null, 1).slice(0, 8000));
+            }else{
+                alert("Lista de O.S. veio vazia. Resposta: " + JSON.stringify(r2).slice(0, 800));
+            }
+        }catch(e2){ alert("Consulta de O.S. falhou: " + (e2.message || e2)); }
+    }catch(e){
+        alert("Falhou: " + (e.message || e));
+    }
+}
+ 
+// Diagnóstico: busca uma ocorrência específica pelo pk dela
+async function debugOcorrenciaPorPk(pk){
+    const tentativas = [
+        ["POST /ura/ocorrencia/list/ {pk}", SGP_ROTAS.ocorrencias, {pk: pk}],
+        ["POST /ura/ocorrencia/list/ {id}", SGP_ROTAS.ocorrencias, {id: pk}],
+        ["POST /ura/ocorrencia/list/ {ocorrencia_pk}", SGP_ROTAS.ocorrencias, {ocorrencia_pk: pk}],
+        ["POST /ura/ocorrencia/list/ {numero}", SGP_ROTAS.ocorrencias, {numero: pk}],
+        ["GET /ura/ocorrencia/list/?pk=", SGP_ROTAS.ocorrencias + "?pk=" + pk, null]
+    ];
+    const RE = /protocolo|numero|tipo|motivo|setor|origem|metodo|status|conteudo|observa|externo|servico|os_|ordem|agendamento|contato/i;
+    function filtrar(x){
+        if(Array.isArray(x)) return x.map(filtrar);
+        if(x && typeof x === "object"){
+            const r = {};
+            Object.keys(x).forEach(k => {
+                if(RE.test(k)) r[k] = filtrar(x[k]);
+            });
+            return r;
+        }
+        return x;
+    }
+    let saida = "Ocorrência pk " + pk + ":\n\n";
+    for(const [nome, rota, params] of tentativas){
+        try{
+            const op = params
+                ? {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: new URLSearchParams(params).toString()}
+                : {};
+            const r = await sgpFetch(rota, op);
+            const lista = primeiroDaLista(r);
+            const alvo = lista.find(x => String(x.id) === String(pk) || String(x.pk) === String(pk)) || lista[0];
+            saida += "== " + nome + " ==\n";
+            saida += lista.length
+                ? JSON.stringify(filtrar(alvo), null, 1).slice(0, 4000)
+                : JSON.stringify(r).slice(0, 800);
+            saida += "\n\n";
+        }catch(e){
+            saida += "== " + nome + " == ERRO: " + (e.message || e) + "\n\n";
+        }
+    }
+    alert(saida.slice(0, 14000));
+}
+ 
+async function enviarOSProSGP(id, btn){
+    const os = ordens.find(o => o.id === id);
+    if(!os) return;
+    if(!cfgSGP()){ abrirSGP(); return; }
+    if(!String(os.contrato || "").replace(/\D/g, "")){
+        alert("Preencha o campo ID Contrato na O.S. para enviar ao SGP.");
+        return;
+    }
+ 
+    const original = btn ? btn.textContent : "";
+    if(btn){ btn.disabled = true; btn.textContent = "Enviando…"; }
+    let etapa = "início";
+    try{
+        etapa = "buscando filas";
+        const tipos = await listarTiposOS();
+        const tipo = escolherTipoOS(os.pop, tipos);
+ 
+        etapa = "buscando cadastros";
+        const [motivos, metodos, setores] = await Promise.all([listarMotivosOS(), listarMetodosOS(), listarSetoresOS()]);
+        const motivo = escolherPorNome(motivos, "corretiva");
+        const canal = (((os.valores && os.valores.canal) || [])[0]) || "WhatsApp";
+        const metodo = escolherPorNome(metodos, /liga/i.test(canal) ? "telefone" : canal);
+        const setor = escolherPorNome(setores, "suporte");
+ 
+        etapa = "criando chamado/O.S.";
+        const cfg = cfgSGP();
+        const body = montarChamadoOS(os, tipo, motivo, metodo, setor, cfg.usuario);
+        const res = await sgpFetch(SGP_ROTAS.chamado, {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: body.toString()
+        });
+ 
+        const protocolo = res && (res.protocolo || (res.data && res.data.protocolo));
+        const aviso = [];
+        if(!tipo) aviso.push("fila não identificada pela POP");
+        if(!motivo) aviso.push("motivo Corretiva não encontrado");
+        if(!metodo) aviso.push("método de contato (" + canal + ") não encontrado no SGP");
+        if(btn){
+            btn.textContent = "Enviada ✔" + (protocolo ? " " + protocolo : "");
+            btn.classList.add("copiado");
+        }
+        setTimeout(()=>{ if(btn){ btn.textContent = original; btn.classList.remove("copiado"); btn.disabled = false; } }, 3500);
+        if(aviso.length) alert("O.S. enviada!" + (aviso.length ? " Atenção: " + aviso.join("; ") + "." : "") + " Confira no SGP.");
+    }catch(e){
+        if(btn){ btn.textContent = original; btn.disabled = false; }
+        alert("Não consegui enviar pro SGP (etapa: " + etapa + "):\n" + (e.message || e));
+    }
+}
+ 
+/* ===== CARREGAR DADOS SALVOS ===== */
+ 
+// Migração das chaves antigas (com UID) para as chaves globais
