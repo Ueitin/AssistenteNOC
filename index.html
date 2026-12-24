@@ -109,6 +109,8 @@ textarea{width:100%;height:125px;border-radius:10px;padding:10px;resize:none;bac
 .campo-modelo-extra{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .campo-modelo-extra label{display:flex;align-items:center;gap:8px;font-weight:normal;font-size:13px;margin:0}
 .campo-modelo-extra input[type=checkbox]{width:auto}
+.chk{display:flex;align-items:center;gap:8px;font-weight:normal;font-size:14px;margin:0 0 6px}
+.chk input{width:auto}
 /* Cores personalizáveis */
 .color-option.selecionado{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.5)}
 .cor-linha{display:flex;gap:10px;align-items:center;margin-top:10px}
@@ -127,6 +129,11 @@ textarea{width:100%;height:125px;border-radius:10px;padding:10px;resize:none;bac
 
 <div id="conteudoPrincipal">
 
+<div id="avisoSync" style="display:none;background:#1e3a8a;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:15px;font-size:14px;">
+☁️ Entre na sua conta para carregar seus scripts neste computador.
+<button class="mini-btn" style="margin-left:10px;" onclick="abrirSync()">Entrar</button>
+</div>
+
 <div class="topo">
 <h1>Painel</h1>
 <div class="config">
@@ -135,6 +142,7 @@ textarea{width:100%;height:125px;border-radius:10px;padding:10px;resize:none;bac
 <button onclick="trocarTema()">🌙 Alternar Tema</button>
 <button onclick="abrirPersonalizacao()">🎨 Personalizar</button>
 <button onclick="abrirModelos()">📝 Modelos de texto</button>
+<button onclick="abrirSync()">☁️ Backup e sincronização</button>
 </div>
 </div>
 </div>
@@ -281,6 +289,74 @@ Escrever os nomes dos campos em MAIÚSCULAS no texto
 </div>
 </div>
 
+<!-- BACKUP E SINCRONIZAÇÃO -->
+<div id="modalSync" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:620px;width:92%;max-height:90vh;overflow-y:auto;">
+<h2>☁️ Backup e sincronização</h2>
+<p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Entre na sua conta para seus scripts, modelos e cores acompanharem você em qualquer computador. O backup em arquivo é uma segurança extra.</p>
+
+<div class="subcard">
+<h3 class="subtitulo">☁️ Conta na nuvem</h3>
+
+<p id="nuvemNaoConfigurada" style="display:none;font-size:14px;line-height:1.5;"></p>
+
+<div id="nuvemConfigurada" style="display:none;">
+<p style="font-size:14px;opacity:.85;margin-bottom:12px;line-height:1.5;">Entre com seu e-mail e senha em qualquer computador: seus scripts, categorias, modelos e cores aparecem sozinhos e ficam sempre atualizados.</p>
+<p id="statusSync" style="font-weight:bold;margin-bottom:12px;font-size:14px;"></p>
+
+<div id="nuvemDeslogado">
+<div class="campo"><label>E-mail</label><input type="email" id="syncEmail" autocomplete="username"></div>
+<div class="campo"><label>Senha</label><input type="password" id="syncSenha" autocomplete="current-password"></div>
+<label class="chk"><input type="checkbox" id="syncManter"> Manter conectado neste computador (use só no seu computador pessoal)</label>
+<div class="acoes" style="align-items:center;">
+<button class="salvar" onclick="entrarNuvem()">Entrar</button>
+<button class="btn-secundario" id="btnCriarConta" onclick="criarContaNuvem()">Criar conta</button>
+<button class="mini-btn" onclick="esqueciSenhaNuvem()">Esqueci a senha</button>
+</div>
+</div>
+
+<div id="nuvemLogado" style="display:none;">
+<label class="chk"><input type="checkbox" id="syncFilasChk" onchange="alternarSyncFilas(this.checked)"> Sincronizar também as filas (O.S., Rotas e Transferências)</label>
+<small style="opacity:.7;display:block;margin-bottom:10px;">Ao ligar, as filas deste computador passam a valer na nuvem.</small>
+<div class="acoes">
+<button class="btn-secundario" onclick="sincronizarAgora()">🔄 Sincronizar agora</button>
+<button class="btn-danger" onclick="sairNuvem()">Sair</button>
+<button class="mini-btn" onclick="restaurarAntesSync()">↩ Desfazer a última sincronização</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="subcard">
+<h3 class="subtitulo">⬇ Exportar backup</h3>
+<label class="chk"><input type="checkbox" id="expScripts" checked> Scripts e categorias</label>
+<label class="chk"><input type="checkbox" id="expModelos" checked> Modelos de texto</label>
+<label class="chk"><input type="checkbox" id="expCores" checked> Cores</label>
+<label class="chk"><input type="checkbox" id="expFilas"> Filas (O.S., Rotas e Transferências)</label>
+<button class="btn-primario" style="margin-top:10px;" onclick="exportarBackup()">⬇ Baixar arquivo de backup</button>
+</div>
+
+<div class="subcard">
+<h3 class="subtitulo subtitulo-roxo">⬆ Importar backup</h3>
+<div class="campo"><input type="file" id="arqImportar" accept=".json,application/json"></div>
+<label class="chk"><input type="checkbox" id="impScripts" checked> Scripts e categorias</label>
+<label class="chk"><input type="checkbox" id="impModelos" checked> Modelos de texto</label>
+<label class="chk"><input type="checkbox" id="impCores" checked> Cores</label>
+<label class="chk"><input type="checkbox" id="impFilas"> Filas (O.S., Rotas e Transferências)</label>
+<div class="campo" style="margin-top:10px;">
+<select id="impModo" class="input-select">
+<option value="mesclar">Somar ao que já tenho (não apaga nada)</option>
+<option value="substituir">Substituir o que tenho</option>
+</select>
+<small style="opacity:.7;display:block;margin-top:6px;">Modelos e cores sempre substituem os atuais quando marcados.</small>
+</div>
+<button class="btn-primario" onclick="importarBackup()">⬆ Importar</button>
+</div>
+
+<div class="acoes"><button class="limpar" style="margin-left:0;" onclick="fecharSync()">✖ Fechar</button></div>
+</div>
+</div>
+
 <!-- SCRIPTS DE ATENDIMENTO -->
 <div id="paginaScripts" style="display:none;">
 
@@ -338,12 +414,39 @@ Escrever os nomes dos campos em MAIÚSCULAS no texto
 </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+/* =====================================================================
+   SINCRONIZAÇÃO NA NUVEM (Firebase)
+   Cole abaixo os dados do seu projeto (passo a passo no guia-nuvem.md).
+   Enquanto "apiKey" estiver vazio, o painel funciona normalmente, só sem nuvem.
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyDJSOICMfAkqAOKof2_shwczeChA40oB-s",
+    authDomain: "painel-atendimento-9d693.firebaseapp.com",
+    projectId: "painel-atendimento-9d693",
+    storageBucket: "painel-atendimento-9d693.firebasestorage.app",
+    messagingSenderId: "563449937279",
+    appId: "1:563449937279:web:439c9d8755f72ffe322e4a"
+};
+
+// true = cada pessoa pode criar a própria conta na tela de login.
+// false = só entra quem você cadastrar no painel do Firebase.
+const PERMITIR_CRIAR_CONTA = true;
+
 const $ = id => document.getElementById(id);
 const val = id => $(id).value;
 const radio = nome => document.querySelector(`input[name="${nome}"]:checked`).value;
 const setRadio = (nome, v) => { const r = document.querySelector(`input[name="${nome}"][value="${v}"]`); if(r) r.checked = true; };
-const salvarLS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+// Chaves que fazem parte da configuração pessoal (sincronizadas com a nuvem)
+const CHAVES_FILAS = ["ordens","rotas","transferencias"];
+const CHAVES_SYNC = ["scriptsDeAtendimento","categoriasScripts","personalizacao","modeloOS","modeloRota","modeloTransferencia"];
+const salvarLS = (k, v) => {
+    localStorage.setItem(k, JSON.stringify(v));
+    if(CHAVES_SYNC.includes(k) || (CHAVES_FILAS.includes(k) && syncFilasAtivo())) agendarSync();
+};
 const escaparHTML = t => String(t ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 let ordens = [], rotas = [], transferencias = [];
@@ -1316,6 +1419,438 @@ function excluirCategoriaSelecionada(){
     renderizarScripts();
 }
 
+/* ===== BACKUP E SINCRONIZAÇÃO ===== */
+
+let estadoSync = "ok";       // ok | erro
+let ultimaSync = null;
+let sincronizando = false;   // evita que aplicar os dados da nuvem gere nova gravação (ping-pong entre PCs)
+let timerSync = null;
+
+function montarBackup(sec, atualizadoEm){
+    const b = {versao:1, atualizadoEm: atualizadoEm || Date.now()};
+    if(sec.scripts){ b.categoriasScripts = categoriasScripts; b.scriptsDeAtendimento = scriptsDeAtendimento; }
+    if(sec.modelos){ b.modelos = modelos; }
+    if(sec.cores){ b.personalizacao = personalizacao; }
+    if(sec.filas){ b.ordens = ordens; b.rotas = rotas; b.transferencias = transferencias; }
+    return b;
+}
+
+function mesclarScripts(b){
+    (b.categoriasScripts || []).forEach(cat=>{
+        if(!categoriasScripts.find(c => c.id === cat.id)) categoriasScripts.push(clonar(cat));
+    });
+
+    Object.keys(b.scriptsDeAtendimento || {}).forEach(id=>{
+        if(!categoriasScripts.find(c => c.id === id)) return;
+        const atuais = scriptsDeAtendimento[id] = scriptsDeAtendimento[id] || [];
+        b.scriptsDeAtendimento[id].forEach(t=>{
+            if(t.trim() && !atuais.includes(t)) atuais.push(t);
+        });
+    });
+}
+
+function reRenderizarTudo(){
+    if(!categoriasScripts.find(c => c.id === categoriaScriptAtual)) categoriaScriptAtual = categoriasScripts[0]?.id || "";
+    aplicarPersonalizacao();
+    renderizarAbasScripts();
+    renderizarScripts();
+    Object.keys(CFG).forEach(t => { limpar(t); renderizar(t); });
+}
+
+// modo: "mesclar" (soma o que falta) ou "substituir"
+function aplicarBackup(b, sec, modo){
+    if(sec.scripts && Array.isArray(b.categoriasScripts) && b.scriptsDeAtendimento){
+        if(modo === "mesclar"){
+            mesclarScripts(b);
+        }else{
+            categoriasScripts = clonar(b.categoriasScripts);
+            scriptsDeAtendimento = clonar(b.scriptsDeAtendimento);
+        }
+        salvarLS("categoriasScripts", categoriasScripts);
+        salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+    }
+
+    if(sec.modelos && b.modelos){
+        Object.keys(CFG).forEach(t=>{
+            if(b.modelos[t] && Array.isArray(b.modelos[t].campos) && b.modelos[t].campos.length){
+                modelos[t] = clonar(b.modelos[t]);
+                salvarLS(CFG[t].lsModelo, modelos[t]);
+            }
+        });
+    }
+
+    if(sec.cores && b.personalizacao){
+        personalizacao = clonar(b.personalizacao);
+        salvarLS("personalizacao", personalizacao);
+    }
+
+    if(sec.filas){
+        [["ordens","os"], ["rotas","rota"], ["transferencias","transferencia"]].forEach(([chave, t])=>{
+            if(!Array.isArray(b[chave])) return;
+            const atuais = dados(t);
+            const arr = modo === "mesclar"
+                ? [...atuais, ...b[chave].filter(n => !atuais.some(x => x.id === n.id))]
+                : clonar(b[chave]);
+            ordenar(arr);
+            definirDados(t, arr);
+            salvarLS(CFG[t].ls, arr);
+        });
+    }
+
+    reRenderizarTudo();
+}
+
+/* ----- Janela ----- */
+
+function abrirSync(){
+    $("menuConfig").style.display = "none";
+    atualizarStatusSync();
+    $("modalSync").style.display = "flex";
+}
+
+function fecharSync(){ $("modalSync").style.display = "none"; }
+
+/* ----- Backup manual ----- */
+
+function exportarBackup(){
+    const sec = {
+        scripts: $("expScripts").checked,
+        modelos: $("expModelos").checked,
+        cores:   $("expCores").checked,
+        filas:   $("expFilas").checked
+    };
+
+    if(!Object.values(sec).some(Boolean)){ alert("Marque pelo menos uma opção para exportar."); return; }
+
+    const blob = new Blob([JSON.stringify(montarBackup(sec), null, 1)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `painel-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function importarBackup(){
+    const arquivo = $("arqImportar").files[0];
+    if(!arquivo){ alert("Escolha primeiro o arquivo de backup."); return; }
+
+    const sec = {
+        scripts: $("impScripts").checked,
+        modelos: $("impModelos").checked,
+        cores:   $("impCores").checked,
+        filas:   $("impFilas").checked
+    };
+    const modo = $("impModo").value;
+
+    if(!Object.values(sec).some(Boolean)){ alert("Marque pelo menos uma opção para importar."); return; }
+
+    const leitor = new FileReader();
+    leitor.onload = ()=>{
+        let b;
+        try{ b = JSON.parse(leitor.result); }catch(e){ alert("Esse arquivo não é válido."); return; }
+        if(!b || !b.versao){ alert("Esse arquivo não parece ser um backup do painel."); return; }
+
+        const aviso = modo === "substituir"
+            ? "Isso vai SUBSTITUIR o que está marcado neste computador. Continuar?"
+            : "Vou somar o que está faltando (nada será apagado). Continuar?";
+        if(!confirm(aviso)) return;
+
+        aplicarBackup(b, sec, modo);
+        $("arqImportar").value = "";
+        alert("Backup importado!");
+    };
+    leitor.readAsText(arquivo);
+}
+
+/* ----- Sincronização na nuvem (Firebase) ----- */
+
+let auth = null;
+let db = null;
+let usuarioSync = null;
+let authPronta = false;
+let cancelarListener = null;
+
+const syncFilasAtivo = () => localStorage.getItem("syncFilas") === "1";
+const secoesSync = () => ({scripts:true, modelos:true, cores:true, filas:syncFilasAtivo()});
+
+const CHAVES_LOCAIS = ["scriptsDeAtendimento","categoriasScripts","personalizacao","modeloOS","modeloRota","modeloTransferencia",
+                       "ordens","rotas","transferencias","configAlteradaEm","syncUid","backupAntesSync","syncFilas"];
+
+// Apaga os dados pessoais deste computador (usado ao sair, para o próximo operador não ver os seus)
+function limparDadosLocais(){
+    CHAVES_LOCAIS.forEach(k => localStorage.removeItem(k));
+}
+
+// Este computador já tem scripts/modelos/cores personalizados?
+function localTemDados(){
+    if(Number(localStorage.getItem("configAlteradaEm")) > 0) return true;
+    return ["scriptsDeAtendimento","categoriasScripts","personalizacao","modeloOS","modeloRota","modeloTransferencia"]
+        .some(k => localStorage.getItem(k) !== null);
+}
+
+function lerDocNuvem(d){
+    try{
+        const b = JSON.parse(d.dados);
+        b.atualizadoEm = d.atualizadoEm || b.atualizadoEm || 0;
+        return b;
+    }catch(e){
+        return null;
+    }
+}
+
+async function escreverNuvem(novo){
+    const em = novo ? Date.now() : (Number(localStorage.getItem("configAlteradaEm")) || Date.now());
+    localStorage.setItem("configAlteradaEm", String(em));
+
+    await db.collection("usuarios").doc(usuarioSync.uid).set({
+        dados: JSON.stringify(montarBackup(secoesSync(), em)),
+        atualizadoEm: em,
+        email: usuarioSync.email || ""
+    });
+}
+
+function aplicarDaNuvem(nuvem){
+    // guarda uma cópia do que existia, para poder desfazer
+    localStorage.setItem("backupAntesSync", JSON.stringify(montarBackup(secoesSync())));
+
+    sincronizando = true;
+    try{ aplicarBackup(nuvem, secoesSync(), "substituir"); }
+    finally{ sincronizando = false; }
+
+    localStorage.setItem("configAlteradaEm", String(nuvem.atualizadoEm || Date.now()));
+}
+
+// Chamada a cada alteração de scripts, categorias, modelos, cores (e filas, se ligado)
+function agendarSync(){
+    if(sincronizando) return;
+    localStorage.setItem("configAlteradaEm", String(Date.now()));
+    if(!usuarioSync || !db) return;
+
+    clearTimeout(timerSync);
+    timerSync = setTimeout(async ()=>{
+        try{
+            await escreverNuvem();
+            estadoSync = "ok";
+            ultimaSync = new Date();
+        }catch(e){
+            console.error(e);
+            estadoSync = "erro";
+        }
+        atualizarStatusSync();
+    }, 800);
+}
+
+function desligarListener(){
+    if(cancelarListener){ cancelarListener(); cancelarListener = null; }
+}
+
+// Fica "ouvindo" a nuvem: se outro computador alterar, este atualiza sozinho
+function ligarListener(ref){
+    desligarListener();
+    cancelarListener = ref.onSnapshot(snap=>{
+        if(!snap.exists || snap.metadata.hasPendingWrites) return;
+        const nuvem = lerDocNuvem(snap.data());
+        const localEm = Number(localStorage.getItem("configAlteradaEm")) || 0;
+        if(nuvem && (nuvem.atualizadoEm || 0) > localEm){
+            aplicarDaNuvem(nuvem);
+            estadoSync = "ok";
+            ultimaSync = new Date();
+            atualizarStatusSync();
+        }
+    }, err=>{
+        console.error(err);
+        estadoSync = "erro";
+        atualizarStatusSync();
+    });
+}
+
+async function iniciarNuvem(){
+    try{
+        const ref = db.collection("usuarios").doc(usuarioSync.uid);
+        const snap = await ref.get();
+        const nuvem = snap.exists ? lerDocNuvem(snap.data()) : null;
+        const localEm = Number(localStorage.getItem("configAlteradaEm")) || 0;
+        const mesmoUsuario = localStorage.getItem("syncUid") === usuarioSync.uid;
+
+        if(!nuvem){
+            await escreverNuvem(true);                       // conta nova: sobe o que existe aqui
+        }else if(!localTemDados()){
+            aplicarDaNuvem(nuvem);                           // computador "zerado": só baixa
+        }else if(mesmoUsuario){
+            if((nuvem.atualizadoEm || 0) > localEm) aplicarDaNuvem(nuvem);
+            else if((nuvem.atualizadoEm || 0) < localEm) await escreverNuvem();
+        }else{
+            const usarNuvem = confirm(
+                "Você já tem scripts salvos na nuvem, e este computador também tem os dele.\n\n" +
+                "OK = usar os da NUVEM (substitui os deste computador)\n" +
+                "Cancelar = enviar os DESTE computador para a nuvem (substitui os da nuvem)"
+            );
+            if(usarNuvem) aplicarDaNuvem(nuvem);
+            else await escreverNuvem(true);
+        }
+
+        localStorage.setItem("syncUid", usuarioSync.uid);
+        ligarListener(ref);
+        estadoSync = "ok";
+        ultimaSync = new Date();
+    }catch(e){
+        console.error(e);
+        estadoSync = "erro";
+    }
+}
+
+function msgErroAuth(e){
+    const m = {
+        "auth/invalid-email":"E-mail inválido.",
+        "auth/missing-password":"Digite a senha.",
+        "auth/invalid-credential":"E-mail ou senha incorretos.",
+        "auth/wrong-password":"E-mail ou senha incorretos.",
+        "auth/user-not-found":"Não existe conta com esse e-mail.",
+        "auth/email-already-in-use":"Já existe uma conta com esse e-mail. Use o botão Entrar.",
+        "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
+        "auth/network-request-failed":"Sem conexão com a internet.",
+        "auth/too-many-requests":"Muitas tentativas. Aguarde alguns minutos e tente de novo.",
+        "auth/operation-not-allowed":"O login por e-mail e senha não está ativado no Firebase."
+    };
+    return m[e.code] || ("Não foi possível concluir: " + (e.message || e));
+}
+
+async function definirPersistencia(){
+    const P = firebase.auth.Auth.Persistence;
+    await auth.setPersistence($("syncManter").checked ? P.LOCAL : P.SESSION);
+}
+
+async function entrarNuvem(){
+    if(!auth) return;
+    const email = val("syncEmail").trim(), senha = val("syncSenha");
+    if(!email || !senha){ alert("Digite o e-mail e a senha."); return; }
+    try{
+        await definirPersistencia();
+        await auth.signInWithEmailAndPassword(email, senha);
+        $("syncSenha").value = "";
+    }catch(e){ alert(msgErroAuth(e)); }
+}
+
+async function criarContaNuvem(){
+    if(!auth) return;
+    const email = val("syncEmail").trim(), senha = val("syncSenha");
+    if(!email || !senha){ alert("Digite o e-mail e a senha que você quer usar."); return; }
+    try{
+        await definirPersistencia();
+        await auth.createUserWithEmailAndPassword(email, senha);
+        $("syncSenha").value = "";
+    }catch(e){ alert(msgErroAuth(e)); }
+}
+
+async function esqueciSenhaNuvem(){
+    if(!auth) return;
+    const email = val("syncEmail").trim();
+    if(!email){ alert("Digite seu e-mail no campo acima e clique de novo."); return; }
+    try{
+        await auth.sendPasswordResetEmail(email);
+        alert("Enviei um e-mail para você criar uma nova senha.");
+    }catch(e){ alert(msgErroAuth(e)); }
+}
+
+async function sairNuvem(){
+    if(!usuarioSync) return;
+    if(!confirm("Sair da conta? Seus dados continuam salvos na nuvem e saem deste computador.")) return;
+
+    clearTimeout(timerSync);
+    try{
+        await escreverNuvem();    // garante que a última alteração foi enviada
+    }catch(e){
+        if(!confirm("Não consegui enviar as últimas alterações para a nuvem. Sair mesmo assim?")) return;
+    }
+    await auth.signOut();         // ao sair, os dados deste computador são apagados (ver iniciarSync)
+}
+
+async function sincronizarAgora(){
+    if(!usuarioSync) return;
+    await iniciarNuvem();
+    atualizarStatusSync();
+}
+
+function alternarSyncFilas(ligado){
+    localStorage.setItem("syncFilas", ligado ? "1" : "0");
+    if(usuarioSync) agendarSync();
+}
+
+function restaurarAntesSync(){
+    const s = localStorage.getItem("backupAntesSync");
+    if(!s){ alert("Não há nenhuma cópia anterior guardada."); return; }
+    if(!confirm("Voltar para como estava neste computador antes da última sincronização?")) return;
+    aplicarBackup(JSON.parse(s), secoesSync(), "substituir");
+    alert("Pronto!");
+}
+
+function atualizarStatusSync(){
+    const configurado = !!FIREBASE_CONFIG.apiKey;
+    const sdkOk = typeof firebase !== "undefined";
+    const pronto = configurado && sdkOk && !!auth;
+
+    $("nuvemNaoConfigurada").style.display = pronto ? "none" : "block";
+    $("nuvemNaoConfigurada").textContent = configurado
+        ? "Não consegui carregar o serviço de nuvem (sem internet?). O painel continua funcionando com os dados deste computador."
+        : "A sincronização na nuvem ainda não foi configurada neste painel. Siga o passo a passo do guia para ligar (leva uns 10 minutos). Até lá, use o backup manual abaixo.";
+    $("nuvemConfigurada").style.display = pronto ? "block" : "none";
+
+    $("nuvemDeslogado").style.display = usuarioSync ? "none" : "block";
+    $("nuvemLogado").style.display = usuarioSync ? "block" : "none";
+    $("btnCriarConta").style.display = PERMITIR_CRIAR_CONTA ? "inline-block" : "none";
+    $("syncFilasChk").checked = syncFilasAtivo();
+
+    let texto = "⚪ Você não está conectado";
+    if(usuarioSync){
+        texto = estadoSync === "erro"
+            ? `🔴 Sem conexão com a nuvem (${usuarioSync.email}). Tento de novo na próxima alteração.`
+            : `🟢 Conectado como ${usuarioSync.email}` +
+              (ultimaSync ? ` · atualizado às ${ultimaSync.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})}` : "");
+    }
+    $("statusSync").textContent = texto;
+
+    // aviso no topo: convida a entrar para carregar os scripts neste computador
+    $("avisoSync").style.display = (pronto && authPronta && !usuarioSync) ? "block" : "none";
+}
+
+function iniciarSync(){
+    atualizarStatusSync();
+    if(!FIREBASE_CONFIG.apiKey || typeof firebase === "undefined") return;
+
+    try{
+        firebase.initializeApp(FIREBASE_CONFIG);
+        auth = firebase.auth();
+        db = firebase.firestore();
+    }catch(e){
+        console.error(e);
+        auth = null;
+        atualizarStatusSync();
+        return;
+    }
+
+    auth.onAuthStateChanged(async user=>{
+        authPronta = true;
+
+        if(user){
+            usuarioSync = user;
+            atualizarStatusSync();
+            await iniciarNuvem();
+        }else{
+            usuarioSync = null;
+            desligarListener();
+
+            // a sessão acabou (ou a pessoa saiu): tira do computador os dados da pessoa anterior
+            if(localStorage.getItem("syncUid")){
+                limparDadosLocais();
+                location.reload();
+                return;
+            }
+        }
+
+        atualizarStatusSync();
+    });
+}
+
 /* ===== CARREGAR DADOS SALVOS ===== */
 
 // Migração das chaves antigas (com UID) para as chaves globais
@@ -1356,6 +1891,7 @@ document.addEventListener('DOMContentLoaded', function(){
     renderizarAbasScripts();
     renderizarScripts();
     inicializarPeriodoAutomatico();
+    iniciarSync();
 });
 </script>
 
