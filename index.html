@@ -3,11 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel</title>
 <title>Assistente NOC</title>
 <style>
 /* ===== Base ===== */
 :root{
+    --cor-destaque:#2563eb;
+    --cor-site:#0e1015;--cor-fundo:#181b22;--cor-bloco:#13161c;--cor-abas:#181b22;
+    --texto-destaque:#fff;--texto-site:#e6e8ec;--texto-card:#e6e8ec;--texto-bloco:#e6e8ec;--texto-abas:#e6e8ec;
+    --borda:rgba(128,128,128,.24);--hover:rgba(128,128,128,.14);--campo:rgba(128,128,128,.10);
+    --perigo:#e5534b;--pendente:#d6a23e;--lancada:#3f9f6f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;line-height:1.45;
+    background:var(--cor-site);color:var(--texto-site);
+    padding:28px 24px 48px;
+    transition:background .25s,color .25s;
+    -webkit-font-smoothing:antialiased;
+}
+#conteudoPrincipal{max-width:1180px;margin:0 auto}
+::placeholder{color:currentColor;opacity:.4}
+
+/* ===== Topo ===== */
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}
+h1{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.config{position:relative}
+.btn-config{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:17px;line-height:1}
+.menu-config{
+    position:absolute;top:calc(100% + 6px);right:0;width:200px;
+    background:var(--cor-fundo);color:var(--texto-card);
+    border:1px solid var(--borda);border-radius:12px;padding:5px;
+    display:none;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.28);
+}
+.menu-config button{display:block;width:100%;text-align:left;border:0;padding:8px 10px;border-radius:7px;margin:0}
+
+/* ===== Abas principais (controle segmentado) ===== */
+.abas{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;margin-bottom:22px;background:var(--cor-abas);border:1px solid var(--borda);border-radius:10px}
+.aba{padding:7px 14px;border:0;border-radius:7px;background:transparent;color:var(--texto-abas);opacity:.65;font-weight:500}
+.aba:hover{opacity:1;background:var(--hover)}
+.aba.ativa{background:var(--cor-destaque);color:var(--texto-destaque);opacity:1}
+
+/* ===== Estrutura ===== */
+.container{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:var(--cor-fundo);color:var(--texto-card);padding:20px;border-radius:14px;border:1px solid var(--borda)}
+.card h2{font-size:15px;font-weight:600;margin-bottom:14px;letter-spacing:-.005em}
+.subcard{background:var(--cor-bloco);color:var(--texto-bloco);border:1px solid var(--borda);border-radius:12px;padding:16px;margin-bottom:14px}
+.subtitulo{font-size:12.5px;font-weight:600;margin-bottom:12px;opacity:.75}
+.divider{height:1px;background:var(--borda);margin:16px 0}
+
+/* ===== Campos ===== */
+.campo{margin-bottom:12px}
+label{display:block;margin-bottom:5px;font-size:12.5px;font-weight:500;opacity:.8}
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),select,textarea{
+    width:100%;font:inherit;font-size:13.5px;color:inherit;
+    background:var(--campo);border:1px solid var(--borda);border-radius:8px;
+    padding:8px 11px;transition:border-color .15s,box-shadow .15s;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:none;border-color:var(--cor-destaque);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--cor-destaque) 25%,transparent);
+}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--cor-destaque)}
+input[type=color]{width:40px;height:34px;padding:2px;border:1px solid var(--borda);border-radius:8px;background:transparent;cursor:pointer}
+input[type=file]{font-size:13px;width:100%}
+select option{background:var(--cor-fundo);color:var(--texto-card)}
+textarea{height:110px;resize:none;line-height:1.5}
+.input-textarea{resize:vertical;min-height:90px}
+.input-pesquisa{font-size:14px}
+.input-group{display:flex;gap:8px}
+.input-group select{flex:1}
+.input-group button{flex-shrink:0}
+.radio-group{display:flex;gap:16px;margin-top:6px;flex-wrap:wrap}
+.radio-group label,.opcoes-os label,.chk{display:flex;align-items:center;gap:7px;font-weight:400;font-size:13.5px;opacity:1;margin:0 0 4px;cursor:pointer}
+.opcoes-os{margin-top:2px}
+.chk{margin-bottom:6px}
+
+/* ===== Botões: discretos por padrão ===== */
+button{
+    font:inherit;font-size:13px;font-weight:500;line-height:1.2;
+    padding:7px 13px;border-radius:8px;
+    border:1px solid var(--borda);background:transparent;color:inherit;
+    cursor:pointer;transition:background .15s,border-color .15s,color .15s,filter .15s;
+}
+button:hover{background:var(--hover)}
+button:focus-visible{outline:2px solid var(--cor-destaque);outline-offset:2px}
+
+.salvar,.btn-primario{background:var(--cor-destaque);color:var(--texto-destaque);border-color:transparent}
+.salvar:hover,.btn-primario:hover{background:var(--cor-destaque);filter:brightness(1.1)}
+.salvar,.limpar{margin-right:6px}
+
+.btn-copiar,.script-btn{
+    color:var(--cor-destaque);
+    border-color:color-mix(in srgb,var(--cor-destaque) 40%,transparent);
+    background:color-mix(in srgb,var(--cor-destaque) 9%,transparent);
+}
 .btn-copiar:hover,.script-btn:hover{background:color-mix(in srgb,var(--cor-destaque) 18%,transparent)}
 .script-btn.copiado{color:var(--lancada);border-color:var(--lancada);background:color-mix(in srgb,var(--lancada) 12%,transparent)}
 .btn-discord{color:#a78bfa}
@@ -17,10 +108,48 @@
 .btn-excluir,.btn-excluir-script,.btn-danger{color:var(--perigo)}
 .btn-excluir:hover,.btn-excluir-script:hover,.btn-danger:hover{background:color-mix(in srgb,var(--perigo) 12%,transparent)}
 .mini-btn,.btn-limpar-mini{padding:5px 10px;font-size:12.5px}
+.btn-secundario{font-size:13px}
+
+/* ===== Contador ===== */
+.contador{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--borda);font-size:13px}
+.contador-info{display:flex;gap:16px;flex-wrap:wrap}
+.contador-info span{opacity:.85}
+.ponto{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.ponto.amarelo{background:var(--pendente)}
+.ponto.verde{background:var(--lancada)}
+
+/* ===== Itens da fila ===== */
+.item{background:var(--cor-bloco);color:var(--texto-bloco);padding:14px;border-radius:12px;margin-bottom:12px;border:1px solid var(--borda);border-left:3px solid var(--borda);transition:opacity .2s}
+.status-pendente{border-left-color:var(--pendente)}
+.status-lancada{border-left-color:var(--lancada);opacity:.7}
+.item-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+.info-esquerda{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.badge-id{background:var(--hover);padding:3px 9px;border-radius:6px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.status-box{display:flex;align-items:center;gap:6px}
+.status-box label{margin:0;font-size:12.5px;cursor:pointer;opacity:.85}
+.item textarea{height:104px;font-size:12.5px;line-height:1.55;margin-top:2px}
+.acoes{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+
+/* ===== Scripts ===== */
+.abas-scripts{display:flex;gap:6px;margin:4px 0 16px;flex-wrap:wrap}
+.aba-script{padding:5px 12px;border-radius:999px;font-size:12.5px;background:var(--cor-abas);color:var(--texto-abas)}
+.aba-script:hover{background:var(--hover)}
+.aba-script.ativa{background:var(--cor-destaque);border-color:transparent;color:var(--texto-destaque)}
+.periodo-selector{display:flex;gap:6px;flex-wrap:wrap}
+.periodo-label{display:inline-flex;align-items:center;margin:0;padding:5px 12px;border:1px solid var(--borda);border-radius:999px;font-size:12.5px;font-weight:500;opacity:1;cursor:pointer;transition:background .15s,border-color .15s}
+.periodo-label:hover{background:var(--hover)}
+.periodo-label:has(input:checked){background:var(--cor-destaque);color:var(--texto-destaque);border-color:transparent}
+.periodo-label input{display:none}
+.periodo-label span{font-size:12.5px}
+.script-item{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:14px;border-radius:10px;margin-bottom:10px;border:1px solid var(--borda);background:var(--cor-bloco);color:var(--texto-bloco);transition:border-color .15s}
+.script-item:hover{border-color:color-mix(in srgb,var(--cor-destaque) 55%,transparent)}
+.script-text{flex:0 0 100%;font-size:13.5px;line-height:1.6;margin-bottom:6px}
+.script-btn{margin:0}
+.script-acoes{display:flex;gap:4px;margin:0 0 0 auto}
+.btn-editar-script,.btn-excluir-script{padding:5px 9px;font-size:12.5px;border-color:transparent;opacity:.75}
 .btn-editar-script:hover,.btn-excluir-script:hover{opacity:1}
- 
+
 /* ===== Gerenciar ===== */
-.gerenciamento-scripts{margin-top:18px}
 .btn-gerenciar{
     display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
     padding:11px;border:1px dashed var(--borda);border-radius:12px;
@@ -38,28 +167,73 @@
 .gerenciamento-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--borda)}
 .gerenciamento-header h2{margin:0}
 .abas-gerenciamento{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--borda);border-radius:9px}
+.aba-gerenciamento{padding:5px 12px;border:0;border-radius:6px;font-size:12.5px;opacity:.65}
+.aba-gerenciamento:hover{opacity:1}
+.aba-gerenciamento.ativa{background:var(--cor-destaque);color:var(--texto-destaque);opacity:1}
+.conteudo-gerenciamento{animation:aparecer .2s ease}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+
+/* ===== Cores ===== */
+.color-picker{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.color-option{width:26px;height:26px;padding:0;border-radius:7px;border:2px solid transparent}
+.color-option:hover{border-color:var(--texto-card);background:none}
+.color-option.selecionado{border-color:var(--texto-card)}
+.cor-linha{display:flex;gap:8px;align-items:center;margin-top:10px}
+.cor-linha input[type=text]{flex:1;font-family:ui-monospace,Consolas,monospace;text-transform:uppercase}
+.cor-bloco{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--borda)}
+.cor-bloco:last-child{border-bottom:0}
+
+/* ===== Editor de modelos ===== */
+.campo-modelo{background:var(--cor-bloco);color:var(--texto-bloco);border:1px solid var(--borda);border-radius:10px;padding:12px;margin-bottom:10px}
+.campo-modelo-topo{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.campo-modelo-topo input{flex:1;min-width:140px}
+.campo-modelo-topo select{width:auto}
+.campo-modelo textarea{height:80px;margin-top:8px}
+.campo-modelo-extra{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.campo-modelo-extra label{font-size:13px}
+.campo-modelo-extra select{width:100%}
+
+/* ===== Posição das abas ===== */
+#areaPrincipal{display:block}
+.layout-lateral #conteudoPrincipal{max-width:1320px}
+.layout-lateral #areaPrincipal{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.layout-lateral .abas{display:flex;flex-direction:column;flex-wrap:nowrap;margin-bottom:0;position:sticky;top:16px}
+.layout-lateral .aba{text-align:left;padding:8px 12px}
+.input-group input{flex:1;min-width:0}
+@media(max-width:900px){
+    .layout-lateral #areaPrincipal{display:block}
+    .layout-lateral .abas{display:inline-flex;flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:18px}
 }
- 
+
 /* ===== Janelas ===== */
-#modalPersonalizacao,#modalModelo,#modalSync,#modalAbas{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(3px);padding:16px}
-#modalPersonalizacao .card,#modalModelo .card,#modalSync .card,#modalAbas .card{box-shadow:0 20px 50px rgba(0,0,0,.35)}
 #modalPersonalizacao,#modalModelo,#modalSync,#modalAbas,#modalSGP{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(3px);padding:16px}
 #modalPersonalizacao .card,#modalModelo .card,#modalSync .card,#modalAbas .card,#modalSGP .card{box-shadow:0 20px 50px rgba(0,0,0,.35)}
 #avisoSync{background:var(--cor-bloco)!important;color:var(--texto-site)!important;border:1px solid var(--borda);border-radius:10px!important;padding:8px 12px!important;font-size:13px!important;margin-bottom:16px!important}
- 
+
 /* ===== Tema claro ===== */
+.light-mode{
+    --cor-site:#f3f4f6;--cor-fundo:#ffffff;--cor-bloco:#f7f8fa;--cor-abas:#e8eaee;
     --texto-site:#1b1f27;--texto-card:#1b1f27;--texto-bloco:#1b1f27;--texto-abas:#1b1f27;
     --borda:rgba(60,64,80,.16);--hover:rgba(60,64,80,.07);--campo:rgba(60,64,80,.045);
 }
-.light-mode .menu-config,.light-mode #modalPersonalizacao .card,.light-mode #modalModelo .card,.light-mode #modalSync .card,.light-mode #modalAbas .card{box-shadow:0 10px 30px rgba(20,24,40,.14)}
 .light-mode .menu-config,.light-mode #modalPersonalizacao .card,.light-mode #modalModelo .card,.light-mode #modalSync .card,.light-mode #modalAbas .card,.light-mode #modalSGP .card{box-shadow:0 10px 30px rgba(20,24,40,.14)}
- 
+
 /* ===== Responsivo e acessibilidade ===== */
 @media(max-width:900px){.container{grid-template-columns:1fr}}
+@media(max-width:600px){body{padding:16px 14px 40px}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="conteudoPrincipal">
+
+<div id="avisoSync" style="display:none;background:#1e3a8a;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:15px;font-size:14px;">
+☁️ Entre na sua conta para carregar seus scripts neste computador.
+<button class="mini-btn" style="margin-left:10px;" onclick="abrirSync()">Entrar</button>
 </div>
- 
+
 <div class="topo">
-<h1>Painel</h1>
 <h1>Assistente NOC</h1>
 <div class="config">
 <button class="btn-config" onclick="abrirConfig()" title="Configurações">⚙</button>
@@ -72,37 +246,51 @@
 <button onclick="abrirSync()">Conta e backup</button>
 </div>
 </div>
+</div>
+
+<div id="areaPrincipal">
+<nav class="abas" id="barraAbas"></nav>
+<div id="paginas">
+<div id="paginasForm"></div>
+<!-- SCRIPTS DE ATENDIMENTO -->
+<div id="paginaScripts" style="display:none;">
+
+<div class="card">
+<h2>Scripts de atendimento</h2>
+<div class="campo"><input type="text" id="pesquisaScripts" class="input-pesquisa" placeholder="Pesquisar scripts…" onkeyup="renderizarScripts()"></div>
+<div class="campo" id="seletorPeriodo">
+<div class="periodo-selector">
+<label class="periodo-label"><input type="radio" name="periodoDia" value="dia" checked onchange="mudarPeriodo(this.value)"><span>Dia</span></label>
+<label class="periodo-label"><input type="radio" name="periodoDia" value="tarde" onchange="mudarPeriodo(this.value)"><span>Tarde</span></label>
+<label class="periodo-label"><input type="radio" name="periodoDia" value="noite" onchange="mudarPeriodo(this.value)"><span>Noite</span></label>
+</div>
+</div>
+<div class="abas-scripts" id="abasScripts"></div>
 <div id="listaScripts"></div>
 </div>
- 
-<div class="card gerenciamento-scripts">
+
 <button class="btn-gerenciar" id="btnGerenciar" onclick="alternarGerenciamento()">
 <span class="bg-icone">⚙</span><span>Gerenciar scripts e categorias</span><span class="seta">▾</span>
 </button>
- 
+
 <div class="card gerenciamento-scripts" id="cardGerenciar" style="display:none;">
 <div class="gerenciamento-header">
 <h2>Gerenciar</h2>
 <div class="abas-gerenciamento">
- 
+<button class="aba-gerenciamento ativa" onclick="mostrarGerenciamento('scripts')" id="btnGerenciarScripts">Scripts</button>
+<button class="aba-gerenciamento" onclick="mostrarGerenciamento('categorias')" id="btnGerenciarCategorias">Categorias</button>
+</div>
+</div>
+
 <div id="gerenciarScripts" class="conteudo-gerenciamento">
 <div class="campo"><label>Categoria</label><select id="novaCategoriaScript" class="input-select"></select></div>
-<div class="campo"><label>Texto do Script</label><textarea id="novoScriptTexto" class="input-textarea" rows="4" placeholder="Digite o texto do script aqui... (use PERIODO para saudações dinâmicas)"></textarea></div>
-<button class="btn-primario" id="btnAddScript" onclick="adicionarScript()">Adicionar script</button>
 <div class="campo"><label>Script</label><textarea id="novoScriptTexto" class="input-textarea" rows="4" placeholder="Digite o script… (PERIODO vira Bom dia/tarde/noite)"></textarea></div>
 <button class="btn-primario" id="btnAddScript" onclick="adicionarScript()">Adicionar</button>
 </div>
- 
+
 <div id="gerenciarCategorias" class="conteudo-gerenciamento" style="display:none;">
-<div class="campo"><label>Nome da Categoria</label><input type="text" id="novaCategoriaNome" class="input-text" placeholder="Ex: Suporte Técnico"></div>
-<div class="campo"><label>Ícone (emoji)</label><input type="text" id="novaCategoriaIcone" class="input-text" placeholder="Ex: 🔧" maxlength="2"></div>
-<button class="btn-primario" id="btnAddCategoria" onclick="adicionarCategoria()">Adicionar categoria</button>
-<div class="divider"></div>
-<div class="campo">
-<label>Editar Categoria</label>
 <div class="campo"><label>Nova categoria</label>
 <div class="input-group">
-<select id="editarCategoriaSelect" class="input-select"><option value="">Selecione uma categoria...</option></select>
 <input type="text" id="novaCategoriaNome" class="input-text" placeholder="Nome">
 <input type="text" id="novaCategoriaIcone" class="input-text" placeholder="😊" maxlength="2" style="max-width:64px;flex-shrink:0;">
 <button class="btn-primario" id="btnAddCategoria" onclick="adicionarCategoria()">Adicionar</button>
@@ -112,39 +300,181 @@
 <select id="editarCategoriaSelect" class="input-select"><option value="">Selecione…</option></select>
 <button class="btn-secundario" onclick="carregarCategoriaParaEdicao()">Editar</button>
 </div>
-</div>
-<div class="campo">
-<label>Excluir Categoria</label>
-<div class="input-group">
-<select id="excluirCategoriaSelect" class="input-select"><option value="">Selecione uma categoria...</option></select>
 <div class="input-group" style="margin-top:6px;">
 <select id="excluirCategoriaSelect" class="input-select"><option value="">Selecione…</option></select>
 <button class="btn-danger" onclick="excluirCategoriaSelecionada()">Excluir</button>
 </div></div>
 </div>
 </div>
+
 </div>
 </div>
- 
 </div>
-</div>
+
+<!-- PERSONALIZAÇÃO -->
 <div id="modalPersonalizacao" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
 <div class="card" style="max-width:520px;width:92%;max-height:90vh;overflow-y:auto;">
 <h2>🎨 Personalização</h2>
-<p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Escolha uma cor pronta ou digite o código da cor que quiser (ex.: #B027F5). Você vê o resultado na hora.</p>
 <p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Escolha uma cor pronta ou digite o código (ex.: #B027F5). A mudança aparece na hora.</p>
 <div id="listaCores"></div>
 <div class="acoes">
 <button class="salvar" onclick="salvarPersonalizacao()">💾 Salvar</button>
+<button class="btn-excluir" onclick="restaurarCoresPadrao()">↺ Restaurar padrão</button>
+<button class="limpar" style="margin-left:0;" onclick="fecharPersonalizacao()">✖ Fechar</button>
 </div>
 </div>
- 
+</div>
+
+<!-- MODELOS DE TEXTO -->
+<div id="modalModelo" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:640px;width:92%;max-height:90vh;overflow-y:auto;">
+<h2>📝 Modelos de texto</h2>
+<p style="margin:10px 0 15px;font-size:14px;opacity:.8;">Monte os campos do jeito que você usa. O texto copiado segue exatamente essa ordem.</p>
+
+<div class="abas-scripts" id="abasModelo"></div>
+
+<label style="display:flex;align-items:center;gap:8px;font-weight:normal;margin-bottom:15px;">
+<input type="checkbox" id="chkMaiusculas" style="width:auto;" onchange="rascunhos[abaModelo].maiusculas=this.checked; atualizarPreviaModelo()">
+Escrever os nomes dos campos em MAIÚSCULAS no texto
+</label>
+
+<div id="editorModelo"></div>
+
+<div class="acoes" style="margin-top:0;">
+<button class="btn-secundario" onclick="adicionarCampoModelo('texto')">➕ Campo de texto</button>
+<button class="btn-secundario" onclick="adicionarCampoModelo('opcoes')">➕ Opções de marcar</button>
+<button class="btn-secundario" onclick="adicionarCampoModelo('fixo')">➕ Texto fixo</button>
+</div>
+
+<div class="divider"></div>
+
+<label>Prévia</label>
+<textarea id="previaModelo" readonly style="height:170px;"></textarea>
+
+<div class="acoes">
+<button class="salvar" onclick="salvarModelos()">💾 Salvar modelos</button>
+<button class="btn-excluir" onclick="restaurarModeloPadrao()">↺ Restaurar padrão desta aba</button>
+<button class="limpar" style="margin-left:0;" onclick="fecharModelos()">✖ Fechar</button>
+</div>
+
+</div>
+</div>
+
+<!-- BACKUP E SINCRONIZAÇÃO -->
+<div id="modalSync" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:620px;width:92%;max-height:90vh;overflow-y:auto;">
+<h2>☁️ Backup e sincronização</h2>
+<p style="margin:10px 0 18px;font-size:14px;opacity:.8;">Entre na sua conta para seus scripts, modelos e cores acompanharem você em qualquer computador. O backup em arquivo é uma segurança extra.</p>
+
+<div class="subcard">
+<h3 class="subtitulo">☁️ Conta na nuvem</h3>
+
+<p id="nuvemNaoConfigurada" style="display:none;font-size:14px;line-height:1.5;"></p>
+
+<div id="nuvemConfigurada" style="display:none;">
+<p style="font-size:14px;opacity:.85;margin-bottom:12px;line-height:1.5;">Entre com seu e-mail e senha em qualquer computador: seus scripts, categorias, modelos e cores aparecem sozinhos e ficam sempre atualizados.</p>
+<p id="statusSync" style="font-weight:bold;margin-bottom:12px;font-size:14px;"></p>
+
+<div id="nuvemDeslogado">
+<div class="campo"><label>E-mail</label><input type="email" id="syncEmail" autocomplete="username"></div>
+<div class="campo"><label>Senha</label><input type="password" id="syncSenha" autocomplete="current-password"></div>
+<label class="chk"><input type="checkbox" id="syncManter"> Manter conectado neste computador (use só no seu computador pessoal)</label>
+<div class="acoes" style="align-items:center;">
+<button class="salvar" onclick="entrarNuvem()">Entrar</button>
+<button class="btn-secundario" id="btnCriarConta" onclick="criarContaNuvem()">Criar conta</button>
+<button class="mini-btn" onclick="esqueciSenhaNuvem()">Esqueci a senha</button>
+</div>
+</div>
+
+<div id="nuvemLogado" style="display:none;">
+<label class="chk"><input type="checkbox" id="syncFilasChk" onchange="alternarSyncFilas(this.checked)"> Sincronizar também as filas (O.S., Rotas e Transferências)</label>
+<small style="opacity:.7;display:block;margin-bottom:10px;">Ao ligar, as filas deste computador passam a valer na nuvem.</small>
+<div class="acoes">
+<button class="btn-secundario" onclick="sincronizarAgora()">🔄 Sincronizar agora</button>
+<button class="btn-danger" onclick="sairNuvem()">Sair</button>
+<button class="mini-btn" onclick="restaurarAntesSync()">↩ Desfazer a última sincronização</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="subcard">
+<h3 class="subtitulo">⬇ Exportar backup</h3>
+<label class="chk"><input type="checkbox" id="expScripts" checked> Scripts e categorias</label>
+<label class="chk"><input type="checkbox" id="expModelos" checked> Modelos de texto</label>
+<label class="chk"><input type="checkbox" id="expCores" checked> Cores</label>
+<label class="chk"><input type="checkbox" id="expFilas"> Filas (O.S., Rotas e Transferências)</label>
+<button class="btn-primario" style="margin-top:10px;" onclick="exportarBackup()">⬇ Baixar arquivo de backup</button>
+</div>
+
+<div class="subcard">
+<h3 class="subtitulo subtitulo-roxo">⬆ Importar backup</h3>
+<div class="campo"><input type="file" id="arqImportar" accept=".json,application/json"></div>
+<label class="chk"><input type="checkbox" id="impScripts" checked> Scripts e categorias</label>
+<label class="chk"><input type="checkbox" id="impModelos" checked> Modelos de texto</label>
+<label class="chk"><input type="checkbox" id="impCores" checked> Cores</label>
+<label class="chk"><input type="checkbox" id="impFilas"> Filas (O.S., Rotas e Transferências)</label>
+<div class="campo" style="margin-top:10px;">
+<select id="impModo" class="input-select">
+<option value="mesclar">Somar ao que já tenho (não apaga nada)</option>
+<option value="substituir">Substituir o que tenho</option>
+</select>
+<small style="opacity:.7;display:block;margin-top:6px;">Modelos e cores sempre substituem os atuais quando marcados.</small>
+</div>
+<button class="btn-primario" onclick="importarBackup()">⬆ Importar</button>
+</div>
+
+<div class="acoes"><button class="limpar" style="margin-left:0;" onclick="fecharSync()">✖ Fechar</button></div>
+</div>
+</div>
+
+<!-- ABAS E LAYOUT -->
+<div id="modalAbas" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:560px;width:92%;max-height:90vh;overflow-y:auto;">
+<h2>Abas e layout</h2>
+<p style="margin:10px 0 16px;font-size:14px;opacity:.8;line-height:1.5;">Escolha onde ficam as abas e monte as suas: renomeie, reordene, remova ou crie novas (por exemplo, "Instalação"). Cada aba nova tem a própria fila e o próprio modelo de texto, que você edita em <b>Modelos de texto</b>.</p>
+
+<div class="campo">
+<label>Posição das abas</label>
+<div class="radio-group">
+<label><input type="radio" name="layoutAbas" value="topo" onchange="mudarLayoutRascunho(this.value)"> No topo</label>
+<label><input type="radio" name="layoutAbas" value="lateral" onchange="mudarLayoutRascunho(this.value)"> Na lateral</label>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<label>Suas abas</label>
+<div id="editorAbas"></div>
+
+<div class="divider"></div>
+
+<label>Nova aba</label>
+<div class="input-group">
+<input type="text" id="novaAbaNome" placeholder="Nome (ex.: Instalação)">
+<select id="novaAbaModelo" class="input-select" style="max-width:210px;">
+<option value="vazio">Começar em branco</option>
+<option value="os">Copiar modelo de O.S.</option>
+<option value="rota">Copiar modelo de Rotas</option>
+<option value="transferencia">Copiar modelo de Transferência</option>
+</select>
+<button class="btn-secundario" onclick="adicionarAbaRascunho()">Adicionar</button>
+</div>
+
+<div class="acoes" style="margin-top:18px;">
+<button class="salvar" onclick="salvarAbas()">Salvar</button>
+<button class="btn-excluir" onclick="restaurarAbasPadrao()">Restaurar abas padrão</button>
+<button class="limpar" style="margin-left:0;" onclick="fecharAbas()">Fechar</button>
+</div>
+</div>
+</div>
+
 <!-- INTEGRAÇÃO SGP -->
 <div id="modalSGP" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
 <div class="card" style="max-width:520px;width:92%;max-height:90vh;overflow-y:auto;">
 <h2>🔌 Integração SGP</h2>
 <p style="margin:10px 0 18px;font-size:14px;opacity:.8;line-height:1.5;">Conecte o Assistente NOC ao SGP da empresa para enviar as O.S. direto de lá. Cada operador usa o <b>próprio login e senha</b> do SGP — ficam salvos só neste computador.</p>
- 
+
 <div class="subcard">
 <h3 class="subtitulo">Conexão</h3>
 <div class="campo"><label>Endereço do SGP</label><input type="text" id="sgpUrl" placeholder="https://alternativaip.sgp.net.br"></div>
@@ -159,7 +489,7 @@
 <button class="limpar" style="margin-left:0;" onclick="fecharSGP()">Fechar</button>
 </div>
 </div>
- 
+
 <div class="subcard">
 <h3 class="subtitulo">Envio de O.S.</h3>
 <p style="font-size:13px;opacity:.8;line-height:1.5;">Nas O.S. da fila aparece o botão <b>"Enviar pro SGP"</b>. Ele cria a ordem de serviço no SGP com os dados preenchidos no Assistente NOC.</p>
@@ -167,41 +497,620 @@
 </div>
 </div>
 </div>
- 
+
 </div>
- 
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* =====================================================================
+   SINCRONIZAÇÃO NA NUVEM (Firebase)
+   Cole abaixo os dados do seu projeto (passo a passo no guia-nuvem.md).
+   Enquanto "apiKey" estiver vazio, o painel funciona normalmente, só sem nuvem.
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyDJSOICMfAkqAOKof2_shwczeChA40oB-s",
+    authDomain: "painel-atendimento-9d693.firebaseapp.com",
+    projectId: "painel-atendimento-9d693",
+    storageBucket: "painel-atendimento-9d693.firebasestorage.app",
+    messagingSenderId: "563449937279",
+    appId: "1:563449937279:web:439c9d8755f72ffe322e4a"
+};
+
+// true = cada pessoa pode criar a própria conta na tela de login.
+// false = só entra quem você cadastrar no painel do Firebase.
+const PERMITIR_CRIAR_CONTA = true;
+
+const $ = id => document.getElementById(id);
+const val = id => $(id).value;
+const radio = nome => document.querySelector(`input[name="${nome}"]:checked`).value;
+const setRadio = (nome, v) => { const r = document.querySelector(`input[name="${nome}"][value="${v}"]`); if(r) r.checked = true; };
+// Chaves que fazem parte da configuração pessoal (sincronizadas com a nuvem)
+const CHAVES_FILAS = ["ordens","rotas","transferencias"];
+const CHAVES_SYNC = ["scriptsDeAtendimento","categoriasScripts","personalizacao","preferencias","modeloOS","modeloRota","modeloTransferencia"];
+const salvarLS = (k, v) => {
+    localStorage.setItem(k, JSON.stringify(v));
+    if(CHAVES_SYNC.includes(k) || ((CHAVES_FILAS.includes(k) || k.startsWith("fila_")) && syncFilasAtivo())) agendarSync();
+};
+const escaparHTML = t => String(t ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+let ordens = [], rotas = [], transferencias = [];
+let editandoOS = null, editandoRota = null, editandoTransferencia = null;
+let categoriaScriptAtual = "saudacao";
+let periodoDia = "dia";
+let personalizacao = {};
+let editandoScript = null, editandoCategoria = null;
+
+let categoriasScripts = [
+{id:"saudacao", nome:"Saudação", icone:"👋"},
+{id:"suporte", nome:"Suporte Técnico", icone:"🔧"},
+{id:"visita", nome:"Visita Técnica", icone:"🏠"},
+{id:"rota", nome:"Rota / Indisponibilidade", icone:"🛣️"},
+{id:"procedimentos", nome:"Procedimentos", icone:"⚙️"},
+{id:"fidelidade", nome:"Fidelidade", icone:"🔄"}
+];
+
+let scriptsDeAtendimento = {
+
+saudacao: [
+"PERIODO, em que posso te ajudar?",
+"PERIODO, irei verificar para você, só um momento.",
+"PERIODO! Sou do setor de Suporte da Alternativa. Sua localidade estava passando por uma indisponibilidade, Os reparos já foram finalizado e em sistema consta conectado, poderia verificar se normalizou ?"
+],
+
+suporte: [
+"Poderia me informar se seriam dois aparelhos(FIBRA + ROTEADOR) ou se seria apenas um aparelho(ROTEADOR)?"
+],
+
+visita: [
+"Nesse caso, seria preciso uma visita técnica para o técnico estar verificando, a visita técnica teria o prazo de 24h uteis com nossos técnicos podendo ir o quanto antes. você me autoriza abrir a ordem de serviço?",
+"",
+`Preciso que confirme o endereço completo, por gentileza.
+Nome da rua:
+Número da casa:
+Bairro:
+Cidade:
+
+Qual o ponto de referência mais próximo da sua casa?
+
+Sua disponibilidade para receber o técnico manhã, tarde ou o dia todo?
+
+*CASO NÃO CONFIRME TODAS AS INFORMAÇÕES ACIMA A ORDEM DE SERVIÇO NÃO SERÁ ABERTA*`,
+"",
+"Verifiquei em sistema que existe uma ordem de serviço em aberta para o técnico estar indo ao local, mas a empresa dispõe do prazo de 24 horas úteis a partir da data e hora em que foi aberto a ordem de serviço para efetuar esse atendimento. No caso horas úteis conta das 9hrs da manhã até as 18hrs de segunda a sexta. Trabalhamos nos finais de semana, mas com uma equipe reduzida. Nesse caso, somente estar aguardando. Referente ao meu atendimento, ajudo em algo mais?",
+"",
+`Sua ordem de serviço já se encontra com nossa equipe técnica, é só aguardar. A empresa dispõe do prazo máximo de 24 horas úteis (aproximadamente dois dias e meios, não sendo contabilizados finais de semana e/ou feriados) a partir da data e hora em que foi aberto a ordem de serviço para efetuar esse atendimento, contudo nossa equipe técnica faz o máximo para realizar esse atendimento o mais rápido possível.
+Numero do Protocolo de solicitação:`
+],
+
+rota: [
+"Pedimos desculpas pelo transtorno. No momento estamos com uma aparente indisponibilidade no local, nossa equipe está tomando todas as medidas cabíveis para normalizar a conexão. O prazo para normalização no momento é até o fim do dia, porém não se prenda a este prazo, somente aguardar com o equipamento ligado que a conexão retornará automaticamente após a indisponibilidade. Caso precise de uma nova informação, somente nos enviar uma nova mensagem. Ajudo em algo mais?"
+],
+
+procedimentos: [
+`Vou realizar alguns procedimentos em sistema
+Poderia por gentileza retirar seu roteador da tomada, aguardar de 15s segundos e ligar novamente?
+Apôs isso, Verifica se normalizou por gentileza. Assim que verificar me avisa.`,
+"",
+`Vou realizar algumas atualizações em sistema
+Poderia por gentileza retirar seu roteador da tomada, aguardar de 15s segundos e ligar novamente?
+Apôs isso, Verifica se normalizou por gentileza. Assim que verificar me avisa.`
+],
+
+fidelidade: [
+"Obrigado por aguardar, sua fidelidade foi renovada, A partir de 2026, a fidelidade será renovada automaticamente após cada ciclo de 12 meses. Caso deseje cancelar o plano sem pagar a taxa de quebra de contrato, é necessário entrar em contato com até 30 dias de antecedência da renovação e solicitar o cancelamento da fidelidade. Após o término dos 12 meses, você poderá encerrar o contrato sem custos adicionais.",
+"",
+"Sua fidelidade foi renovada com sucesso! A partir de 2026, a renovação será automática a cada 12 meses. Caso queira cancelar sem multa, entre em contato até 30 dias antes da renovação."
+]
+
+};
+
+/* ===== UTILIDADES COMUNS ===== */
+
+function ordenar(arr){
+    arr.sort((a,b)=> a.status === b.status ? b.id - a.id : (a.status === "PENDENTE" ? -1 : 1));
+}
+
+function contar(arr, idContador){
+    const p = arr.filter(x => x.status === "PENDENTE").length;
+    const l = arr.filter(x => x.status === "LANÇADA").length;
+    $(idContador).innerHTML = `<span><i class="ponto amarelo"></i>Pendentes ${p}</span><span><i class="ponto verde"></i>Lançadas ${l}</span>`;
+}
+
+function copiarTexto(texto){
+    navigator.clipboard.writeText(texto);
+    alert("Copiado!");
+}
+
 /* ===== PERSONALIZAÇÃO DE CORES ===== */
- 
+
 const CORES = [
-    {chave:"corDestaque",  rotulo:"Cor de destaque",    dica:"Botões e abas ativas", padrao:"#2563eb", padraoClaro:"#2563eb",
     {chave:"corDestaque",  rotulo:"Cor principal",       dica:"Botões e itens selecionados", padrao:"#2563eb", padraoClaro:"#2563eb",
      presets:["#2563eb","#dc2626","#16a34a","#9333ea","#f59e0b","#0891b2"]},
-    {chave:"corFundoSite", rotulo:"Fundo do site",      dica:"O fundo atrás de tudo", padrao:"#0e1015", padraoClaro:"#f3f4f6",
     {chave:"corFundoSite", rotulo:"Fundo da página",     dica:"O fundo geral do painel", padrao:"#0e1015", padraoClaro:"#f3f4f6",
      presets:["#0e1015","#0f172a","#1a1033","#0b1f17","#1f1111"]},
-    {chave:"corFundo",     rotulo:"Fundo dos cards",    dica:"Os painéis grandes", padrao:"#181b22", padraoClaro:"#ffffff",
     {chave:"corFundo",     rotulo:"Fundo dos cartões",   dica:"Os painéis grandes da tela", padrao:"#181b22", padraoClaro:"#ffffff",
      presets:["#181b22","#1a1a2e","#16213e","#0f0f23"]},
-    {chave:"corBloco",     rotulo:"Blocos internos",    dica:"Scripts, formulário da O.S. e áreas de edição", padrao:"#13161c", padraoClaro:"#f7f8fa",
     {chave:"corBloco",     rotulo:"Blocos internos",     dica:"Áreas dentro dos cartões", padrao:"#13161c", padraoClaro:"#f7f8fa",
      presets:["#13161c","#111827","#1e1b2e","#0f1f1a"]},
-    {chave:"corAbas",      rotulo:"Abas e categorias",  dica:"Botões das abas e das categorias de scripts", padrao:"#181b22", padraoClaro:"#e8eaee",
     {chave:"corAbas",      rotulo:"Abas e categorias",   dica:"Barra de abas e botões de categoria", padrao:"#181b22", padraoClaro:"#e8eaee",
      presets:["#181b22","#1e293b","#2a1f3d","#1f2937"]}
 ];
- 
+
+const PADROES = Object.fromEntries(CORES.map(c => [c.chave, c.padrao]));
+const VARS_COR = {corDestaque:"--cor-destaque", corFundoSite:"--cor-site", corFundo:"--cor-fundo", corBloco:"--cor-bloco", corAbas:"--cor-abas"};
+const VARS_TEXTO = {corDestaque:"--texto-destaque", corFundoSite:"--texto-site", corFundo:"--texto-card", corBloco:"--texto-bloco", corAbas:"--texto-abas"};
+
+let personalizacaoOriginal = {};
+
+// Aceita "#B027F5", "B027F5" e "#B2F"; devolve "#b027f5" ou null se for inválido
+function normalizarHex(t){
+    t = String(t || "").trim().replace(/^#/, "");
+    if(/^[0-9a-f]{3}$/i.test(t)) t = t.split("").map(c => c + c).join("");
+    return /^[0-9a-f]{6}$/i.test(t) ? "#" + t.toLowerCase() : null;
+}
+
+// Escolhe texto claro ou escuro conforme o brilho da cor, para não ficar ilegível
+function textoPara(hex){
+    const n = parseInt(hex.slice(1), 16);
+    const brilho = (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
+    return brilho > 150 ? "#111827" : "#ffffff";
+}
+
+// Cor personalizada de verdade (null = usar o padrão do tema atual, claro ou escuro)
+// Cores padrão da versão anterior do visual: continuam contando como "padrão"
+const PADROES_ANTIGOS = {corFundoSite:"#050505", corFundo:"#151515", corBloco:"#0b0b0b", corAbas:"#151515"};
+
+function corCustom(chave){
+    const v = normalizarHex(personalizacao[chave]);
+    return v && v !== PADROES[chave] && v !== PADROES_ANTIGOS[chave] ? v : null;
+}
+
+function aplicarPersonalizacao(){
+    const st = document.body.style;
+    Object.keys(VARS_COR).forEach(k=>{
+        const c = corCustom(k);
+        if(c){
+            st.setProperty(VARS_COR[k], c);
+            st.setProperty(VARS_TEXTO[k], textoPara(c));
+        }else{
+            st.removeProperty(VARS_COR[k]);
+            st.removeProperty(VARS_TEXTO[k]);
+        }
+    });
+}
+
+function corAtual(c){
+    return corCustom(c.chave) || (document.body.classList.contains("light-mode") ? c.padraoClaro : c.padrao);
+}
+
+function renderizarCores(){
+    $("listaCores").innerHTML = CORES.map(c=>`
+        <div class="campo cor-bloco" data-cor="${c.chave}">
+            <label>${c.rotulo}</label>
+            <small style="opacity:.7;display:block;margin-bottom:6px;">${c.dica}</small>
+            <div class="color-picker" style="margin-top:0;">
+                ${c.presets.map(p=>`<button class="color-option" data-hex="${p}" title="${p}" onclick="escolherCor('${c.chave}','${p}')" style="background:${p};box-shadow:inset 0 0 0 1px #444;"></button>`).join("")}
+            </div>
+            <div class="cor-linha">
+                <input type="color" data-picker oninput="escolherCor('${c.chave}', this.value)" title="Escolher no seletor">
+                <input type="text" data-hex-input maxlength="7" placeholder="#B027F5" oninput="digitarCor('${c.chave}', this)">
+                <button class="mini-btn" onclick="resetarCor('${c.chave}')">↺ Padrão</button>
+            </div>
+        </div>
+    `).join("");
+
+    CORES.forEach(c => sincronizarCor(c.chave));
+}
+
+function sincronizarCor(chave, manterTexto){
+    const c = CORES.find(x => x.chave === chave);
+    const atual = corAtual(c);
+    const bloco = document.querySelector(`[data-cor="${chave}"]`);
+    if(!bloco) return;
+
+    bloco.querySelector("[data-picker]").value = atual;
+    if(!manterTexto){
+        const campo = bloco.querySelector("[data-hex-input]");
+        campo.value = atual.toUpperCase();
+        campo.style.borderColor = "";
+    }
+    bloco.querySelectorAll(".color-option").forEach(b => b.classList.toggle("selecionado", b.dataset.hex === atual));
+}
+
+function escolherCor(chave, valor){
+    personalizacao[chave] = normalizarHex(valor);
+    aplicarPersonalizacao();
+    sincronizarCor(chave);
+}
+
+function digitarCor(chave, campo){
+    const hex = normalizarHex(campo.value);
+    campo.style.borderColor = (hex || campo.value.trim() === "") ? "" : "#dc2626";
+    if(!hex) return;
+    personalizacao[chave] = hex;
+    aplicarPersonalizacao();
+    sincronizarCor(chave, true);
+}
+
+function resetarCor(chave){
+    delete personalizacao[chave];
+    aplicarPersonalizacao();
+    sincronizarCor(chave);
+}
+
+function restaurarCoresPadrao(){
+    if(!confirm("Voltar todas as cores para o padrão? (só vale depois de salvar)")) return;
+    personalizacao = {};
+    aplicarPersonalizacao();
+    CORES.forEach(c => sincronizarCor(c.chave));
+}
+
+function abrirPersonalizacao(){
+    personalizacaoOriginal = {...personalizacao};
+    renderizarCores();
+    $("menuConfig").style.display = "none";
+    $("modalPersonalizacao").style.display = "flex";
+}
+
+// Fechar sem salvar desfaz a prévia
+function fecharPersonalizacao(){
+    personalizacao = {...personalizacaoOriginal};
+    aplicarPersonalizacao();
+    $("modalPersonalizacao").style.display = "none";
+}
+
+function salvarPersonalizacao(){
+    const salvar = {};
+    Object.keys(VARS_COR).forEach(k => { const c = corCustom(k); if(c) salvar[k] = c; });
+    personalizacao = salvar;
+    salvarLS("personalizacao", personalizacao);
+    alert("Personalização salva!");
+    $("modalPersonalizacao").style.display = "none";
+}
+
+/* ===== CONFIG / TEMA / ABAS ===== */
+
+function abrirConfig(){
+    const m = $("menuConfig");
+    m.style.display = m.style.display === "block" ? "none" : "block";
+}
+
+function trocarTema(){
+    document.body.classList.toggle("light-mode");
+    localStorage.setItem("tema", document.body.classList.contains("light-mode") ? "light" : "dark");
+}
+
+if(localStorage.getItem("tema") === "light") document.body.classList.add("light-mode");
+
+
+/* ===== MODELOS PERSONALIZÁVEIS: O.S., ROTAS DOWN E TRANSFERÊNCIAS ===== */
+
+const clonar = o => JSON.parse(JSON.stringify(o));
+
+/*
+  Tipos de campo:
+  - texto : caixa de texto            -> "Nome: valor"
+  - opcoes: caixas de marcar/escolher -> estilo "lista" (uma por linha), "linha" (mesma linha) ou "valor" (só a marcada)
+  - fixo  : texto que aparece sempre, sem preencher nada
+  Opcionais: prefixo, semRotulo (não escreve o nome do campo), mesmaLinha (junta na linha anterior), unica (só uma opção)
+*/
+const MODELOS_PADRAO = {
+    os: { maiusculas:false, campos:[
+        {id:"problema", tipo:"texto", rotulo:"Problema do Cliente"},
         {id:"disp",     tipo:"texto", rotulo:"Disp."},
         {id:"ref",      tipo:"texto", rotulo:"Ref."},
         {id:"ultima",   tipo:"texto", rotulo:"Última O.S."},
-        {id:"whatsapp", tipo:"texto", rotulo:"Contato WhatsApp"}
         {id:"whatsapp", tipo:"texto", rotulo:"Contato WhatsApp"},
         {id:"canal",    tipo:"opcoes", rotulo:"Contato via", opcoes:["WhatsApp","Ligação"], unica:true, estilo:"valor"}
     ]},
     rota: { maiusculas:true, campos:[
         {id:"cabecalho", tipo:"fixo",  texto:"ROTA DOWN"},
+        {id:"cidade",    tipo:"texto", rotulo:"Cidade"},
+        {id:"rua",       tipo:"texto", rotulo:"Nome da Rua"},
+        {id:"bairro",    tipo:"texto", rotulo:"Bairro"},
+        {id:"vlan",      tipo:"texto", rotulo:"VLAN"},
+        {id:"queda",     tipo:"texto", rotulo:"Hora da Queda"},
+        {id:"clienteid", tipo:"texto", rotulo:"Cliente ID", protegido:true},
+        {id:"tipo",      tipo:"opcoes", rotulo:"Tipo de Cliente", opcoes:["LOS","UTP"], unica:true, estilo:"valor", semRotulo:true}
+    ]},
+    transferencia: { maiusculas:true, campos:[
+        {id:"tipo",           tipo:"opcoes", rotulo:"Tipo", opcoes:["FTTH","UTP"], unica:true, estilo:"valor", semRotulo:true, prefixo:"TRANSFERÊNCIA DE ENDEREÇO -> "},
+        {id:"enderecoAntigo", tipo:"texto",  rotulo:"Endereço Antigo"},
+        {id:"enderecoNovo",   tipo:"texto",  rotulo:"Endereço Novo"},
+        {id:"data",           tipo:"texto",  rotulo:"Data"},
+        {id:"periodo",        tipo:"opcoes", rotulo:"Período", opcoes:["INTEGRAL","MANHÃ","TARDE"], unica:true, estilo:"linha"},
+        {id:"cabo",           tipo:"opcoes", rotulo:"Cabo Reaproveitado", opcoes:["NÃO","SIM"], unica:true, estilo:"linha"},
+        {id:"onu",            tipo:"opcoes", rotulo:"Já Possui ONU", opcoes:["SIM","NÃO"], padrao:"NÃO", unica:true, estilo:"linha", semDoisPontos:true},
+        {id:"valor",          tipo:"texto",  rotulo:"Valor a ser Pago", prefixo:"R$ "},
+        {id:"pagamento",      tipo:"opcoes", rotulo:"Forma de Pagamento", opcoes:["PIX","À VISTA","CARTÃO"], unica:true, estilo:"linha", semRotulo:true, mesmaLinha:true},
+        {id:"info",           tipo:"fixo",   texto:"INFORMAÇÕES ADICIONAIS: - Cliente ciente dos valores a serem pagos. - Para a ativação do serviço somente o titular deverá receber a equipe sendo necessário apresentar aos técnicos documento original do RG e CPF do titular. - Para velocidade acima de 100 MB, é necessário possuir equipamentos adequados para fazer teste de velocidade: Ou roteador Ac 2.4/5.8ghz, com Porta Wan 10/100/1000, e Porta Lan 10/100/1000 e ainda celular/tablet/pc/notebook com Wi-Fi 5,8 Ghz."}
+    ]}
+};
+
+/* ===== ABAS PERSONALIZÁVEIS ===== */
+
+// Abas padrão: a pessoa pode renomear, reordenar, remover e criar novas
+const ABAS_PADRAO = [
+    {id:"scripts",       tipo:"scripts", nome:"Scripts"},
+    {id:"os",            tipo:"form",    nome:"Ordens de Serviço"},
+    {id:"rota",          tipo:"form",    nome:"Rotas Down"},
+    {id:"transferencia", tipo:"form",    nome:"Transferência de Endereço"}
+];
+
+const MODELO_NOVO = {maiusculas:false, campos:[{id:"info", tipo:"texto", rotulo:"Informações"}]};
+
+// Preferências pessoais (sincronizam com a conta): posição das abas e lista de abas
+let preferencias = {layoutAbas:"topo", abas:null};
+let abaAtual = "scripts";
+let filasCustom = {};   // fila de cada aba criada pela pessoa
+let CFG = {};
+
+const getAbas = () => (preferencias.abas && preferencias.abas.length) ? preferencias.abas : clonar(ABAS_PADRAO);
+const abaPorId = id => getAbas().find(a => a.id === id);
+
+// O que muda entre as abas padrão
+const BASES = {
+    os: {
+        ls:"ordens", lsModelo:"modeloOS", novo:"Nova O.S.", editar:"Editar O.S.", lancada:"O.S. lançada",
+        filaTitulo:"Fila de O.S.", pesquisa:true, chamado:true,
+        blocos:["Dados da O.S.", "Dados do chamado"],
+        extras:[{chave:"contrato", rotulo:"ID Contrato"}, {chave:"codigoProblema", rotulo:"Código Problema"}, {chave:"pop", rotulo:"POP / Bairro", maiusculas:true}],
+        badge: x => x.contrato
+    },
+    rota: {
+        ls:"rotas", lsModelo:"modeloRota", novo:"Nova Rota Down", editar:"Editar Rota Down", lancada:"Lançada",
+        filaTitulo:"Fila de rotas", extras:[],
+        badge: x => valorCampo(x, {id:"clienteid"})
+    },
+    transferencia: {
+        ls:"transferencias", lsModelo:"modeloTransferencia", novo:"Nova Transferência", editar:"Editar Transferência", lancada:"Lançada",
+        filaTitulo:"Transferências", extras:[{chave:"contrato", rotulo:"ID Contrato"}],
+        badge: x => x.contrato
+    }
+};
+
+function baseCustom(a){
+    return {
+        ls:"fila_" + a.id, lsModelo:null, novo:"Novo item", editar:"Editar item", lancada:"Lançado",
+        filaTitulo:a.nome, pesquisa:true,
+        extras:[{chave:"contrato", rotulo:"Título (aparece na etiqueta)"}],
+        badge: x => x.contrato
+    };
+}
+
+function montarCFG(){
+    const novo = {};
+    getAbas().filter(a => a.tipo === "form").forEach(a=>{
+        const b = BASES[a.id] || baseCustom(a);
+        novo[a.id] = {
+            ...b,
+            nome: a.nome,
+            custom: !BASES[a.id],
+            pagina:"pagina_" + a.id, campos:"campos_" + a.id, titulo:"titulo_" + a.id, cancelar:"cancelar_" + a.id,
+            lista:"lista_" + a.id, contador:"contador_" + a.id, pesquisaId:"pesquisa_" + a.id,
+            extras: b.extras.map(e => ({...e, id:`extra_${a.id}_${e.chave}`}))
+        };
+        if(!BASES[a.id] && !a.modelo) a.modelo = clonar(MODELO_NOVO);
+    });
+    CFG = novo;
+}
+
+function carregarFilasCustom(){
+    Object.keys(CFG).filter(t => CFG[t].custom).forEach(t=>{
+        filasCustom[t] = lerLS(CFG[t].ls, filasCustom[t] || []);
+    });
+}
+
+function aplicarLayoutAbas(){
+    document.body.classList.toggle("layout-lateral", preferencias.layoutAbas === "lateral");
+}
+
+function renderizarAbas(){
+    $("barraAbas").innerHTML = getAbas().map(a =>
+        `<button class="aba ${a.id === abaAtual ? "ativa" : ""}" onclick="trocarAba('${a.id}')">${escaparHTML(a.nome)}</button>`
+    ).join("");
+}
+
+function trocarAba(id){
+    const abas = getAbas();
+    if(!abas.find(a => a.id === id)) id = abas[0].id;
+    abaAtual = id;
+
+    $("paginaScripts").style.display = id === "scripts" ? "block" : "none";
+    document.querySelectorAll(".pagina-form").forEach(p => p.style.display = p.id === "pagina_" + id ? "block" : "none");
+    renderizarAbas();
+}
+
+function paginaFormHTML(id){
+    const c = CFG[id];
+    const extras = c.extras.map(e =>
+        `<div class="campo"><label>${escaparHTML(e.rotulo)}</label><input type="text" id="${e.id}"></div>`
+    ).join("");
+    const campos = `<div id="${c.campos}"></div>`;
+
+    const corpo = c.blocos
+        ? `<div class="subcard"><h3 class="subtitulo">${c.blocos[0]}</h3>${campos}</div>
+           <div class="subcard"><h3 class="subtitulo">${c.blocos[1]}</h3>${extras}</div>`
+        : extras + campos;
+
+    const pesquisa = c.pesquisa
+        ? `<div class="campo"><input type="text" id="${c.pesquisaId}" placeholder="Pesquisar por ID ou texto…" onkeyup="renderizar('${id}')"></div>`
+        : "";
+
+    return `
+    <div class="pagina-form" id="${c.pagina}" style="display:none;">
+    <div class="container">
+        <div class="card">
+            <h2 id="${c.titulo}">${c.novo}</h2>
+            ${corpo}
+            <button class="salvar" onclick="salvar('${id}')">Salvar</button>
+            <button class="limpar" onclick="limpar('${id}')">Limpar</button>
+            <button class="limpar" id="${c.cancelar}" onclick="cancelarEdicao('${id}')" style="display:none;">Cancelar edição</button>
+        </div>
+        <div class="card">
+            <h2>${escaparHTML(c.filaTitulo)}</h2>
+            <div class="contador">
+                <div class="contador-info" id="${c.contador}"></div>
+                <button class="btn-limpar-mini" onclick="limparLancadas('${id}')" title="Limpar lançadas">Limpar lançadas</button>
+            </div>
+            ${pesquisa}
+            <div id="${c.lista}"></div>
+        </div>
+    </div>
+    </div>`;
+}
+
+function construirPaginas(){
+    $("paginasForm").innerHTML = Object.keys(CFG).map(paginaFormHTML).join("");
+    Object.keys(CFG).forEach(id => { renderizarFormulario(id, {}); renderizar(id); });
+}
+
+// Recria tudo a partir da lista de abas (ao salvar abas ou receber dados da nuvem)
+function reconstruirAbas(){
+    montarCFG();
+    carregarModelos();
+    carregarFilasCustom();
+    aplicarLayoutAbas();
+    construirPaginas();
+    trocarAba(abaAtual);
+}
+
+/* ----- Editor de abas ----- */
+
+let rascunhoAbas = null;
+
+function abrirAbas(){
+    rascunhoAbas = {layout: preferencias.layoutAbas || "topo", abas: clonar(getAbas())};
+    renderizarEditorAbas();
+    $("menuConfig").style.display = "none";
+    $("modalAbas").style.display = "flex";
+}
+
+function fecharAbas(){
+    aplicarLayoutAbas();   // desfaz a prévia do layout, se não salvou
+    rascunhoAbas = null;
+    $("modalAbas").style.display = "none";
+}
+
+function mudarLayoutRascunho(v){
+    rascunhoAbas.layout = v;
+    document.body.classList.toggle("layout-lateral", v === "lateral");   // prévia na hora
+}
+
+function renderizarEditorAbas(){
+    const r = rascunhoAbas;
+    document.querySelectorAll('input[name="layoutAbas"]').forEach(i => i.checked = i.value === r.layout);
+
+    $("editorAbas").innerHTML = r.abas.map((a, i)=>`
+        <div class="campo-modelo">
+            <div class="campo-modelo-topo">
+                <input type="text" value="${escaparHTML(a.nome)}" placeholder="Nome da aba" oninput="rascunhoAbas.abas[${i}].nome=this.value">
+                <span style="font-size:12px;opacity:.6;">${a.tipo === "scripts" ? "Scripts" : (BASES[a.id] ? "Padrão" : "Sua aba")}</span>
+                <button class="mini-btn" onclick="moverAbaRascunho(${i}, -1)" title="Subir">⬆</button>
+                <button class="mini-btn" onclick="moverAbaRascunho(${i}, 1)" title="Descer">⬇</button>
+                <button class="mini-btn" onclick="removerAbaRascunho(${i})" title="Remover">🗑</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function moverAbaRascunho(i, d){
+    const abas = rascunhoAbas.abas;
+    const j = i + d;
+    if(j < 0 || j >= abas.length) return;
+    [abas[i], abas[j]] = [abas[j], abas[i]];
+    renderizarEditorAbas();
+}
+
+function removerAbaRascunho(i){
+    if(rascunhoAbas.abas.length <= 1){ alert("Mantenha pelo menos uma aba."); return; }
+    rascunhoAbas.abas.splice(i, 1);
+    renderizarEditorAbas();
+}
+
+function adicionarAbaRascunho(){
+    const nome = val("novaAbaNome").trim();
+    if(!nome){ alert("Digite o nome da nova aba."); return; }
+
+    const origem = val("novaAbaModelo");
+    const modelo = clonar(origem === "vazio" ? MODELO_NOVO : (modelos[origem] || MODELO_NOVO));
+    modelo.campos = modelo.campos.map(c => { const {protegido, ...resto} = c; return resto; });
+
+    rascunhoAbas.abas.push({id:"c" + Date.now(), tipo:"form", nome, modelo});
+    $("novaAbaNome").value = "";
+    renderizarEditorAbas();
+}
+
+function restaurarAbasPadrao(){
+    if(!confirm("Restaurar as abas padrão? As abas que você criou continuam; as padrão voltam com o nome e a posição originais.")) return;
+    const suas = rascunhoAbas.abas.filter(a => a.tipo === "form" && !BASES[a.id]);
+    rascunhoAbas.abas = [...clonar(ABAS_PADRAO), ...suas];
+    renderizarEditorAbas();
+}
+
+function salvarAbas(){
+    const abas = rascunhoAbas.abas.map(a => ({...a, nome:(a.nome || "").trim()}));
+    if(!abas.length){ alert("Mantenha pelo menos uma aba."); return; }
+    if(abas.some(a => !a.nome)){ alert("Todas as abas precisam ter um nome."); return; }
+
+    const removidas = getAbas().filter(a => a.tipo === "form" && !BASES[a.id] && !abas.find(x => x.id === a.id));
+    if(removidas.length && !confirm(`Isso apaga a aba "${removidas.map(a => a.nome).join('", "')}" e tudo o que estiver nela. Continuar?`)) return;
+
+    removidas.forEach(a=>{
+        localStorage.removeItem("fila_" + a.id);
+        delete filasCustom[a.id];
+        delete modelos[a.id];
+    });
+
+    preferencias.layoutAbas = rascunhoAbas.layout;
+    preferencias.abas = abas;
+    salvarLS("preferencias", preferencias);
+
+    if(!abas.find(a => a.id === abaAtual)) abaAtual = abas[0].id;
+    rascunhoAbas = null;
+    $("modalAbas").style.display = "none";
+    reconstruirAbas();
+}
+
+
+let modelos = {};
+const editando = {};
+
+function dados(tipo){
+    if(tipo === "os") return ordens;
+    if(tipo === "rota") return rotas;
+    if(tipo === "transferencia") return transferencias;
+    return (filasCustom[tipo] = filasCustom[tipo] || []);
+}
+
+function definirDados(tipo, arr){
+    if(tipo === "os") ordens = arr;
+    else if(tipo === "rota") rotas = arr;
+    else if(tipo === "transferencia") transferencias = arr;
+    else filasCustom[tipo] = arr;
+}
+
+// Aceita o formato antigo (só a lista de campos) e o novo ({campos, maiusculas})
+// Aceita o formato antigo (só a lista de campos) e o novo ({campos, maiusculas})
+function carregarModelos(){
+    Object.keys(CFG).forEach(t=>{
+        if(CFG[t].custom){
+            modelos[t] = abaPorId(t).modelo;   // o modelo das abas criadas fica junto da própria aba
+            return;
+        }
+
+        const m = clonar(MODELOS_PADRAO[t]);
+        try{
+            const s = localStorage.getItem(CFG[t].lsModelo);
+            if(s){
+                const j = JSON.parse(s);
+                if(Array.isArray(j) && j.length){
+                    m.campos = j;
+                }else if(j && Array.isArray(j.campos) && j.campos.length){
+                    m.campos = j.campos;
+                    m.maiusculas = !!j.maiusculas;
                 }
             }
         }catch(e){}
@@ -213,14 +1122,121 @@ const CORES = [
         modelos[t] = m;
     });
 }
+
+// Lê o valor de um campo, aceitando também itens antigos (x.cidade, x.periodo...)
+function valorCampo(item, campo){
+    const v = (item.valores && item.valores[campo.id] !== undefined) ? item.valores[campo.id] : item[campo.id];
+    if(campo.tipo === "opcoes") return Array.isArray(v) ? v : (v ? [v] : []);
+    return v || "";
+}
+
+function valoresDe(tipo, item){
+    const v = {};
+    modelos[tipo].campos.filter(c => c.tipo !== "fixo").forEach(c => v[c.id] = valorCampo(item, c));
+    return v;
+}
+
+function gerarTexto(tipo, item, modelo){
+    const m = modelo || modelos[tipo];
+    const linhas = [];
+
+    m.campos.forEach(c=>{
+        let parte;
+
+        if(c.tipo === "fixo"){
+            parte = c.texto || "";
+        }else{
+            const v = valorCampo(item, c);
+            const prefixo = c.prefixo || "";
+            const nome = m.maiusculas ? (c.rotulo || "").toUpperCase() : (c.rotulo || "");
+            const cab = c.semRotulo ? "" : nome + (c.semDoisPontos ? "" : ":");
+
+            if(c.tipo === "opcoes"){
+                if(c.estilo === "valor"){
+                    parte = (cab ? cab + " " : "") + prefixo + v.join(", ");
+                }else{
+                    const marcas = (c.opcoes || []).map(o => `(${v.includes(o) ? "X" : " "}) ${o}`);
+                    parte = [cab, ...marcas].filter(Boolean).join(c.estilo === "linha" ? " " : "\n");
+                }
+            }else{
+                parte = (cab ? cab + " " : "") + prefixo + v;
+            }
+        }
+
+        if(c.mesmaLinha && linhas.length) linhas[linhas.length - 1] += " " + parte;
+        else linhas.push(parte);
+    });
+
+    return linhas.join("\n");
+}
+
+function gerarAvisoDiscord(os){
+    return `${os.contrato} - ${os.codigoProblema} - ${os.pop}`;
+}
+
+/* ----- Formulários dinâmicos ----- */
+
+function renderizarFormulario(tipo, valores){
+    valores = valores || {};
+
+    $(CFG[tipo].campos).innerHTML = modelos[tipo].campos.filter(c => c.tipo !== "fixo").map(c=>{
+        if(c.tipo === "opcoes"){
+            const lista = c.opcoes || [];
+            let marcados = Array.isArray(valores[c.id]) ? valores[c.id] : (valores[c.id] ? [valores[c.id]] : []);
+            if(c.unica && !marcados.length && lista.length) marcados = [lista.includes(c.padrao) ? c.padrao : lista[0]];
+
+            const horizontal = c.unica || (c.estilo && c.estilo !== "lista");
+
+            return `<div class="campo">
+                <label>${escaparHTML(c.rotulo)}</label>
+                <div class="opcoes-os${horizontal ? " radio-group" : ""}" data-campo="${c.id}">
+                ${lista.map(o=>`<label><input type="${c.unica ? "radio" : "checkbox"}" name="r_${tipo}_${c.id}" value="${escaparHTML(o)}" ${marcados.includes(o) ? "checked" : ""}> ${escaparHTML(o)}</label>`).join("")}
+                </div>
+            </div>`;
+        }
+
+        return `<div class="campo">
+            <label>${escaparHTML(c.rotulo)}</label>
+            <input type="text" data-campo="${c.id}" placeholder="${escaparHTML((c.prefixo || "").trim())}" value="${escaparHTML(valores[c.id])}">
+        </div>`;
+    }).join("");
+}
+
+function lerValores(tipo){
+    const raiz = "#" + CFG[tipo].campos;
+    const valores = {};
+
+    modelos[tipo].campos.filter(c => c.tipo !== "fixo").forEach(c=>{
+        if(c.tipo === "opcoes"){
+            const box = document.querySelector(`${raiz} .opcoes-os[data-campo="${c.id}"]`);
+            valores[c.id] = box ? [...box.querySelectorAll("input:checked")].map(i => i.value) : [];
+        }else{
+            const inp = document.querySelector(`${raiz} input[type="text"][data-campo="${c.id}"]`);
+            valores[c.id] = inp ? inp.value : "";
+        }
+    });
+
+    return valores;
+}
+
+/* ----- Fila (salvar, editar, status, copiar...) ----- */
+
+function itemHTML(tipo, x){
+    const cfg = CFG[tipo];
     const cl = x.status === "PENDENTE" ? "status-pendente" : x.status === "LANÇADA" ? "status-lancada" : "";
     const extra = cfg.chamado
         ? `<button class="btn-discord" onclick="copiarChamadoOS(${x.id})">Copiar chamado</button>` : "";
     const extraSGP = tipo === "os"
         ? `<button class="btn-sgp" onclick="enviarOSProSGP(${x.id}, this)">Enviar pro SGP</button>` : "";
- 
+
     return `
     <div class="item ${cl}">
+        <div class="item-topo"><div class="info-esquerda">
+            <div class="badge-id">#${escaparHTML(cfg.badge(x)) || "SEM ID"}</div>
+            <div class="status-box"><input type="checkbox" ${x.status === "PENDENTE" ? "checked" : ""} onclick="alterarStatus('${tipo}', ${x.id}, 'PENDENTE')"><label>Pendente</label></div>
+            <div class="status-box"><input type="checkbox" ${x.status === "LANÇADA" ? "checked" : ""} onclick="alterarStatus('${tipo}', ${x.id}, 'LANÇADA')"><label>${cfg.lancada}</label></div>
+        </div></div>
+        <textarea readonly>${escaparHTML(gerarTexto(tipo, x))}</textarea>
         <div class="acoes">
             <button class="btn-copiar" onclick="copiar('${tipo}', ${x.id})">Copiar${tipo === "os" ? " O.S." : ""}</button>
             ${extra}
@@ -228,9 +1244,335 @@ const CORES = [
             <button class="btn-editar" onclick="editar('${tipo}', ${x.id})">Editar</button>
             <button class="btn-excluir" onclick="excluir('${tipo}', ${x.id})">Excluir</button>
         </div>
+    </div>`;
+}
+
+function renderizar(tipo){
+    const cfg = CFG[tipo];
+    if(!cfg) return;
+    let arr = dados(tipo);
+
+    if(cfg.pesquisa){
+        const pesquisa = val(cfg.pesquisaId).toLowerCase().trim();
+        const somenteNumero = /^\d+$/.test(pesquisa);
+        arr = arr.filter(x=>{
+            if(somenteNumero) return String(x.contrato || "").toLowerCase() === pesquisa;
+            return (gerarTexto(tipo, x) + " " + (x.pop || "")).toLowerCase().includes(pesquisa);
+        });
+    }
+
+    $(cfg.lista).innerHTML = arr.map(x => itemHTML(tipo, x)).join("");
+    contar(arr, cfg.contador);
+}
+
+function salvar(tipo){
+    const cfg = CFG[tipo];
+    const novo = {valores: lerValores(tipo)};
+
+    cfg.extras.forEach(e=>{
+        const v = val(e.id);
+        novo[e.chave] = e.maiusculas ? v.toUpperCase() : v;
+    });
+
+    let arr = dados(tipo);
+
+    if(editando[tipo]){
+        arr = arr.map(x => x.id === editando[tipo] ? {...x, ...novo} : x);
+    }else{
+        arr.unshift({id: Date.now(), ...novo, status: "PENDENTE"});
+    }
+
+    definirDados(tipo, arr);
+    salvarLS(cfg.ls, arr);
+    limpar(tipo);
+    renderizar(tipo);
+}
+
+function limpar(tipo){
+    const cfg = CFG[tipo];
+    renderizarFormulario(tipo, {});
+    cfg.extras.forEach(e => $(e.id).value = "");
+    editando[tipo] = null;
+    $(cfg.titulo).textContent = cfg.novo;
+    $(cfg.cancelar).style.display = "none";
+}
+
+function cancelarEdicao(tipo){ limpar(tipo); }
+
+function editar(tipo, id){
+    const cfg = CFG[tipo];
+    const x = dados(tipo).find(i => i.id === id);
+    if(!x) return;
+
+    renderizarFormulario(tipo, valoresDe(tipo, x));
+    cfg.extras.forEach(e => $(e.id).value = x[e.chave] || "");
+
+    editando[tipo] = id;
+    $(cfg.titulo).textContent = cfg.editar;
+    $(cfg.cancelar).style.display = "inline-block";
+    window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function alterarStatus(tipo, id, status){
+    const arr = dados(tipo);
+    arr.forEach(x => { if(x.id === id) x.status = status; });
+    ordenar(arr);
+    salvarLS(CFG[tipo].ls, arr);
+    renderizar(tipo);
+}
+
+function limparLancadas(tipo){
+    if(!confirm("Deseja remover todos os itens lançados?")) return;
+    const arr = dados(tipo).filter(x => x.status !== "LANÇADA");
+    definirDados(tipo, arr);
+    salvarLS(CFG[tipo].ls, arr);
+    renderizar(tipo);
+}
+
+function copiar(tipo, id){
+    const x = dados(tipo).find(i => i.id === id);
+    if(x) copiarTexto(gerarTexto(tipo, x));
+}
+
+function copiarChamadoOS(id){
+    const os = ordens.find(o => o.id === id);
+    if(os) copiarTexto(gerarAvisoDiscord(os));
+}
+
+function excluir(tipo, id){
+    const arr = dados(tipo).filter(x => x.id !== id);
+    definirDados(tipo, arr);
+    salvarLS(CFG[tipo].ls, arr);
+    renderizar(tipo);
+}
+
+/* ----- Editor dos modelos ----- */
+
+let rascunhos = {};
+let abaModelo = "os";
+
+function camposValidos(m){
+    return m.campos.filter(c => c.protegido || (c.tipo === "fixo" ? (c.texto || "").trim() : (c.rotulo || "").trim()));
+}
+
+function abrirModelos(){
+    const tipos = Object.keys(CFG);
+    if(!tipos.length){ alert("Não há nenhuma aba com modelo de texto."); return; }
+
+    rascunhos = {};
+    tipos.forEach(t => rascunhos[t] = clonar(modelos[t]));
+
+    // abre já na aba em que a pessoa está
+    abaModelo = CFG[abaAtual] ? abaAtual : tipos[0];
+
+    renderizarEditorModelo();
+    $("menuConfig").style.display = "none";
+    $("modalModelo").style.display = "flex";
+}
+
+function fecharModelos(){ $("modalModelo").style.display = "none"; }
+
+function trocarAbaModelo(t){
+    abaModelo = t;
+    renderizarEditorModelo();
+}
+
+function renderizarEditorModelo(){
+    const m = rascunhos[abaModelo];
+
+    $("abasModelo").innerHTML = Object.keys(CFG).map(t =>
+        `<button class="aba-script ${t === abaModelo ? "ativa" : ""}" onclick="trocarAbaModelo('${t}')">${escaparHTML(CFG[t].nome)}</button>`
+    ).join("");
+
+    $("chkMaiusculas").checked = !!m.maiusculas;
+    $("editorModelo").innerHTML = m.campos.map((c, i) => campoEditorHTML(c, i)).join("");
+    atualizarPreviaModelo();
+}
+
+function campoEditorHTML(c, i){
+    const ehFixo = c.tipo === "fixo";
+    const ehOpcoes = c.tipo === "opcoes";
+
+    const nome = ehFixo
+        ? `<strong style="flex:1;">📄 Texto fixo</strong>`
+        : `<input type="text" value="${escaparHTML(c.rotulo)}" placeholder="Nome do campo" oninput="editarCampo(${i}, 'rotulo', this.value)">`;
+
+    const tipoSel = c.protegido ? "" : `
+        <select onchange="mudarTipoCampo(${i}, this.value)">
+            <option value="texto" ${c.tipo === "texto" ? "selected" : ""}>Texto livre</option>
+            <option value="opcoes" ${ehOpcoes ? "selected" : ""}>Opções de marcar</option>
+            <option value="fixo" ${ehFixo ? "selected" : ""}>Texto fixo</option>
+        </select>`;
+
+    const remover = c.protegido ? "" : `<button class="mini-btn" onclick="removerCampoModelo(${i})" title="Remover">🗑</button>`;
+
+    let corpo = "";
+    let extras = "";
+
+    if(ehFixo){
+        corpo += `<textarea style="height:90px;" placeholder="Texto que sempre aparece" oninput="editarCampo(${i}, 'texto', this.value)">${escaparHTML(c.texto || "")}</textarea>`;
+    }else{
+        if(ehOpcoes){
+            corpo += `<textarea placeholder="Uma opção por linha" oninput="editarOpcoes(${i}, this.value)">${escaparHTML((c.opcoes || []).join("\n"))}</textarea>`;
+
+            extras += `<select onchange="editarCampo(${i}, 'estilo', this.value, true)">
+                <option value="lista" ${(c.estilo || "lista") === "lista" ? "selected" : ""}>No texto: uma opção por linha, com ( )</option>
+                <option value="linha" ${c.estilo === "linha" ? "selected" : ""}>No texto: todas na mesma linha, com ( )</option>
+                <option value="valor" ${c.estilo === "valor" ? "selected" : ""}>No texto: só a opção marcada</option>
+            </select>`;
+            extras += `<label><input type="checkbox" ${c.unica ? "checked" : ""} onchange="editarCampo(${i}, 'unica', this.checked)"> Só pode marcar uma opção (a primeira já vem marcada)</label>`;
+        }
+
+        if(!ehOpcoes || c.estilo === "valor"){
+            extras += `<input type="text" value="${escaparHTML(c.prefixo || "")}" placeholder="Texto antes do valor (ex.: R$ )" oninput="editarCampo(${i}, 'prefixo', this.value)">`;
+        }
+
+        extras += `<label><input type="checkbox" ${c.semRotulo ? "checked" : ""} onchange="editarCampo(${i}, 'semRotulo', this.checked)"> Não escrever o nome do campo no texto</label>`;
+    }
+
+    if(i > 0){
+        extras += `<label><input type="checkbox" ${c.mesmaLinha ? "checked" : ""} onchange="editarCampo(${i}, 'mesmaLinha', this.checked)"> Escrever na mesma linha do campo de cima</label>`;
+    }
+
+    if(extras) corpo += `<div class="campo-modelo-extra">${extras}</div>`;
+    if(c.protegido) corpo += `<small style="opacity:.7;display:block;margin-top:8px;">🔒 Este campo aparece na etiqueta #ID da fila e não pode ser removido.</small>`;
+
+    return `<div class="campo-modelo">
+        <div class="campo-modelo-topo">
+            ${nome}
+            ${tipoSel}
+            <button class="mini-btn" onclick="moverCampoModelo(${i}, -1)" title="Subir">⬆</button>
+            <button class="mini-btn" onclick="moverCampoModelo(${i}, 1)" title="Descer">⬇</button>
+            ${remover}
+        </div>
+        ${corpo}
+    </div>`;
+}
+
+function atualizarPreviaModelo(){
+    const m = rascunhos[abaModelo];
+    const campos = camposValidos(m);
+    const exemplo = {valores:{}};
+
+    campos.forEach(c=>{
+        if(c.tipo === "opcoes" && c.unica && c.opcoes && c.opcoes.length) exemplo.valores[c.id] = [c.opcoes.includes(c.padrao) ? c.padrao : c.opcoes[0]];
+    });
+
+    $("previaModelo").value = gerarTexto(abaModelo, exemplo, {...m, campos});
+}
+
+function editarCampo(i, prop, valor, redesenhar){
+    rascunhos[abaModelo].campos[i][prop] = valor;
+    if(redesenhar) renderizarEditorModelo();
+    else atualizarPreviaModelo();
+}
+
+function editarOpcoes(i, texto){
+    rascunhos[abaModelo].campos[i].opcoes = texto.split("\n").map(o => o.trim()).filter(Boolean);
+    atualizarPreviaModelo();
+}
+
+function mudarTipoCampo(i, tipo){
+    const c = rascunhos[abaModelo].campos[i];
+    c.tipo = tipo;
+    if(tipo === "opcoes" && !c.opcoes) c.opcoes = ["Opção 1", "Opção 2"];
+    if(tipo !== "fixo" && c.rotulo === undefined) c.rotulo = "Novo campo";
+    if(tipo === "fixo" && c.texto === undefined) c.texto = "";
+    renderizarEditorModelo();
+}
+
+function adicionarCampoModelo(tipo){
+    const c = {id: "c" + Date.now() + Math.floor(Math.random() * 1000), tipo};
+    if(tipo !== "fixo") c.rotulo = "Novo campo";
+    if(tipo === "opcoes") c.opcoes = ["Opção 1", "Opção 2"];
+    if(tipo === "fixo") c.texto = "";
+    rascunhos[abaModelo].campos.push(c);
+    renderizarEditorModelo();
+}
+
+function removerCampoModelo(i){
+    rascunhos[abaModelo].campos.splice(i, 1);
+    renderizarEditorModelo();
+}
+
+function moverCampoModelo(i, direcao){
+    const campos = rascunhos[abaModelo].campos;
+    const j = i + direcao;
+    if(j < 0 || j >= campos.length) return;
+    [campos[i], campos[j]] = [campos[j], campos[i]];
+    renderizarEditorModelo();
+}
+
+function restaurarModeloPadrao(){
+    if(!confirm(`Voltar o modelo de "${CFG[abaModelo].nome}" para o padrão? (só vale depois de salvar)`)) return;
+    rascunhos[abaModelo] = clonar(MODELOS_PADRAO[abaModelo] || MODELO_NOVO);
+    renderizarEditorModelo();
+}
+
+function salvarModelos(){
+    for(const t of Object.keys(CFG)){
+        if(!camposValidos(rascunhos[t]).length){
+            alert(`O modelo de "${CFG[t].nome}" precisa ter pelo menos um campo.`);
+            abaModelo = t;
+            renderizarEditorModelo();
+            return;
+        }
+    }
+
+    let mexeuNasAbas = false;
+
+    Object.keys(CFG).forEach(t=>{
+        const m = rascunhos[t];
+        modelos[t] = {
+            maiusculas: !!m.maiusculas,
+            campos: clonar(camposValidos(m)).map(c => {
+                if(c.tipo === "fixo") return c;
+                return {...c, rotulo: (c.rotulo || "").trim() || "ID"};
+            })
+        };
+
+        if(CFG[t].custom){
+            abaPorId(t).modelo = modelos[t];   // abas criadas guardam o modelo junto com elas
+            mexeuNasAbas = true;
+        }else{
+            salvarLS(CFG[t].lsModelo, modelos[t]);
+        }
+
+        limpar(t);
+        renderizar(t);
+    });
+
+    if(mexeuNasAbas) salvarLS("preferencias", preferencias);
+    fecharModelos();
+}
+
+/* ===== SCRIPTS DE ATENDIMENTO ===== */
+
+function detectarPeriodoAutomatico(){
+    const h = new Date().getHours();
+    if(h >= 5 && h < 12) return "dia";
+    if(h >= 12 && h < 18) return "tarde";
+    return "noite";
+}
+
+function mudarPeriodo(valor){
+    const mapa = {dia:"Bom dia", tarde:"Boa tarde", noite:"Boa noite"};
+    periodoDia = mapa[valor] || valor;
     renderizarScripts();
 }
- 
+
+function inicializarPeriodoAutomatico(){
+    const p = detectarPeriodoAutomatico();
+    setRadio("periodoDia", p);
+    mudarPeriodo(p);
+}
+
+function trocarCategoriaScript(categoria){
+    categoriaScriptAtual = categoria;
+    renderizarAbasScripts();
+    renderizarScripts();
+}
+
 function alternarGerenciamento(){
     const card = $("cardGerenciar");
     const abrir = card.style.display === "none";
@@ -238,7 +1580,7 @@ function alternarGerenciamento(){
     $("btnGerenciar").classList.toggle("aberto", abrir);
     card.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
- 
+
 function mostrarGerenciamento(tipo){
     const card = $("cardGerenciar");
     if(card && card.style.display === "none"){
@@ -248,45 +1590,631 @@ function mostrarGerenciamento(tipo){
     const s = tipo === "scripts";
     $("gerenciarScripts").style.display = s ? "block" : "none";
     $("gerenciarCategorias").style.display = s ? "none" : "block";
+    $("btnGerenciarScripts").classList.toggle("ativa", s);
+    $("btnGerenciarCategorias").classList.toggle("ativa", !s);
+}
+
+function copiarScript(index, btn){
+    const scripts = scriptsDeAtendimento[categoriaScriptAtual] || [];
+    navigator.clipboard.writeText((scripts[index] || "").replace("PERIODO", periodoDia));
+
+    const original = btn.textContent;
+    btn.textContent = "Copiado ✔";
+    btn.classList.add("copiado");
+    setTimeout(()=>{
+        btn.textContent = original;
+        btn.classList.remove("copiado");
+    }, 2000);
+}
+
+function renderizarAbasScripts(){
+    const abas = $("abasScripts");
+    if(!abas) return;
+
+    abas.innerHTML = categoriasScripts.map(cat => `
+        <button class="aba-script ${categoriaScriptAtual === cat.id ? 'ativa' : ''}" onclick="trocarCategoriaScript('${cat.id}')">${cat.icone} ${escaparHTML(cat.nome)}</button>
+    `).join("");
+
+    const opcoes = categoriasScripts.map(cat => `<option value="${cat.id}">${cat.icone} ${escaparHTML(cat.nome)}</option>`).join("");
+    const vazio = `<option value="">Selecione uma categoria...</option>`;
+
+    $("novaCategoriaScript").innerHTML = opcoes;
+    $("editarCategoriaSelect").innerHTML = vazio + opcoes;
+    $("excluirCategoriaSelect").innerHTML = vazio + opcoes;
+}
+
+function renderizarScripts(){
+    const lista = $("listaScripts");
+    if(!lista) return;
+
+    const pesquisa = val("pesquisaScripts").toLowerCase().trim();
+    const scripts = scriptsDeAtendimento[categoriaScriptAtual] || [];
+    let html = "";
+
+    // o índice (i) é sempre o da lista original, mesmo com a busca ativa
+    scripts.forEach((script, i)=>{
+        const texto = script.replace("PERIODO", periodoDia);
+
+        if(texto.trim() === ""){
+            if(!pesquisa) html += `<div class="script-item" style="padding:8px;"><hr style="border-color:#262626;"></div>`;
+            return;
+        }
+
+        if(!texto.toLowerCase().includes(pesquisa)) return;
+
+        html += `
+        <div class="script-item">
+            <div class="script-text">${escaparHTML(texto).replace(/\n/g, "<br>")}</div>
+            <button class="script-btn" onclick="copiarScript(${i}, this)">Copiar</button>
+            <div class="script-acoes">
+                <button class="btn-editar-script" onclick="editarScript(${i})">Editar</button>
+                <button class="btn-excluir-script" onclick="excluirScript(${i})">Excluir</button>
+            </div>
+        </div>`;
+    });
+
+    lista.innerHTML = html || "<p style='text-align:center; color:#666; padding:20px;'>Nenhum script encontrado.</p>";
+}
+
+function adicionarScript(){
+    const categoria = val("novaCategoriaScript");
+    const texto = val("novoScriptTexto").trim();
+
+    if(!texto){ alert("Por favor, digite o texto do script."); return; }
+    if(!categoria){ alert("Por favor, selecione uma categoria."); return; }
+
     if(editandoScript !== null){
         scriptsDeAtendimento[categoria][editandoScript] = texto;
         editandoScript = null;
-        $("btnAddScript").textContent = "Adicionar script";
         $("btnAddScript").textContent = "Adicionar";
     }else{
         scriptsDeAtendimento[categoria].push(texto);
     }
+
+    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+    $("novoScriptTexto").value = "";
+    renderizarScripts();
+}
+
+function editarScript(index){
+    $("novaCategoriaScript").value = categoriaScriptAtual;
+    $("novoScriptTexto").value = scriptsDeAtendimento[categoriaScriptAtual][index];
+    editandoScript = index;
+    $("btnAddScript").textContent = "Salvar alterações";
+    mostrarGerenciamento("scripts");
+    window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+}
+
+function excluirScript(index){
+    if(!confirm("Tem certeza que deseja excluir este script?")) return;
+    scriptsDeAtendimento[categoriaScriptAtual].splice(index, 1);
+    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+    renderizarScripts();
+}
+
+function adicionarCategoria(){
+    const nome = val("novaCategoriaNome").trim();
+    const icone = val("novaCategoriaIcone").trim() || "📋";
+
+    if(!nome){ alert("Por favor, digite o nome da categoria."); return; }
+
+    const id = nome.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") || ("cat" + Date.now());
+
+    if(categoriasScripts.find(c => c.id === id && c.id !== editandoCategoria)){
+        alert("Já existe uma categoria com este nome.");
+        return;
+    }
+
+    if(editandoCategoria !== null){
+        const cat = categoriasScripts.find(c => c.id === editandoCategoria);
+        if(cat){
+            const antigo = cat.id;
+            cat.nome = nome;
+            cat.icone = icone;
+            cat.id = id;
+            if(antigo !== id){
+                scriptsDeAtendimento[id] = scriptsDeAtendimento[antigo] || [];
+                delete scriptsDeAtendimento[antigo];
+                if(categoriaScriptAtual === antigo) categoriaScriptAtual = id;
             }
         }
         editandoCategoria = null;
-        $("btnAddCategoria").textContent = "Adicionar categoria";
         $("btnAddCategoria").textContent = "Adicionar";
     }else{
         categoriasScripts.push({id, nome, icone});
         scriptsDeAtendimento[id] = [];
+    }
+
+    salvarLS("categoriasScripts", categoriasScripts);
+    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+
+    $("novaCategoriaNome").value = "";
+    $("novaCategoriaIcone").value = "";
+
+    renderizarAbasScripts();
+    renderizarScripts();
+}
+
+function carregarCategoriaParaEdicao(){
+    const id = val("editarCategoriaSelect");
+    if(!id){ alert("Por favor, selecione uma categoria para editar."); return; }
+
+    const cat = categoriasScripts.find(c => c.id === id);
+    if(!cat) return;
+
+    $("novaCategoriaNome").value = cat.nome;
+    $("novaCategoriaIcone").value = cat.icone;
+    editandoCategoria = id;
+    $("btnAddCategoria").textContent = "Salvar alterações";
+    window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+}
+
+function excluirCategoriaSelecionada(){
+    const id = val("excluirCategoriaSelect");
+    if(!id){ alert("Por favor, selecione uma categoria para excluir."); return; }
+
+    if(!confirm("Tem certeza que deseja excluir esta categoria e todos os scripts dela?")) return;
+
+    categoriasScripts = categoriasScripts.filter(c => c.id !== id);
+    delete scriptsDeAtendimento[id];
+
+    if(categoriaScriptAtual === id) categoriaScriptAtual = categoriasScripts[0]?.id || "";
+
+    salvarLS("categoriasScripts", categoriasScripts);
+    salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+
+    renderizarAbasScripts();
+    renderizarScripts();
+}
+
+/* ===== BACKUP E SINCRONIZAÇÃO ===== */
+
+let estadoSync = "ok";       // ok | erro
+let ultimaSync = null;
+let sincronizando = false;   // evita que aplicar os dados da nuvem gere nova gravação (ping-pong entre PCs)
+let timerSync = null;
+
+function montarBackup(sec, atualizadoEm){
+    const b = {versao:1, atualizadoEm: atualizadoEm || Date.now()};
+    if(sec.scripts){ b.categoriasScripts = categoriasScripts; b.scriptsDeAtendimento = scriptsDeAtendimento; }
+    // modelos das abas criadas pela pessoa vão junto das preferências (dentro de cada aba)
+    if(sec.modelos){ b.modelos = Object.fromEntries(Object.entries(modelos).filter(([k]) => BASES[k])); }
+    if(sec.cores){ b.personalizacao = personalizacao; b.preferencias = preferencias; }
+    if(sec.filas){ b.ordens = ordens; b.rotas = rotas; b.transferencias = transferencias; b.filasCustom = filasCustom; }
+    return b;
+}
+
+function mesclarScripts(b){
+    (b.categoriasScripts || []).forEach(cat=>{
+        if(!categoriasScripts.find(c => c.id === cat.id)) categoriasScripts.push(clonar(cat));
+    });
+
+    Object.keys(b.scriptsDeAtendimento || {}).forEach(id=>{
+        if(!categoriasScripts.find(c => c.id === id)) return;
+        const atuais = scriptsDeAtendimento[id] = scriptsDeAtendimento[id] || [];
+        b.scriptsDeAtendimento[id].forEach(t=>{
+            if(t.trim() && !atuais.includes(t)) atuais.push(t);
+        });
+    });
+}
+
+function reRenderizarTudo(){
+    if(!categoriasScripts.find(c => c.id === categoriaScriptAtual)) categoriaScriptAtual = categoriasScripts[0]?.id || "";
+    aplicarPersonalizacao();
+    renderizarAbasScripts();
+    renderizarScripts();
+    reconstruirAbas();
+}
+
+// modo: "mesclar" (soma o que falta) ou "substituir"
+function aplicarBackup(b, sec, modo){
+    if(sec.scripts && Array.isArray(b.categoriasScripts) && b.scriptsDeAtendimento){
+        if(modo === "mesclar"){
+            mesclarScripts(b);
+        }else{
+            categoriasScripts = clonar(b.categoriasScripts);
+            scriptsDeAtendimento = clonar(b.scriptsDeAtendimento);
+        }
+        salvarLS("categoriasScripts", categoriasScripts);
+        salvarLS("scriptsDeAtendimento", scriptsDeAtendimento);
+    }
+
+    // aparência e abas primeiro: as abas definem quais modelos e filas existem
+    if(sec.cores){
+        if(b.personalizacao){
+            personalizacao = clonar(b.personalizacao);
+            salvarLS("personalizacao", personalizacao);
+        }
+        if(b.preferencias){
+            preferencias = clonar(b.preferencias);
+            salvarLS("preferencias", preferencias);
+            montarCFG();
+        }
+    }
+
+    if(sec.modelos && b.modelos){
+        Object.keys(b.modelos).forEach(t=>{
+            const m = b.modelos[t];
+            if(BASES[t] && m && Array.isArray(m.campos) && m.campos.length){
+                modelos[t] = clonar(m);
+                salvarLS(BASES[t].lsModelo, modelos[t]);
+            }
+        });
+    }
+
+    if(sec.filas){
+        const mapa = {os:b.ordens, rota:b.rotas, transferencia:b.transferencias, ...(b.filasCustom || {})};
+        const tipos = [...Object.keys(BASES), ...Object.keys(CFG).filter(t => CFG[t].custom)];
+
+        tipos.forEach(t=>{
+            if(!Array.isArray(mapa[t])) return;
+            const atuais = dados(t);
+            const arr = modo === "mesclar"
+                ? [...atuais, ...mapa[t].filter(n => !atuais.some(x => x.id === n.id))]
+                : clonar(mapa[t]);
+            ordenar(arr);
+            definirDados(t, arr);
+            salvarLS((BASES[t] || CFG[t]).ls, arr);
+        });
+    }
+
+    reRenderizarTudo();
+}
+
+/* ----- Janela ----- */
+
+function abrirSync(){
+    $("menuConfig").style.display = "none";
+    atualizarStatusSync();
+    $("modalSync").style.display = "flex";
+}
+
+function fecharSync(){ $("modalSync").style.display = "none"; }
+
+/* ----- Backup manual ----- */
+
+function exportarBackup(){
+    const sec = {
+        scripts: $("expScripts").checked,
+        modelos: $("expModelos").checked,
+        cores:   $("expCores").checked,
+        filas:   $("expFilas").checked
+    };
+
+    if(!Object.values(sec).some(Boolean)){ alert("Marque pelo menos uma opção para exportar."); return; }
+
+    const blob = new Blob([JSON.stringify(montarBackup(sec), null, 1)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `painel-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function importarBackup(){
+    const arquivo = $("arqImportar").files[0];
+    if(!arquivo){ alert("Escolha primeiro o arquivo de backup."); return; }
+
+    const sec = {
+        scripts: $("impScripts").checked,
+        modelos: $("impModelos").checked,
+        cores:   $("impCores").checked,
+        filas:   $("impFilas").checked
+    };
+    const modo = $("impModo").value;
+
+    if(!Object.values(sec).some(Boolean)){ alert("Marque pelo menos uma opção para importar."); return; }
+
+    const leitor = new FileReader();
     leitor.onload = ()=>{
         let b;
         try{ b = JSON.parse(leitor.result); }catch(e){ alert("Esse arquivo não é válido."); return; }
-        if(!b || !b.versao){ alert("Esse arquivo não parece ser um backup do painel."); return; }
         if(!b || !b.versao){ alert("Esse arquivo não parece ser um backup do Assistente NOC."); return; }
- 
+
         const aviso = modo === "substituir"
             ? "Isso vai SUBSTITUIR o que está marcado neste computador. Continuar?"
- 
+            : "Vou somar o que está faltando (nada será apagado). Continuar?";
+        if(!confirm(aviso)) return;
+
+        aplicarBackup(b, sec, modo);
+        $("arqImportar").value = "";
+        alert("Backup importado!");
+    };
+    leitor.readAsText(arquivo);
+}
+
+/* ----- Sincronização na nuvem (Firebase) ----- */
+
+let auth = null;
+let db = null;
+let usuarioSync = null;
+let authPronta = false;
+let cancelarListener = null;
+
+const syncFilasAtivo = () => localStorage.getItem("syncFilas") === "1";
+const secoesSync = () => ({scripts:true, modelos:true, cores:true, filas:syncFilasAtivo()});
+
+const CHAVES_LOCAIS = ["scriptsDeAtendimento","categoriasScripts","personalizacao","modeloOS","modeloRota","modeloTransferencia",
+                       "preferencias","ordens","rotas","transferencias","configAlteradaEm","syncUid","backupAntesSync","syncFilas"];
+
+// Apaga os dados pessoais deste computador (usado ao sair, para o próximo operador não ver os seus)
+function limparDadosLocais(){
+    CHAVES_LOCAIS.forEach(k => localStorage.removeItem(k));
+    Object.keys(localStorage).filter(k => k.startsWith("fila_")).forEach(k => localStorage.removeItem(k));
+}
+
+// Este computador já tem scripts/modelos/cores personalizados?
+function localTemDados(){
+    if(Number(localStorage.getItem("configAlteradaEm")) > 0) return true;
+    return ["scriptsDeAtendimento","categoriasScripts","personalizacao","preferencias","modeloOS","modeloRota","modeloTransferencia"]
+        .some(k => localStorage.getItem(k) !== null);
+}
+
+function lerDocNuvem(d){
+    try{
+        const b = JSON.parse(d.dados);
+        b.atualizadoEm = d.atualizadoEm || b.atualizadoEm || 0;
+        return b;
+    }catch(e){
+        return null;
+    }
+}
+
+async function escreverNuvem(novo){
+    const em = novo ? Date.now() : (Number(localStorage.getItem("configAlteradaEm")) || Date.now());
+    localStorage.setItem("configAlteradaEm", String(em));
+
+    await db.collection("usuarios").doc(usuarioSync.uid).set({
+        dados: JSON.stringify(montarBackup(secoesSync(), em)),
+        atualizadoEm: em,
+        email: usuarioSync.email || ""
+    });
+}
+
+function aplicarDaNuvem(nuvem){
+    // guarda uma cópia do que existia, para poder desfazer
+    localStorage.setItem("backupAntesSync", JSON.stringify(montarBackup(secoesSync())));
+
+    sincronizando = true;
+    try{ aplicarBackup(nuvem, secoesSync(), "substituir"); }
+    finally{ sincronizando = false; }
+
+    localStorage.setItem("configAlteradaEm", String(nuvem.atualizadoEm || Date.now()));
+}
+
+// Chamada a cada alteração de scripts, categorias, modelos, cores (e filas, se ligado)
+function agendarSync(){
+    if(sincronizando) return;
+    localStorage.setItem("configAlteradaEm", String(Date.now()));
+    if(!usuarioSync || !db) return;
+
+    clearTimeout(timerSync);
+    timerSync = setTimeout(async ()=>{
+        try{
+            await escreverNuvem();
+            estadoSync = "ok";
+            ultimaSync = new Date();
+        }catch(e){
+            console.error(e);
+            estadoSync = "erro";
+        }
+        atualizarStatusSync();
+    }, 800);
+}
+
+function desligarListener(){
+    if(cancelarListener){ cancelarListener(); cancelarListener = null; }
+}
+
+// Fica "ouvindo" a nuvem: se outro computador alterar, este atualiza sozinho
+function ligarListener(ref){
+    desligarListener();
+    cancelarListener = ref.onSnapshot(snap=>{
+        if(!snap.exists || snap.metadata.hasPendingWrites) return;
+        const nuvem = lerDocNuvem(snap.data());
+        const localEm = Number(localStorage.getItem("configAlteradaEm")) || 0;
+        if(nuvem && (nuvem.atualizadoEm || 0) > localEm){
+            aplicarDaNuvem(nuvem);
+            estadoSync = "ok";
+            ultimaSync = new Date();
+            atualizarStatusSync();
+        }
+    }, err=>{
+        console.error(err);
+        estadoSync = "erro";
+        atualizarStatusSync();
+    });
+}
+
+async function iniciarNuvem(){
+    try{
+        const ref = db.collection("usuarios").doc(usuarioSync.uid);
+        const snap = await ref.get();
+        const nuvem = snap.exists ? lerDocNuvem(snap.data()) : null;
+        const localEm = Number(localStorage.getItem("configAlteradaEm")) || 0;
+        const mesmoUsuario = localStorage.getItem("syncUid") === usuarioSync.uid;
+
+        if(!nuvem){
+            await escreverNuvem(true);                       // conta nova: sobe o que existe aqui
+        }else if(!localTemDados()){
+            aplicarDaNuvem(nuvem);                           // computador "zerado": só baixa
+        }else if(mesmoUsuario){
+            if((nuvem.atualizadoEm || 0) > localEm) aplicarDaNuvem(nuvem);
+            else if((nuvem.atualizadoEm || 0) < localEm) await escreverNuvem();
+        }else{
+            const usarNuvem = confirm(
+                "Você já tem scripts salvos na nuvem, e este computador também tem os dele.\n\n" +
+                "OK = usar os da NUVEM (substitui os deste computador)\n" +
+                "Cancelar = enviar os DESTE computador para a nuvem (substitui os da nuvem)"
+            );
+            if(usarNuvem) aplicarDaNuvem(nuvem);
+            else await escreverNuvem(true);
+        }
+
+        localStorage.setItem("syncUid", usuarioSync.uid);
+        ligarListener(ref);
+        estadoSync = "ok";
+        ultimaSync = new Date();
+    }catch(e){
+        console.error(e);
+        estadoSync = "erro";
+    }
+}
+
+function msgErroAuth(e){
+    const m = {
+        "auth/invalid-email":"E-mail inválido.",
+        "auth/missing-password":"Digite a senha.",
+        "auth/invalid-credential":"E-mail ou senha incorretos.",
+        "auth/wrong-password":"E-mail ou senha incorretos.",
+        "auth/user-not-found":"Não existe conta com esse e-mail.",
+        "auth/email-already-in-use":"Já existe uma conta com esse e-mail. Use o botão Entrar.",
+        "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
+        "auth/network-request-failed":"Sem conexão com a internet.",
+        "auth/too-many-requests":"Muitas tentativas. Aguarde alguns minutos e tente de novo.",
+        "auth/operation-not-allowed":"O login por e-mail e senha não está ativado no Firebase."
+    };
+    return m[e.code] || ("Não foi possível concluir: " + (e.message || e));
+}
+
+async function definirPersistencia(){
+    const P = firebase.auth.Auth.Persistence;
+    await auth.setPersistence($("syncManter").checked ? P.LOCAL : P.SESSION);
+}
+
+async function entrarNuvem(){
+    if(!auth) return;
+    const email = val("syncEmail").trim(), senha = val("syncSenha");
+    if(!email || !senha){ alert("Digite o e-mail e a senha."); return; }
+    try{
+        await definirPersistencia();
+        await auth.signInWithEmailAndPassword(email, senha);
+        $("syncSenha").value = "";
+    }catch(e){ alert(msgErroAuth(e)); }
+}
+
+async function criarContaNuvem(){
+    if(!auth) return;
+    const email = val("syncEmail").trim(), senha = val("syncSenha");
+    if(!email || !senha){ alert("Digite o e-mail e a senha que você quer usar."); return; }
+    try{
+        await definirPersistencia();
+        await auth.createUserWithEmailAndPassword(email, senha);
+        $("syncSenha").value = "";
+    }catch(e){ alert(msgErroAuth(e)); }
+}
+
+async function esqueciSenhaNuvem(){
+    if(!auth) return;
+    const email = val("syncEmail").trim();
+    if(!email){ alert("Digite seu e-mail no campo acima e clique de novo."); return; }
+    try{
+        await auth.sendPasswordResetEmail(email);
+        alert("Enviei um e-mail para você criar uma nova senha.");
+    }catch(e){ alert(msgErroAuth(e)); }
+}
+
+async function sairNuvem(){
+    if(!usuarioSync) return;
+    if(!confirm("Sair da conta? Seus dados continuam salvos na nuvem e saem deste computador.")) return;
+
+    clearTimeout(timerSync);
+    try{
+        await escreverNuvem();    // garante que a última alteração foi enviada
+    }catch(e){
+        if(!confirm("Não consegui enviar as últimas alterações para a nuvem. Sair mesmo assim?")) return;
+    }
+    await auth.signOut();         // ao sair, os dados deste computador são apagados (ver iniciarSync)
+}
+
+async function sincronizarAgora(){
+    if(!usuarioSync) return;
+    await iniciarNuvem();
+    atualizarStatusSync();
+}
+
+function alternarSyncFilas(ligado){
+    localStorage.setItem("syncFilas", ligado ? "1" : "0");
+    if(usuarioSync) agendarSync();
+}
+
+function restaurarAntesSync(){
+    const s = localStorage.getItem("backupAntesSync");
+    if(!s){ alert("Não há nenhuma cópia anterior guardada."); return; }
+    if(!confirm("Voltar para como estava neste computador antes da última sincronização?")) return;
+    aplicarBackup(JSON.parse(s), secoesSync(), "substituir");
+    alert("Pronto!");
+}
+
+function atualizarStatusSync(){
+    const configurado = !!FIREBASE_CONFIG.apiKey;
+    const sdkOk = typeof firebase !== "undefined";
+    const pronto = configurado && sdkOk && !!auth;
+
     $("nuvemNaoConfigurada").style.display = pronto ? "none" : "block";
     $("nuvemNaoConfigurada").textContent = configurado
-        ? "Não consegui carregar o serviço de nuvem (sem internet?). O painel continua funcionando com os dados deste computador."
-        : "A sincronização na nuvem ainda não foi configurada neste painel. Siga o passo a passo do guia para ligar (leva uns 10 minutos). Até lá, use o backup manual abaixo.";
         ? "Não consegui carregar o serviço de nuvem (sem internet?). O Assistente NOC continua funcionando com os dados deste computador."
         : "A sincronização na nuvem ainda não foi configurada no Assistente NOC. Siga o passo a passo do guia para ligar (leva uns 10 minutos). Até lá, use o backup manual abaixo.";
     $("nuvemConfigurada").style.display = pronto ? "block" : "none";
- 
+
     $("nuvemDeslogado").style.display = usuarioSync ? "none" : "block";
+    $("nuvemLogado").style.display = usuarioSync ? "block" : "none";
+    $("btnCriarConta").style.display = PERMITIR_CRIAR_CONTA ? "inline-block" : "none";
+    $("syncFilasChk").checked = syncFilasAtivo();
+
+    let texto = "⚪ Você não está conectado";
+    if(usuarioSync){
+        texto = estadoSync === "erro"
+            ? `🔴 Sem conexão com a nuvem (${usuarioSync.email}). Tento de novo na próxima alteração.`
+            : `🟢 Conectado como ${usuarioSync.email}` +
+              (ultimaSync ? ` · atualizado às ${ultimaSync.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})}` : "");
+    }
+    $("statusSync").textContent = texto;
+
+    // aviso no topo: convida a entrar para carregar os scripts neste computador
+    $("avisoSync").style.display = (pronto && authPronta && !usuarioSync) ? "block" : "none";
+}
+
+function iniciarSync(){
+    atualizarStatusSync();
+    if(!FIREBASE_CONFIG.apiKey || typeof firebase === "undefined") return;
+
+    try{
+        firebase.initializeApp(FIREBASE_CONFIG);
+        auth = firebase.auth();
+        db = firebase.firestore();
+    }catch(e){
+        console.error(e);
+        auth = null;
+        atualizarStatusSync();
+        return;
+    }
+
+    auth.onAuthStateChanged(async user=>{
+        authPronta = true;
+
+        if(user){
+            usuarioSync = user;
+            atualizarStatusSync();
+            await iniciarNuvem();
+        }else{
+            usuarioSync = null;
+            desligarListener();
+
+            // a sessão acabou (ou a pessoa saiu): tira do computador os dados da pessoa anterior
+            if(localStorage.getItem("syncUid")){
+                limparDadosLocais();
+                location.reload();
+                return;
+            }
+        }
+
+        atualizarStatusSync();
     });
 }
- 
+
 /* ===== INTEGRAÇÃO SGP (TSMX) ===== */
- 
+
 // API REST do SGP — o sgpFetch adiciona o prefixo /api automaticamente
 const SGP_ROTAS = {
     chamado:          "/ura/chamado/",
@@ -300,7 +2228,7 @@ const SGP_ROTAS = {
     consultaCliente:  "/ura/consultacliente/",
     listaContrato:    "/ura/listacontrato/"
 };
- 
+
 // credenciais ficam só neste computador (não sobem pra nuvem)
 function cfgSGP(rascunho){
     if(rascunho){
@@ -309,7 +2237,7 @@ function cfgSGP(rascunho){
     const c = lerLS("sgpConfig", null);
     return (c && c.url && c.usuario) ? c : null;
 }
- 
+
 function abrirSGP(){
     const c = lerLS("sgpConfig", {});
     $("sgpUrl").value = c.url || "https://alternativaip.sgp.net.br";
@@ -320,9 +2248,9 @@ function abrirSGP(){
     $("menuConfig").style.display = "none";
     $("modalSGP").style.display = "flex";
 }
- 
+
 function fecharSGP(){ $("modalSGP").style.display = "none"; }
- 
+
 function salvarSGP(){
     const cfg = {url: val("sgpUrl").trim().replace(/\/+$/, ""), usuario: val("sgpUsuario").trim(), senha: $("sgpLembrar").checked ? val("sgpSenha") : ""};
     if(!cfg.url || !cfg.usuario){ alert("Preencha o endereço e o usuário do SGP."); return; }
@@ -330,21 +2258,21 @@ function salvarSGP(){
     alert("Configuração salva!");
     fecharSGP();
 }
- 
+
 // senha: usa a salva; se não houver, pede na hora (não fica gravada)
 async function sgpFetch(rota, opcoes = {}, rascunho){
     const c = cfgSGP(rascunho);
     if(!c || !c.url || !c.usuario) throw new Error("Configure a integração SGP primeiro (menu ⚙ → Integração SGP).");
- 
+
     let senha = c.senha;
     if(!senha){
         senha = prompt("Senha do SGP (" + c.usuario + "):");
         if(senha === null) throw new Error("Cancelado.");
     }
- 
+
     const headers = Object.assign({"Content-Type":"application/json"}, opcoes.headers || {});
     headers["Authorization"] = "Basic " + btoa(unescape(encodeURIComponent(c.usuario + ":" + senha)));
- 
+
     const caminho = rota.startsWith("/api") ? rota : "/api" + rota;
     const res = await fetch(c.url + caminho, Object.assign({}, opcoes, {headers}));
     let corpo = null;
@@ -352,7 +2280,7 @@ async function sgpFetch(rota, opcoes = {}, rascunho){
     if(!res.ok) throw new Error("SGP respondeu HTTP " + res.status + " em " + caminho + (corpo ? " — " + JSON.stringify(corpo).slice(0, 200) : ""));
     return corpo;
 }
- 
+
 async function testarSGP(){
     const st = $("statusSGP");
     st.textContent = "Testando…";
@@ -374,9 +2302,9 @@ async function testarSGP(){
         st.textContent = "✖ Sem resposta do SGP. " + (e.message || e) + " (se for erro de CORS/rede, o navegador pode estar bloqueando.)";
     }
 }
- 
+
 // ---- resolução de cliente/contrato e tipo de O.S. ----
- 
+
 // O SGP devolve formatos diferentes conforme o endpoint; pegamos o primeiro item útil
 function primeiroDaLista(r){
     if(Array.isArray(r)) return r;
@@ -393,7 +2321,7 @@ function primeiroDaLista(r){
     }
     return [];
 }
- 
+
 function idDe(obj, ...chaves){
     for(const k of chaves){
         const v = obj && obj[k];
@@ -401,12 +2329,12 @@ function idDe(obj, ...chaves){
     }
     return undefined;
 }
- 
+
 // Acha o cliente e o contrato pelo número do contrato digitado no painel
 async function resolverClienteSGP(contrato){
     const numero = String(contrato || "").replace(/\D/g, "");
     if(!numero) throw new Error("A O.S. precisa do campo ID Contrato preenchido para localizar o cliente no SGP.");
- 
+
     // tenta os endpoints de consulta conhecidos, um por um
     const tentativas = [
         [SGP_ROTAS.listaContrato, {method:"POST", body: JSON.stringify({contrato: numero})}],
@@ -416,7 +2344,7 @@ async function resolverClienteSGP(contrato){
         [SGP_ROTAS.clientes + "?contrato=" + encodeURIComponent(numero), {method:"GET"}],
         [SGP_ROTAS.clientes + "?numero=" + encodeURIComponent(numero), {method:"GET"}]
     ];
- 
+
     let respostas = [];
     let ultimoRetorno = "";
     let ultimoErro = "";
@@ -434,7 +2362,7 @@ async function resolverClienteSGP(contrato){
         const detalhe = ultimoRetorno ? " Última resposta do SGP: " + ultimoRetorno : (ultimoErro ? " Último erro: " + ultimoErro : "");
         throw new Error("Não consegui consultar o contrato " + numero + " no SGP (todos os métodos de busca falharam)." + detalhe);
     }
- 
+
     for(const c of respostas){
         const contratos = primeiroDaLista(c.contratos || c.contracts || c.servicos || []);
         const ct = contratos.find(x => String(idDe(x,"contrato","numero","id") ?? "") === numero)
@@ -443,11 +2371,11 @@ async function resolverClienteSGP(contrato){
         const contratoId = idDe(ct, "id", "contrato_id", "id_contrato", "contrato", "numero_contrato", "numero");
         if(clienteId !== undefined) return {cliente_id: clienteId, contrato_id: contratoId};
     }
- 
+
     const bruto = respostas.length ? JSON.stringify(respostas[0]).slice(0, 400) : "";
     throw new Error("Não encontrei o contrato " + numero + " no SGP. Confira o ID Contrato." + (bruto ? " Resposta do SGP: " + bruto : ""));
 }
- 
+
 // Lista os tipos de O.S. (filas) do SGP, com cache local
 async function listarTiposOS(){
     const cache = lerLS("sgpTiposOS", null);
@@ -457,7 +2385,7 @@ async function listarTiposOS(){
     if(lista.length) salvarLS("sgpTiposOS", lista);
     return lista;
 }
- 
+
 // A fila no SGP é o "tipo de O.S." — casa a POP do painel com o nome do tipo (ex.: Lagomar → "Visita Técnica - MCE/Lagomar")
 function escolherTipoOS(pop, tipos){
     if(!pop) return null;
@@ -468,7 +2396,7 @@ function escolherTipoOS(pop, tipos){
         || lista.find(t => p.split(/[\s\/_-]+/).some(w => w.length > 2 && nome(t).includes(w)));
     return busca(ativas) || busca(tipos) || null;
 }
- 
+
 // Lista um cadastro auxiliar do SGP (motivos, métodos, setores), com cache local
 async function listarAuxOS(rota, chaveCache){
     const cache = lerLS(chaveCache, null);
@@ -478,11 +2406,11 @@ async function listarAuxOS(rota, chaveCache){
     if(lista.length) salvarLS(chaveCache, lista);
     return lista;
 }
- 
+
 const listarMotivosOS = () => listarAuxOS(SGP_ROTAS.motivosOS, "sgpMotivosOS");
 const listarMetodosOS = () => listarAuxOS(SGP_ROTAS.metodosOS, "sgpMetodosOS");
 const listarSetoresOS = () => listarAuxOS(SGP_ROTAS.setoresOS, "sgpSetoresOS");
- 
+
 // Acha um item da lista pelo texto (ex.: "corretiva", "whatsapp", "suporte")
 function escolherPorNome(lista, termo){
     const t = String(termo).toLowerCase();
@@ -491,13 +2419,13 @@ function escolherPorNome(lista, termo){
     const busca = l => l.find(x => nome(x) === t) || l.find(x => nome(x).includes(t));
     return busca(ativos) || busca(lista) || null;
 }
- 
+
 // Monta os campos do POST /api/ura/chamado/ (form-data)
 // Documentação: ocorrência + O.S. nascem juntas; sem desativa_os/status_encerrado => O.S. aberta
 function montarChamadoOS(os, tipo, motivo, metodo, setor, usuario){
     const texto = gerarTexto("os", os);
     const codigo = x => x ? (x.codigo ?? idDe(x, "id", "tipo_id", "motivo_id", "metodo_id")) : undefined;
- 
+
     const p = new URLSearchParams();
     p.set("contrato", String(os.contrato).replace(/\D/g, ""));
     p.set("conteudo", texto);
@@ -508,10 +2436,10 @@ function montarChamadoOS(os, tipo, motivo, metodo, setor, usuario){
     if(usuario){ p.set("usuario", usuario); p.set("responsaveloc", usuario); }
     const tel = (os.valores && os.valores.whatsapp) || "";
     if(tel) p.set("contato_telefone", tel);
- 
+
     return p;
 }
- 
+
 // Diagnóstico: lista as ocorrências de um contrato e mostra o JSON cru
 async function debugOcorrencias(){
     const entrada = prompt("ID do contrato (ex.: 4206) ou pk:<id da ocorrência>:");
@@ -537,7 +2465,7 @@ async function debugOcorrencias(){
             return x;
         }
         alert("Ocorrência " + (o.numero || o.id) + ":\n\n" + JSON.stringify(filtrar(o), null, 1).slice(0, 8000));
- 
+
         // também busca a O.S. vinculada pra ver os campos dela
         try{
             const tentOS = [
@@ -575,7 +2503,7 @@ async function debugOcorrencias(){
         alert("Falhou: " + (e.message || e));
     }
 }
- 
+
 // Diagnóstico: busca uma ocorrência específica pelo pk dela
 async function debugOcorrenciaPorPk(pk){
     const tentativas = [
@@ -617,7 +2545,7 @@ async function debugOcorrenciaPorPk(pk){
     }
     alert(saida.slice(0, 14000));
 }
- 
+
 async function enviarOSProSGP(id, btn){
     const os = ordens.find(o => o.id === id);
     if(!os) return;
@@ -626,7 +2554,7 @@ async function enviarOSProSGP(id, btn){
         alert("Preencha o campo ID Contrato na O.S. para enviar ao SGP.");
         return;
     }
- 
+
     const original = btn ? btn.textContent : "";
     if(btn){ btn.disabled = true; btn.textContent = "Enviando…"; }
     let etapa = "início";
@@ -634,14 +2562,14 @@ async function enviarOSProSGP(id, btn){
         etapa = "buscando filas";
         const tipos = await listarTiposOS();
         const tipo = escolherTipoOS(os.pop, tipos);
- 
+
         etapa = "buscando cadastros";
         const [motivos, metodos, setores] = await Promise.all([listarMotivosOS(), listarMetodosOS(), listarSetoresOS()]);
         const motivo = escolherPorNome(motivos, "corretiva");
         const canal = (((os.valores && os.valores.canal) || [])[0]) || "WhatsApp";
         const metodo = escolherPorNome(metodos, /liga/i.test(canal) ? "telefone" : canal);
         const setor = escolherPorNome(setores, "suporte");
- 
+
         etapa = "criando chamado/O.S.";
         const cfg = cfgSGP();
         const body = montarChamadoOS(os, tipo, motivo, metodo, setor, cfg.usuario);
@@ -650,7 +2578,7 @@ async function enviarOSProSGP(id, btn){
             headers: {"Content-Type": "application/x-www-form-urlencoded"},
             body: body.toString()
         });
- 
+
         const protocolo = res && (res.protocolo || (res.data && res.data.protocolo));
         const aviso = [];
         if(!tipo) aviso.push("fila não identificada pela POP");
@@ -667,7 +2595,53 @@ async function enviarOSProSGP(id, btn){
         alert("Não consegui enviar pro SGP (etapa: " + etapa + "):\n" + (e.message || e));
     }
 }
- 
+
 /* ===== CARREGAR DADOS SALVOS ===== */
- 
+
 // Migração das chaves antigas (com UID) para as chaves globais
+["ordens","rotas","transferencias","categoriasScripts","scriptsDeAtendimento","personalizacao"].forEach(nome=>{
+    if(localStorage.getItem(nome)) return;
+    for(let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if(k.startsWith(nome + "_")){
+            localStorage.setItem(nome, localStorage.getItem(k));
+            break;
+        }
+    }
+});
+
+function lerLS(chave, padrao){
+    try{
+        const s = localStorage.getItem(chave);
+        return s ? JSON.parse(s) : padrao;
+    }catch(e){
+        return padrao;
+    }
+}
+
+ordens = lerLS("ordens", ordens);
+rotas = lerLS("rotas", rotas);
+transferencias = lerLS("transferencias", transferencias);
+categoriasScripts = lerLS("categoriasScripts", categoriasScripts);
+scriptsDeAtendimento = lerLS("scriptsDeAtendimento", scriptsDeAtendimento);
+personalizacao = lerLS("personalizacao", personalizacao);
+
+preferencias = lerLS("preferencias", preferencias);
+montarCFG();
+carregarModelos();
+carregarFilasCustom();
+aplicarPersonalizacao();
+aplicarLayoutAbas();
+
+
+document.addEventListener('DOMContentLoaded', function(){
+    reconstruirAbas();
+    renderizarAbasScripts();
+    renderizarScripts();
+    inicializarPeriodoAutomatico();
+    iniciarSync();
+});
+</script>
+
+</body>
+</html>
