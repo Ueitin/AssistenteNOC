@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html>             
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -803,7 +803,7 @@ const MODELOS_PADRAO = {
         {id:"ref",      tipo:"texto", rotulo:"Ref."},
         {id:"ultima",   tipo:"texto", rotulo:"Última O.S."},
         {id:"whatsapp", tipo:"texto", rotulo:"Contato WhatsApp"},
-        {id:"canal",    tipo:"opcoes", rotulo:"Contato via", opcoes:["WhatsApp","Ligação"], unica:true, estilo:"valor"}
+        {id:"canal",    tipo:"opcoes", rotulo:"Contato via", opcoes:["WhatsApp","Ligação"], unica:true, estilo:"valor", ocultoTexto:true}
     ]},
     rota: { maiusculas:true, campos:[
         {id:"cabecalho", tipo:"fixo",  texto:"ROTA DOWN"},
@@ -1093,7 +1093,6 @@ function definirDados(tipo, arr){
 }
 
 // Aceita o formato antigo (só a lista de campos) e o novo ({campos, maiusculas})
-// Aceita o formato antigo (só a lista de campos) e o novo ({campos, maiusculas})
 function carregarModelos(){
     Object.keys(CFG).forEach(t=>{
         if(CFG[t].custom){
@@ -1141,6 +1140,7 @@ function gerarTexto(tipo, item, modelo){
     const linhas = [];
 
     m.campos.forEach(c=>{
+        if(c.ocultoTexto) return;
         let parte;
 
         if(c.tipo === "fixo"){
@@ -1578,7 +1578,7 @@ function alternarGerenciamento(){
     const abrir = card.style.display === "none";
     card.style.display = abrir ? "block" : "none";
     $("btnGerenciar").classList.toggle("aberto", abrir);
-    card.scrollIntoView({behavior:"smooth", block:"nearest"});
+    if(abrir) card.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 
 function mostrarGerenciamento(tipo){
@@ -1657,7 +1657,8 @@ function renderizarScripts(){
 }
 
 function adicionarScript(){
-    const categoria = val("novaCategoriaScript");
+    // na edição, a categoria é sempre a que está aberta na tela (ignora o select)
+    const categoria = editandoScript !== null ? categoriaScriptAtual : val("novaCategoriaScript");
     const texto = val("novoScriptTexto").trim();
 
     if(!texto){ alert("Por favor, digite o texto do script."); return; }
@@ -1779,7 +1780,8 @@ function montarBackup(sec, atualizadoEm){
     if(sec.scripts){ b.categoriasScripts = categoriasScripts; b.scriptsDeAtendimento = scriptsDeAtendimento; }
     // modelos das abas criadas pela pessoa vão junto das preferências (dentro de cada aba)
     if(sec.modelos){ b.modelos = Object.fromEntries(Object.entries(modelos).filter(([k]) => BASES[k])); }
-    if(sec.cores){ b.personalizacao = personalizacao; b.preferencias = preferencias; }
+    // preferências também levam os modelos das abas criadas pela pessoa
+    if(sec.cores || sec.modelos){ b.personalizacao = personalizacao; b.preferencias = preferencias; }
     if(sec.filas){ b.ordens = ordens; b.rotas = rotas; b.transferencias = transferencias; b.filasCustom = filasCustom; }
     return b;
 }
@@ -1820,8 +1822,9 @@ function aplicarBackup(b, sec, modo){
     }
 
     // aparência e abas primeiro: as abas definem quais modelos e filas existem
-    if(sec.cores){
-        if(b.personalizacao){
+    // (preferências entram junto quando modelos são importados: abas criadas guardam o modelo)
+    if(sec.cores || sec.modelos){
+        if(sec.cores && b.personalizacao){
             personalizacao = clonar(b.personalizacao);
             salvarLS("personalizacao", personalizacao);
         }
@@ -2429,10 +2432,15 @@ function montarChamadoOS(os, tipo, motivo, metodo, setor, usuario){
     const p = new URLSearchParams();
     p.set("contrato", String(os.contrato).replace(/\D/g, ""));
     p.set("conteudo", texto);
-    if(tipo)   p.set("ocorrenciatipo", String(codigo(tipo)));
-    if(motivo) p.set("motivoos", String(codigo(motivo)));
-    if(metodo) p.set("metodo", String(codigo(metodo)));
-    if(setor)  p.set("setor", String(idDe(setor, "id", "setor_id")));
+    p.set("conteudolimpo", "1");
+    const codTipo = tipo && codigo(tipo);
+    const codMotivo = motivo && codigo(motivo);
+    const codMetodo = metodo && codigo(metodo);
+    const idSetor = setor && idDe(setor, "id", "setor_id");
+    if(codTipo !== undefined && codTipo !== null && codTipo !== "")   p.set("ocorrenciatipo", String(codTipo));
+    if(codMotivo !== undefined && codMotivo !== null && codMotivo !== "") p.set("motivoos", String(codMotivo));
+    if(codMetodo !== undefined && codMetodo !== null && codMetodo !== "") p.set("metodo", String(codMetodo));
+    if(idSetor !== undefined && idSetor !== null && idSetor !== "")  p.set("setor", String(idSetor));
     if(usuario){ p.set("usuario", usuario); p.set("responsaveloc", usuario); }
     const tel = (os.valores && os.valores.whatsapp) || "";
     if(tel) p.set("contato_telefone", tel);
@@ -2566,7 +2574,8 @@ async function enviarOSProSGP(id, btn){
         etapa = "buscando cadastros";
         const [motivos, metodos, setores] = await Promise.all([listarMotivosOS(), listarMetodosOS(), listarSetoresOS()]);
         const motivo = escolherPorNome(motivos, "corretiva");
-        const canal = (((os.valores && os.valores.canal) || [])[0]) || "WhatsApp";
+        const canalRaw = os.valores && os.valores.canal;
+        const canal = (Array.isArray(canalRaw) ? canalRaw[0] : canalRaw) || "WhatsApp";
         const metodo = escolherPorNome(metodos, /liga/i.test(canal) ? "telefone" : canal);
         const setor = escolherPorNome(setores, "suporte");
 
@@ -2578,6 +2587,11 @@ async function enviarOSProSGP(id, btn){
             headers: {"Content-Type": "application/x-www-form-urlencoded"},
             body: body.toString()
         });
+
+        // o SGP responde status:0 com msg quando recusa o chamado
+        if(res && res.status !== undefined && String(res.status) !== "1"){
+            throw new Error("SGP recusou o chamado: " + (res.msg || res.message || JSON.stringify(res).slice(0, 200)));
+        }
 
         const protocolo = res && (res.protocolo || (res.data && res.data.protocolo));
         const aviso = [];
