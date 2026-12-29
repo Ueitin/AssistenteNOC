@@ -122,6 +122,9 @@ button:focus-visible{outline:2px solid var(--cor-destaque);outline-offset:2px}
 .item{background:var(--cor-bloco);color:var(--texto-bloco);padding:14px;border-radius:12px;margin-bottom:12px;border:1px solid var(--borda);border-left:3px solid var(--borda);transition:opacity .2s}
 .status-pendente{border-left-color:var(--pendente)}
 .status-lancada{border-left-color:var(--lancada);opacity:.7}
+.item-atrasado{border-left-color:var(--perigo)}
+.badge-atraso{background:var(--perigo);color:#fff;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700}
+.badge-sgp{background:var(--lancada);color:#fff;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700}
 .item-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
 .info-esquerda{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .badge-id{background:var(--hover);padding:3px 9px;border-radius:6px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -206,8 +209,8 @@ button:focus-visible{outline:2px solid var(--cor-destaque);outline-offset:2px}
 }
 
 /* ===== Janelas ===== */
-#modalPersonalizacao,#modalModelo,#modalSync,#modalAbas,#modalSGP{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(3px);padding:16px}
-#modalPersonalizacao .card,#modalModelo .card,#modalSync .card,#modalAbas .card,#modalSGP .card{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#modalPersonalizacao,#modalModelo,#modalSync,#modalAbas,#modalSGP,#modalAcomp,#modalDebug{background:rgba(0,0,0,.55)!important;backdrop-filter:blur(3px);padding:16px}
+#modalPersonalizacao .card,#modalModelo .card,#modalSync .card,#modalAbas .card,#modalSGP .card,#modalAcomp .card,#modalDebug .card{box-shadow:0 20px 50px rgba(0,0,0,.35)}
 #avisoSync{background:var(--cor-bloco)!important;color:var(--texto-site)!important;border:1px solid var(--borda);border-radius:10px!important;padding:8px 12px!important;font-size:13px!important;margin-bottom:16px!important}
 
 /* ===== Tema claro ===== */
@@ -216,12 +219,52 @@ button:focus-visible{outline:2px solid var(--cor-destaque);outline-offset:2px}
     --texto-site:#1b1f27;--texto-card:#1b1f27;--texto-bloco:#1b1f27;--texto-abas:#1b1f27;
     --borda:rgba(60,64,80,.16);--hover:rgba(60,64,80,.07);--campo:rgba(60,64,80,.045);
 }
-.light-mode .menu-config,.light-mode #modalPersonalizacao .card,.light-mode #modalModelo .card,.light-mode #modalSync .card,.light-mode #modalAbas .card,.light-mode #modalSGP .card{box-shadow:0 10px 30px rgba(20,24,40,.14)}
+.light-mode .menu-config,.light-mode #modalPersonalizacao .card,.light-mode #modalModelo .card,.light-mode #modalSync .card,.light-mode #modalAbas .card,.light-mode #modalSGP .card,.light-mode #modalAcomp .card{box-shadow:0 10px 30px rgba(20,24,40,.14)}
 
 /* ===== Responsivo e acessibilidade ===== */
 @media(max-width:900px){.container{grid-template-columns:1fr}}
 @media(max-width:600px){body{padding:16px 14px 40px}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Acompanhamento ===== */
+.acomp-kpi{background:var(--cor-bloco);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+.acomp-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kpi-cor,#4a7dff)}
+.acomp-kpi .kpi-num{font-size:26px;font-weight:800;line-height:1.15;color:var(--kpi-cor,#4a7dff)}
+.acomp-kpi .kpi-rot{font-size:12px;opacity:.65;margin-top:2px}
+.acomp-tabela{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.acomp-tabela th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.55;padding:8px 10px;border-bottom:1px solid var(--borda);text-align:left;white-space:nowrap}
+.acomp-tabela td{padding:9px 10px;border-bottom:1px solid var(--borda);vertical-align:top}
+.acomp-tabela tbody tr{transition:background .12s}
+.acomp-tabela tbody tr:hover{background:var(--hover)}
+.acomp-tabela tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill-aberta{background:color-mix(in srgb,var(--pendente) 16%,transparent);color:var(--pendente)}
+.pill-encerrada{background:color-mix(in srgb,var(--lancada) 16%,transparent);color:var(--lancada)}
+.pill-outro{background:var(--hover);opacity:.75}
+.acomp-scroll{border:1px solid var(--borda);border-radius:10px;}
+.acomp-tabela thead th{position:sticky;top:0;background:var(--cor-fundo);z-index:2;backdrop-filter:blur(4px)}
+.acomp-tabela td.protocolo{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.02em}
+.acomp-wrap td:first-child,.acomp-wrap th:first-child{padding-left:14px}
+.acomp-wrap td:last-child,.acomp-wrap th:last-child{padding-right:14px}
+.graf-filtro{position:relative;display:inline-block;margin-bottom:14px}
+.graf-filtro>button{background:var(--hover);border:1px solid var(--borda);border-radius:8px;padding:5px 9px;cursor:pointer;color:var(--texto);opacity:.7;transition:opacity .15s}
+.graf-filtro>button:hover{opacity:1}
+.graf-filtro>button.ativo{opacity:1;border-color:var(--acento,#4a7dff);color:var(--acento,#4a7dff)}
+.graf-menu{display:none;position:fixed;z-index:2000;background:var(--cor-fundo);border:1px solid var(--borda);border-radius:10px;padding:8px 12px;min-width:180px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.graf-menu.open{display:block}
+.graf-menu label{display:flex;align-items:center;gap:8px;padding:4px 2px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.acomp-sug{display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:320px;background:var(--cor-fundo);border:1px solid var(--borda);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.22);z-index:50;max-height:230px;overflow-y:auto}
+.acomp-sug.open{display:block}
+.acomp-sug-item{padding:7px 12px;font-size:13px;cursor:pointer;color:var(--texto-site);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acomp-sug-item:hover{background:var(--hover)}
+.acomp-filtros input,.acomp-filtros select{font-family:inherit;font-size:13px;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--borda);background:var(--cor-fundo);color:var(--texto-site);box-sizing:border-box}
+.acomp-filtros input:focus,.acomp-filtros select:focus{outline:none;border-color:var(--acento,#4a7dff)}
+.acomp-filtros .mini-btn{height:34px;display:inline-flex;align-items:center}
+.acomp-chip{display:inline-flex;align-items:center;gap:2px;height:34px;border:1px solid var(--borda);border-radius:999px;padding:0 5px 0 10px;background:var(--hover);position:relative;box-sizing:border-box}
+.acomp-chip select{border:none;background:transparent;color:var(--texto-site);font-size:12px;padding:0 2px;cursor:pointer}
+.acomp-chip input{border:none;background:transparent;color:var(--texto-site);font-size:12.5px;padding:2px 4px;width:105px;outline:none}
+.acomp-chip .bc-del{border:none;background:transparent;color:inherit;opacity:.5;cursor:pointer;font-size:13px;padding:1px 6px;border-radius:50%;line-height:1}
+.acomp-chip .bc-del:hover{opacity:1;background:var(--borda)}
 </style>
 </head>
 <body>
@@ -243,6 +286,7 @@ button:focus-visible{outline:2px solid var(--cor-destaque);outline-offset:2px}
 <button onclick="abrirAbas()">Abas e layout</button>
 <button onclick="abrirModelos()">Modelos de texto</button>
 <button onclick="abrirSGP()">Integração SGP</button>
+<button onclick="abrirAcompanhamento()">📊 Acompanhamento</button>
 <button onclick="abrirSync()">Conta e backup</button>
 </div>
 </div>
@@ -473,10 +517,16 @@ Escrever os nomes dos campos em MAIÚSCULAS no texto
 <div id="modalSGP" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
 <div class="card" style="max-width:520px;width:92%;max-height:90vh;overflow-y:auto;">
 <h2>🔌 Integração SGP</h2>
-<p style="margin:10px 0 18px;font-size:14px;opacity:.8;line-height:1.5;">Conecte o Assistente NOC ao SGP da empresa para enviar as O.S. direto de lá. Cada operador usa o <b>próprio login e senha</b> do SGP — ficam salvos só neste computador.</p>
+<p style="margin:10px 0 18px;font-size:14px;opacity:.8;line-height:1.5;">Conecte o Assistente NOC ao SGP para criar O.S. sem sair do painel. <b>Faça isso uma vez por computador</b>, usando o mesmo usuário e senha que você usa para entrar no SGP.</p>
 
 <div class="subcard">
-<h3 class="subtitulo">Conexão</h3>
+<h3 class="subtitulo">Conexão — passo a passo</h3>
+<p style="font-size:13px;opacity:.85;line-height:1.7;margin:0 0 10px;">
+1️⃣ Confira o <b>endereço</b> (já vem preenchido)<br>
+2️⃣ Digite seu <b>usuário</b> e <b>senha</b> do SGP<br>
+3️⃣ Clique em <b>Testar conexão</b> — precisa aparecer ✔<br>
+4️⃣ Clique em <b>Salvar</b>
+</p>
 <div class="campo"><label>Endereço do SGP</label><input type="text" id="sgpUrl" placeholder="https://alternativaip.sgp.net.br"></div>
 <div class="campo"><label>Usuário do SGP</label><input type="text" id="sgpUsuario" autocomplete="username"></div>
 <div class="campo"><label>Senha do SGP</label><input type="password" id="sgpSenha" autocomplete="current-password"></div>
@@ -485,20 +535,67 @@ Escrever os nomes dos campos em MAIÚSCULAS no texto
 <div class="acoes" style="align-items:center;">
 <button class="salvar" onclick="salvarSGP()">Salvar</button>
 <button class="btn-secundario" onclick="testarSGP()">Testar conexão</button>
-<button class="mini-btn" onclick="debugOcorrencias()" title="Diagnóstico">Debug</button>
 <button class="limpar" style="margin-left:0;" onclick="fecharSGP()">Fechar</button>
 </div>
 </div>
 
 <div class="subcard">
-<h3 class="subtitulo">Envio de O.S.</h3>
-<p style="font-size:13px;opacity:.8;line-height:1.5;">Nas O.S. da fila aparece o botão <b>"Enviar pro SGP"</b>. Ele cria a ordem de serviço no SGP com os dados preenchidos no Assistente NOC.</p>
-<p style="font-size:12px;opacity:.6;margin-top:8px;">⚠️ O mapeamento dos campos do SGP está sendo ajustado — se o envio falhar, me avise o erro que aparece.</p>
+<h3 class="subtitulo">Como enviar uma O.S.</h3>
+<p style="font-size:13px;opacity:.8;line-height:1.5;margin:0;">Depois de conectado, cada O.S. preenchida mostra o botão <b>"Enviar pro SGP"</b>. Um clique cria a ordem de serviço no SGP com contrato, descrição, fila e contato já preenchidos — depois é só conferir lá.</p>
+<p style="font-size:12px;opacity:.6;margin-top:8px;">⚠️ Se o envio der erro, anote a mensagem que aparece e avise o responsável. Sua O.S. continua salva aqui, nada se perde.</p>
 </div>
 </div>
 </div>
 
 </div>
+
+<!-- ACOMPANHAMENTO (só supervisão) -->
+<div id="modalAcomp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:1280px;width:96%;max-height:90vh;overflow-y:auto;">
+<h2>📊 Acompanhamento</h2>
+<div class="subcard" style="margin-bottom:12px;">
+<div class="acomp-filtros" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+<div><label style="font-size:11px;opacity:.65;display:block;margin-bottom:3px;">Busca</label>
+<input type="text" id="acompBusca" class="input-pesquisa" placeholder="Buscar em tudo…" oninput="renderAcompanhamento()" style="width:200px;"></div>
+<div id="acompBuscas" style="display:contents;"></div>
+<button class="mini-btn" onclick="addBuscaRow()" title="Adicionar filtro" style="margin-bottom:1px;">＋</button>
+<div><label style="font-size:11px;opacity:.65;display:block;margin-bottom:3px;">Abertas de</label>
+<input type="date" id="acompDataIni" onchange="renderAcompanhamento()"></div>
+<div><label style="font-size:11px;opacity:.65;display:block;margin-bottom:3px;">até</label>
+<input type="date" id="acompDataFim" onchange="renderAcompanhamento()"></div>
+<div><label style="font-size:11px;opacity:.65;display:block;margin-bottom:3px;">Status</label>
+<select id="acompStatus" onchange="renderAcompanhamento()" style="font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--borda);background:var(--cor-fundo);color:var(--texto-site);">
+<option value="">Todos</option><option value="PENDENTE">Pendentes</option><option value="LANÇADA">Lançadas</option><option value="EXCLUIDA">Excluídas</option>
+</select></div>
+<div><label style="font-size:11px;opacity:.65;display:block;margin-bottom:3px;">Tipo / Problema</label>
+<input type="text" id="acompTipo" placeholder="Ex.: 711 ou 614/624" onkeyup="renderAcompanhamento()" style="width:150px;"></div>
+<button class="mini-btn" onclick="limparFiltroAcomp()" style="margin-bottom:1px;">Limpar filtros</button>
+</div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;">
+<button class="mini-btn" id="btnStatusSGP" onclick="consultarStatusSGP()">🔄 Atualizar status no SGP</button>
+<span id="statusAcompSGP" style="font-size:12px;opacity:.7;"></span>
+</div>
+</div>
+<div id="corpoAcomp"></div>
+<div class="acoes" style="margin-top:14px;"><button class="limpar" style="margin-left:0;" onclick="fecharAcompanhamento()">Fechar</button></div>
+</div>
+</div>
+
+<!-- DETALHE SGP (debug do acompanhamento) -->
+<div id="modalDebug" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;justify-content:center;align-items:center;">
+<div class="card" style="max-width:780px;width:94%;max-height:88vh;display:flex;flex-direction:column;">
+<h2 id="tituloDebug">🔍 Detalhe SGP</h2>
+<textarea id="txtDebug" readonly style="flex:1;min-height:320px;width:100%;font-family:monospace;font-size:12px;line-height:1.5;white-space:pre;resize:none;"></textarea>
+<div class="acoes" style="margin-top:10px;">
+<button class="salvar" onclick="copiarDebug()">📋 Copiar tudo</button>
+<button class="limpar" style="margin-left:0;" onclick="fecharDebug()">Fechar</button>
+</div>
+</div>
+</div>
+
+<footer style="text-align:center;padding:18px 10px 26px;font-size:12px;opacity:.45;letter-spacing:.3px;">
+Assistente NOC · Desenvolvido por <b>Welington Ribeiro</b> · © 2026
+</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -843,7 +940,7 @@ const MODELO_NOVO = {maiusculas:false, campos:[{id:"info", tipo:"texto", rotulo:
 
 // Preferências pessoais (sincronizam com a conta): posição das abas e lista de abas
 let preferencias = {layoutAbas:"topo", abas:null};
-let abaAtual = "scripts";
+let abaAtual = localStorage.getItem("abaAtual") || "scripts";
 let filasCustom = {};   // fila de cada aba criada pela pessoa
 let CFG = {};
 
@@ -917,6 +1014,7 @@ function trocarAba(id){
     const abas = getAbas();
     if(!abas.find(a => a.id === id)) id = abas[0].id;
     abaAtual = id;
+    localStorage.setItem("abaAtual", id);
 
     $("paginaScripts").style.display = id === "scripts" ? "block" : "none";
     document.querySelectorAll(".pagina-form").forEach(p => p.style.display = p.id === "pagina_" + id ? "block" : "none");
@@ -1221,18 +1319,30 @@ function lerValores(tipo){
 
 /* ----- Fila (salvar, editar, status, copiar...) ----- */
 
+function fmtTempo(min){
+    if(min < 60) return min + "min";
+    const h = Math.floor(min/60), m = min % 60;
+    return h + "h" + (m ? m + "min" : "");
+}
+
 function itemHTML(tipo, x){
     const cfg = CFG[tipo];
-    const cl = x.status === "PENDENTE" ? "status-pendente" : x.status === "LANÇADA" ? "status-lancada" : "";
+    const idadeMin = Math.max(0, Math.floor((Date.now() - (x.id || Date.now())) / 60000));
+    const atrasado = x.status === "PENDENTE" && idadeMin > 30;
+    const cl = (x.status === "PENDENTE" ? "status-pendente" : x.status === "LANÇADA" ? "status-lancada" : "")
+             + (atrasado ? " item-atrasado" : "");
     const extra = cfg.chamado
         ? `<button class="btn-discord" onclick="copiarChamadoOS(${x.id})">Copiar chamado</button>` : "";
     const extraSGP = tipo === "os"
         ? `<button class="btn-sgp" onclick="enviarOSProSGP(${x.id}, this)">Enviar pro SGP</button>` : "";
+    const badgeAtraso = atrasado ? `<div class="badge-atraso">⏰ ${fmtTempo(idadeMin)}</div>` : "";
+    const badgeSGP = x.protocoloSGP ? `<div class="badge-sgp">SGP ✔ ${escaparHTML(x.protocoloSGP)}</div>` : "";
 
     return `
     <div class="item ${cl}">
         <div class="item-topo"><div class="info-esquerda">
             <div class="badge-id">#${escaparHTML(cfg.badge(x)) || "SEM ID"}</div>
+            ${badgeAtraso}${badgeSGP}
             <div class="status-box"><input type="checkbox" ${x.status === "PENDENTE" ? "checked" : ""} onclick="alterarStatus('${tipo}', ${x.id}, 'PENDENTE')"><label>Pendente</label></div>
             <div class="status-box"><input type="checkbox" ${x.status === "LANÇADA" ? "checked" : ""} onclick="alterarStatus('${tipo}', ${x.id}, 'LANÇADA')"><label>${cfg.lancada}</label></div>
         </div></div>
@@ -1250,7 +1360,7 @@ function itemHTML(tipo, x){
 function renderizar(tipo){
     const cfg = CFG[tipo];
     if(!cfg) return;
-    let arr = dados(tipo);
+    let arr = dados(tipo).filter(x => !x.excluidaEm);
 
     if(cfg.pesquisa){
         const pesquisa = val(cfg.pesquisaId).toLowerCase().trim();
@@ -1279,7 +1389,7 @@ function salvar(tipo){
     if(editando[tipo]){
         arr = arr.map(x => x.id === editando[tipo] ? {...x, ...novo} : x);
     }else{
-        arr.unshift({id: Date.now(), ...novo, status: "PENDENTE"});
+        arr.unshift({id: Date.now(), ...novo, status: "PENDENTE", criadoPor: (cfgSGP() || {}).usuario || ""});
     }
 
     definirDados(tipo, arr);
@@ -1322,8 +1432,11 @@ function alterarStatus(tipo, id, status){
 }
 
 function limparLancadas(tipo){
-    if(!confirm("Deseja remover todos os itens lançados?")) return;
-    const arr = dados(tipo).filter(x => x.status !== "LANÇADA");
+    if(!confirm("Remover os itens lançados da fila? Eles continuam visíveis no Acompanhamento.")) return;
+    const agora = Date.now();
+    const quem = (cfgSGP() || {}).usuario || "";
+    const arr = dados(tipo);
+    arr.forEach(x => { if(x.status === "LANÇADA" && !x.excluidaEm){ x.excluidaEm = agora; x.excluidaPor = quem; } });
     definirDados(tipo, arr);
     salvarLS(CFG[tipo].ls, arr);
     renderizar(tipo);
@@ -1340,7 +1453,12 @@ function copiarChamadoOS(id){
 }
 
 function excluir(tipo, id){
-    const arr = dados(tipo).filter(x => x.id !== id);
+    // exclusão suave: sai da fila de trabalho mas permanece no histórico do Acompanhamento
+    const arr = dados(tipo);
+    const alvo = arr.find(x => x.id === id);
+    if(!alvo) return;
+    alvo.excluidaEm = Date.now();
+    alvo.excluidaPor = (cfgSGP() || {}).usuario || alvo.criadoPor || "";
     definirDados(tipo, arr);
     salvarLS(CFG[tipo].ls, arr);
     renderizar(tipo);
@@ -2262,24 +2380,50 @@ function salvarSGP(){
     fecharSGP();
 }
 
+// senha digitada na hora fica guardada só nesta aba (evita pedir a cada chamada)
+let sgpSenhaSessao = null;
+function dormir(ms){ return new Promise(r => setTimeout(r, ms)); }
+
 // senha: usa a salva; se não houver, pede na hora (não fica gravada)
 async function sgpFetch(rota, opcoes = {}, rascunho){
     const c = cfgSGP(rascunho);
     if(!c || !c.url || !c.usuario) throw new Error("Configure a integração SGP primeiro (menu ⚙ → Integração SGP).");
 
-    let senha = c.senha;
+    let senha = c.senha || sgpSenhaSessao;
     if(!senha){
         senha = prompt("Senha do SGP (" + c.usuario + "):");
         if(senha === null) throw new Error("Cancelado.");
+        sgpSenhaSessao = senha;
     }
 
     const headers = Object.assign({"Content-Type":"application/json"}, opcoes.headers || {});
     headers["Authorization"] = "Basic " + btoa(unescape(encodeURIComponent(c.usuario + ":" + senha)));
 
     const caminho = rota.startsWith("/api") ? rota : "/api" + rota;
-    const res = await fetch(c.url + caminho, Object.assign({}, opcoes, {headers}));
-    let corpo = null;
-    try{ corpo = await res.json(); }catch(e){}
+    const op = Object.assign({}, opcoes);
+    const semRetry = !!op.semRetry;   // ex.: criação de chamado — retry poderia duplicar a O.S.
+    delete op.semRetry;
+
+    // tenta 2x em falhas de rede ou respostas instáveis do SGP (429/5xx)
+    let res = null, corpo = null, ultimoErro = null;
+    const maxTent = semRetry ? 1 : 2;
+    for(let tent = 0; tent < maxTent; tent++){
+        res = null; corpo = null;
+        try{
+            res = await fetch(c.url + caminho, Object.assign({signal: AbortSignal.timeout(25000)}, op, {headers}));
+            try{ corpo = await res.json(); }catch(e){}
+            if(res.status === 429 || res.status >= 500){
+                ultimoErro = new Error("SGP respondeu HTTP " + res.status + " em " + caminho);
+                await dormir(1500);
+                continue;
+            }
+            break;
+        }catch(e){
+            ultimoErro = e;
+            await dormir(1500);
+        }
+    }
+    if(!res) throw ultimoErro || new Error("Sem resposta do SGP.");
     if(!res.ok) throw new Error("SGP respondeu HTTP " + res.status + " em " + caminho + (corpo ? " — " + JSON.stringify(corpo).slice(0, 200) : ""));
     return corpo;
 }
@@ -2290,10 +2434,11 @@ async function testarSGP(){
     try{
         const c = cfgSGP(true);
         if(!c.url || !c.usuario){ st.textContent = "Preencha endereço e usuário."; return; }
-        let senha = c.senha;
+        let senha = c.senha || sgpSenhaSessao;
         if(!senha){
             senha = prompt("Senha do SGP (" + c.usuario + "):");
             if(senha === null){ st.textContent = ""; return; }
+            sgpSenhaSessao = senha;
         }
         const res = await fetch(c.url + "/api" + SGP_ROTAS.tiposOS, {headers:{"Authorization":"Basic "+btoa(unescape(encodeURIComponent(c.usuario+":"+senha)))}});
         if(res.status === 401 || res.status === 403){
@@ -2448,113 +2593,14 @@ function montarChamadoOS(os, tipo, motivo, metodo, setor, usuario){
     return p;
 }
 
-// Diagnóstico: lista as ocorrências de um contrato e mostra o JSON cru
-async function debugOcorrencias(){
-    const entrada = prompt("ID do contrato (ex.: 4206) ou pk:<id da ocorrência>:");
-    if(!entrada) return;
-    const pkM = entrada.trim().match(/^pk:(\d+)$/i);
-    if(pkM){ debugOcorrenciaPorPk(pkM[1]); return; }
-    const contrato = entrada;
-    try{
-        const r = await sgpFetch(SGP_ROTAS.ocorrencias, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: new URLSearchParams({contrato: String(contrato).replace(/\D/g,"")}).toString()});
-        const lista = primeiroDaLista(r);
-        if(!lista.length){ alert("Nenhuma ocorrência encontrada. Resposta: " + JSON.stringify(r).slice(0,500)); return; }
-        const o = lista[0];
-        const RE = /protocolo|tipo|motivo|setor|origem|metodo|status|numero|prioridade|conteudo|observa|os_id|ordem|servico/i;
-        function filtrar(x){
-            if(Array.isArray(x)) return x.map(filtrar);
-            if(x && typeof x === "object"){
-                const r = {};
-                Object.keys(x).forEach(k => {
-                    if(RE.test(k)) r[k] = filtrar(x[k]);
-                });
-                return r;
-            }
-            return x;
-        }
-        alert("Ocorrência " + (o.numero || o.id) + ":\n\n" + JSON.stringify(filtrar(o), null, 1).slice(0, 8000));
-
-        // também busca a O.S. vinculada pra ver os campos dela
-        try{
-            const tentOS = [
-                {contrato_id: String(contrato).replace(/\D/g,"")},
-                {contrato: String(contrato).replace(/\D/g,"")}
-            ];
-            try{
-                const cli = await resolverClienteSGP(contrato);
-                if(cli && cli.cliente_id !== undefined) tentOS.push({cliente_id: String(cli.cliente_id)});
-            }catch(e3){}
-            let osLista = [];
-            let r2 = null;
-            for(const params of tentOS){
-                try{
-                    r2 = await sgpFetch(SGP_ROTAS.osList, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: new URLSearchParams(params).toString()});
-                    osLista = primeiroDaLista(r2);
-                    if(osLista.length) break;
-                }catch(e4){}
-            }
-            // fallback: lista geral e filtra pelo contrato aqui
-            if(!osLista.length){
-                try{
-                    r2 = await sgpFetch(SGP_ROTAS.osList, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: ""});
-                    const todas = primeiroDaLista(r2);
-                    osLista = todas.filter(x => String(x.contrato_id ?? x.contrato ?? "") === String(contrato).replace(/\D/g,""));
-                }catch(e5){}
-            }
-            if(osLista.length){
-                alert("O.S. mais recente:\n\n" + JSON.stringify(filtrar(osLista[0]), null, 1).slice(0, 8000));
-            }else{
-                alert("Lista de O.S. veio vazia. Resposta: " + JSON.stringify(r2).slice(0, 800));
-            }
-        }catch(e2){ alert("Consulta de O.S. falhou: " + (e2.message || e2)); }
-    }catch(e){
-        alert("Falhou: " + (e.message || e));
-    }
-}
-
-// Diagnóstico: busca uma ocorrência específica pelo pk dela
-async function debugOcorrenciaPorPk(pk){
-    const tentativas = [
-        ["POST /ura/ocorrencia/list/ {pk}", SGP_ROTAS.ocorrencias, {pk: pk}],
-        ["POST /ura/ocorrencia/list/ {id}", SGP_ROTAS.ocorrencias, {id: pk}],
-        ["POST /ura/ocorrencia/list/ {ocorrencia_pk}", SGP_ROTAS.ocorrencias, {ocorrencia_pk: pk}],
-        ["POST /ura/ocorrencia/list/ {numero}", SGP_ROTAS.ocorrencias, {numero: pk}],
-        ["GET /ura/ocorrencia/list/?pk=", SGP_ROTAS.ocorrencias + "?pk=" + pk, null]
-    ];
-    const RE = /protocolo|numero|tipo|motivo|setor|origem|metodo|status|conteudo|observa|externo|servico|os_|ordem|agendamento|contato/i;
-    function filtrar(x){
-        if(Array.isArray(x)) return x.map(filtrar);
-        if(x && typeof x === "object"){
-            const r = {};
-            Object.keys(x).forEach(k => {
-                if(RE.test(k)) r[k] = filtrar(x[k]);
-            });
-            return r;
-        }
-        return x;
-    }
-    let saida = "Ocorrência pk " + pk + ":\n\n";
-    for(const [nome, rota, params] of tentativas){
-        try{
-            const op = params
-                ? {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: new URLSearchParams(params).toString()}
-                : {};
-            const r = await sgpFetch(rota, op);
-            const lista = primeiroDaLista(r);
-            const alvo = lista.find(x => String(x.id) === String(pk) || String(x.pk) === String(pk)) || lista[0];
-            saida += "== " + nome + " ==\n";
-            saida += lista.length
-                ? JSON.stringify(filtrar(alvo), null, 1).slice(0, 4000)
-                : JSON.stringify(r).slice(0, 800);
-            saida += "\n\n";
-        }catch(e){
-            saida += "== " + nome + " == ERRO: " + (e.message || e) + "\n\n";
-        }
-    }
-    alert(saida.slice(0, 14000));
-}
+// Trava global: só um envio pro SGP por vez (evita O.S. duplicada por clique repetido)
+let enviandoSGP = false;
 
 async function enviarOSProSGP(id, btn){
+    if(enviandoSGP){
+        alert("Já existe um envio pro SGP em andamento — aguarde terminar para não duplicar a O.S.");
+        return;
+    }
     const os = ordens.find(o => o.id === id);
     if(!os) return;
     if(!cfgSGP()){ abrirSGP(); return; }
@@ -2563,20 +2609,34 @@ async function enviarOSProSGP(id, btn){
         return;
     }
 
+    // aviso de O.S. duplicada: mesmo contrato já tem item na fila
+    const contratoDig = String(os.contrato).replace(/\D/g, "");
+    const outras = ordens.filter(o => o.id !== id && String(o.contrato || "").replace(/\D/g, "") === contratoDig);
+    if(outras.length){
+        const resumo = outras.map(o => o.status === "LANÇADA" ? "lançada" : "pendente").join(", ");
+        if(!confirm("Já existe(m) " + outras.length + " O.S. para o contrato " + contratoDig + " (" + resumo + ").\n\nEnviar mesmo assim?")) return;
+    }
+
     const original = btn ? btn.textContent : "";
-    if(btn){ btn.disabled = true; btn.textContent = "Enviando…"; }
+    enviandoSGP = true;
+    document.querySelectorAll(".btn-sgp").forEach(b => b.disabled = true);
+    if(btn){ btn.textContent = "Enviando…"; }
     let etapa = "início";
+    let sucessoEnvio = false;
     try{
         etapa = "buscando filas";
         const tipos = await listarTiposOS();
         const tipo = escolherTipoOS(os.pop, tipos);
 
         etapa = "buscando cadastros";
-        const [motivos, metodos, setores] = await Promise.all([listarMotivosOS(), listarMetodosOS(), listarSetoresOS()]);
+        const motivos = await listarMotivosOS();
+        const metodos = await listarMetodosOS();
+        const setores = await listarSetoresOS();
         const motivo = escolherPorNome(motivos, "corretiva");
         const canalRaw = os.valores && os.valores.canal;
         const canal = (Array.isArray(canalRaw) ? canalRaw[0] : canalRaw) || "WhatsApp";
-        const metodo = escolherPorNome(metodos, /liga/i.test(canal) ? "telefone" : canal);
+        const metodo = escolherPorNome(metodos, /liga/i.test(canal) ? "telefone" : canal)
+                    || escolherPorNome(metodos, canal);
         const setor = escolherPorNome(setores, "suporte");
 
         etapa = "criando chamado/O.S.";
@@ -2585,7 +2645,8 @@ async function enviarOSProSGP(id, btn){
         const res = await sgpFetch(SGP_ROTAS.chamado, {
             method: "POST",
             headers: {"Content-Type": "application/x-www-form-urlencoded"},
-            body: body.toString()
+            body: body.toString(),
+            semRetry: true   // nunca repetir a criação: se a resposta se perder, o SGP pode ter criado mesmo assim
         });
 
         // o SGP responde status:0 com msg quando recusa o chamado
@@ -2594,6 +2655,18 @@ async function enviarOSProSGP(id, btn){
         }
 
         const protocolo = res && (res.protocolo || (res.data && res.data.protocolo));
+
+        // marca a O.S. como lançada e grava o protocolo do SGP nela
+        const alvo = ordens.find(o => o.id === id);
+        if(alvo){
+            alvo.status = "LANÇADA";
+            if(protocolo){ alvo.protocoloSGP = String(protocolo); alvo.enviadoEm = Date.now(); }
+            alvo.enviadoPor = cfg.usuario || "";
+            ordenar(ordens);
+            salvarLS("ordens", ordens);
+            renderizar("os");
+        }
+
         const aviso = [];
         if(!tipo) aviso.push("fila não identificada pela POP");
         if(!motivo) aviso.push("motivo Corretiva não encontrado");
@@ -2602,12 +2675,781 @@ async function enviarOSProSGP(id, btn){
             btn.textContent = "Enviada ✔" + (protocolo ? " " + protocolo : "");
             btn.classList.add("copiado");
         }
-        setTimeout(()=>{ if(btn){ btn.textContent = original; btn.classList.remove("copiado"); btn.disabled = false; } }, 3500);
+        sucessoEnvio = true;
+        setTimeout(()=>{
+            enviandoSGP = false;
+            document.querySelectorAll(".btn-sgp").forEach(b => b.disabled = false);
+            if(btn){ btn.textContent = original; btn.classList.remove("copiado"); btn.disabled = false; }
+        }, 3500);
         if(aviso.length) alert("O.S. enviada!" + (aviso.length ? " Atenção: " + aviso.join("; ") + "." : "") + " Confira no SGP.");
     }catch(e){
         if(btn){ btn.textContent = original; btn.disabled = false; }
         alert("Não consegui enviar pro SGP (etapa: " + etapa + "):\n" + (e.message || e));
+    }finally{
+        if(!sucessoEnvio){
+            enviandoSGP = false;
+            document.querySelectorAll(".btn-sgp").forEach(b => b.disabled = false);
+        }
     }
+}
+
+/* ===== ACOMPANHAMENTO (só supervisão) ===== */
+// Cada supervisor tem senha própria. No 1º acesso usa a senha base e é obrigado a criar a sua (LGPD).
+const SENHA_BASE_SUPERVISAO = "noc2026";   // senha inicial — troque aqui se quiser
+
+// hash simples (djb2) — não é criptografia de verdade, só não deixa a senha "em claro" no navegador
+function hashSenha(s){
+    let h = 5381;
+    for(let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return "h" + h.toString(36);
+}
+function supervisores(){
+    try{ return JSON.parse(localStorage.getItem("supervisores") || "[]") || []; }
+    catch(e){ return []; }
+}
+function salvarSupervisores(lista){ localStorage.setItem("supervisores", JSON.stringify(lista)); }
+function supervisaoAtiva(){ return sessionStorage.getItem("supervisaoAtivo") === "1"; }
+
+function abrirAcompanhamento(){
+    if(!supervisaoAtiva()){
+        const nome = prompt("Nome do supervisor:");
+        if(nome === null) return;
+        const t = prompt("Senha:");
+        if(t === null) return;
+
+        const lista = supervisores();
+        const sup = lista.find(s => s.nome.toLowerCase() === nome.trim().toLowerCase());
+        if(sup){
+            if(hashSenha(t.trim()) !== sup.hash){
+                // senha errada: oferece redefinir usando a senha base
+                if(!confirm("Senha incorreta.\n\nQuer redefinir sua senha usando a senha base?")) return;
+                const base = prompt("Senha base de supervisão:");
+                if(base === null) return;
+                if(base.trim() !== SENHA_BASE_SUPERVISAO){ alert("Senha base incorreta."); return; }
+                const nova = prompt("Crie sua nova senha (mín. 4 caracteres):");
+                if(nova === null) return;
+                if(nova.trim().length < 4){ alert("A senha precisa ter pelo menos 4 caracteres."); return; }
+                const conf = prompt("Confirme sua nova senha:");
+                if(conf === null) return;
+                if(conf.trim() !== nova.trim()){ alert("As senhas não conferem. Tente de novo."); return; }
+                sup.hash = hashSenha(nova.trim());
+                salvarSupervisores(lista);
+            }
+        }else{
+            // supervisor novo: só entra com a senha base e já cria a própria
+            if(t.trim() !== SENHA_BASE_SUPERVISAO){
+                alert("Supervisor não cadastrado.\nNo primeiro acesso, use a senha base e crie a sua.");
+                return;
+            }
+            const nova = prompt("Primeiro acesso — crie sua senha de supervisão (mín. 4 caracteres):");
+            if(nova === null) return;
+            if(nova.trim().length < 4){ alert("A senha precisa ter pelo menos 4 caracteres."); return; }
+            const conf = prompt("Confirme sua senha:");
+            if(conf === null) return;
+            if(conf.trim() !== nova.trim()){ alert("As senhas não conferem. Tente de novo."); return; }
+            lista.push({nome: nome.trim(), hash: hashSenha(nova.trim())});
+            salvarSupervisores(lista);
+        }
+        sessionStorage.setItem("supervisaoAtivo", "1");
+    }
+    renderAcompanhamento();
+    $("modalAcomp").style.display = "flex";
+    document.body.style.overflow = "hidden";
+    sessionStorage.setItem("acompAberto", "1");
+}
+function fecharAcompanhamento(){ $("modalAcomp").style.display = "none"; document.body.style.overflow = ""; sessionStorage.removeItem("acompAberto"); }
+
+// quais gráficos o supervisor escolheu ver no Acompanhamento (fica salvo)
+let graficosAcomp = new Set(JSON.parse(localStorage.getItem("acompGraficos") || '["espera","status","pop"]'));
+function alternarGrafico(id, on){
+    on ? graficosAcomp.add(id) : graficosAcomp.delete(id);
+    localStorage.setItem("acompGraficos", JSON.stringify([...graficosAcomp]));
+    const card = document.getElementById("grafCard_" + id);
+    if(card) card.style.display = on ? "" : "none";
+    const boxes = [...document.querySelectorAll("#grafMenu input[type=checkbox]")];
+    const btn = document.getElementById("btnGraficos");
+    if(btn && boxes.length) btn.classList.toggle("ativo", !boxes.every(b => b.checked));
+}
+function toggleMenuGraficos(){
+    const m = document.getElementById("grafMenu");
+    const b = document.getElementById("btnGraficos");
+    if(!m || !b) return;
+    const abrir = !m.classList.contains("open");
+    m.classList.toggle("open", abrir);
+    if(abrir){
+        const r = b.getBoundingClientRect();
+        m.style.left = Math.max(8, r.right - m.offsetWidth) + "px";
+        let topo = r.top - m.offsetHeight - 8;
+        if(topo < 8) topo = r.bottom + 8;
+        m.style.top = topo + "px";
+    }
+}
+// ===== filtros de busca empilháveis do Acompanhamento =====
+const BUSCA_CAMPOS = [["","Todos os campos"],["contrato","Contrato"],["pop","POP"],["protocolo","Protocolo SGP"],["operador","Operador"]];
+
+function addBuscaRow(){
+    const box = $("acompBuscas");
+    if(!box) return;
+    const row = document.createElement("div");
+    row.className = "acomp-busca-row acomp-chip";
+    row.innerHTML =
+        `<select class="bc-tipo" title="Campo" onchange="renderAcompanhamento()">` +
+        BUSCA_CAMPOS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join("") + `</select>` +
+        `<input class="bc-valor" placeholder="valor…" oninput="renderAcompanhamento();filtrarSugRow(this.closest('.acomp-busca-row'))" onfocus="filtrarSugRow(this.closest('.acomp-busca-row'))">` +
+        `<button class="bc-del" onclick="delBuscaRow(this)" title="Remover filtro">✕</button>` +
+        `<span class="acomp-sug"></span>`;
+    box.appendChild(row);
+}
+function delBuscaRow(btn){
+    const row = btn.closest(".acomp-busca-row");
+    if(row) row.remove();
+    renderAcompanhamento();
+}
+function valsSugRow(row){
+    const t = row.querySelector(".bc-tipo").value;
+    const unicos = arr => [...new Set(arr.filter(Boolean))].sort();
+    if(t === "pop") return unicos(ordens.map(x => x.pop));
+    if(t === "operador") return unicos(ordens.map(x => x.enviadoPor || x.criadoPor));
+    return [];
+}
+function filtrarSugRow(row){
+    const box = row.querySelector(".acomp-sug"), inp = row.querySelector(".bc-valor");
+    if(!box || !inp) return;
+    const vals = row._sugVals || [];
+    const t = inp.value.toLowerCase().trim();
+    const matches = vals.filter(v => String(v).toLowerCase().includes(t)).slice(0, 15);
+    if(!matches.length){ box.classList.remove("open"); box.innerHTML = ""; return; }
+    box.innerHTML = matches.map(v => `<div class="acomp-sug-item" data-v="${escaparHTML(String(v))}" onmousedown="escolherSugItem(this)">${escaparHTML(String(v))}</div>`).join("");
+    box.classList.add("open");
+}
+function escolherSugItem(el){
+    const row = el.closest(".acomp-busca-row");
+    if(!row) return;
+    row.querySelector(".bc-valor").value = el.dataset.v;
+    row.querySelector(".acomp-sug").classList.remove("open");
+    renderAcompanhamento();
+}
+document.addEventListener("click", e => {
+    const m = document.getElementById("grafMenu");
+    if(m && m.classList.contains("open") && !e.target.closest(".graf-filtro")) m.classList.remove("open");
+    document.querySelectorAll(".acomp-sug.open").forEach(s => {
+        if(!e.target.closest(".acomp-busca-row")) s.classList.remove("open");
+    });
+});
+
+// gráfico de barras em CSS puro (funciona offline / file://)
+function graficoBarras(itens){
+    const max = Math.max(1, ...itens.map(i => i.valor));
+    if(!itens.length) return `<p style="font-size:13px;opacity:.6;">Sem dados.</p>`;
+    return itens.map(i => `
+        <div style="margin-bottom:9px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-bottom:2px;">
+                <span>${escaparHTML(i.rotulo)}</span><span style="font-weight:700;">${i.valor}</span>
+            </div>
+            <div style="background:var(--cor-abas);border-radius:6px;height:10px;overflow:hidden;">
+                <div style="width:${Math.max(2, Math.round(i.valor / max * 100))}%;height:100%;background:${i.cor || "#4a7dff"};"></div>
+            </div>
+        </div>`).join("");
+}
+
+function limparFiltroAcomp(){
+    $("acompDataIni").value = "";
+    $("acompDataFim").value = "";
+    $("acompBusca").value = "";
+    const bb = $("acompBuscas");
+    if(bb) bb.innerHTML = "";
+    $("acompStatus").value = "";
+    $("acompTipo").value = "";
+    renderAcompanhamento();
+}
+
+// status das O.S. consultados no SGP (protocolo -> dados da O.S.)
+const statusSGP = {};
+
+// Consulta a lista de O.S. do SGP e cruza pelo protocolo gravado em cada O.S. enviada
+async function consultarStatusSGP(){
+    const st = $("statusAcompSGP");
+    if(!cfgSGP()){ st.textContent = "Configure o SGP primeiro."; return; }
+    st.textContent = "Consultando SGP…";
+    try{
+        const corpo = new URLSearchParams({limit: 1000}).toString();
+        const r = await sgpFetch(SGP_ROTAS.osList, {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: corpo
+        });
+        const lista = primeiroDaLista(r);
+        if(!lista.length){
+            // fallback: tenta a listagem de ocorrências
+            const r2 = await sgpFetch(SGP_ROTAS.ocorrencias, {
+                method: "POST",
+                headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                body: corpo
+            });
+            const lista2 = primeiroDaLista(r2);
+            if(!lista2.length){ st.textContent = "SGP não retornou O.S./ocorrências nessa listagem."; return; }
+            cruzarComSGP(lista2, st);
+            enriquecerStatusComOS().then(() => renderAcompanhamento());
+            return;
+        }
+        cruzarComSGP(lista, st);
+        enriquecerStatusComOS().then(() => renderAcompanhamento());
+    }catch(e){
+        st.textContent = "Falha ao consultar o SGP: " + (e.message || e);
+    }
+}
+
+// busca /ura/ordemservico/list/ e anexa o detalhe da O.S. em cada protocolo (horas, técnico...)
+async function enriquecerStatusComOS(){
+    try{
+        const corpo = new URLSearchParams({limit: 1000}).toString();
+        const r = await sgpFetch("/ura/ordemservico/list/", {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: corpo
+        });
+        const lista = primeiroDaLista(r);
+        if(!lista.length) return;
+        Object.keys(statusSGP).forEach(prot => {
+            const os = lista.find(o => String(o.ocorrencia ?? "") === prot);
+            if(os) statusSGP[prot]._os = os;
+        });
+    }catch(e){ /* sem enriquecimento, segue com os dados da ocorrência */ }
+}
+
+function cruzarComSGP(lista, st){
+    // casa pelo protocolo gravado — o SGP pode chamar de ocorrencia/protocolo/numero
+    const campoProt = ["ocorrencia", "protocolo", "numero", "numero_protocolo", "protocolo_numero"];
+    let achadas = 0;
+    ordens.forEach(x => {
+        if(!x.protocoloSGP) return;
+        const prot = String(x.protocoloSGP);
+        const e = lista.find(y => campoProt.some(c => String(y[c] ?? "") === prot));
+        if(e){ statusSGP[prot] = e; achadas++; }
+    });
+    st.textContent = achadas
+        ? "✔ " + achadas + " O.S. localizadas no SGP"
+        : "Nenhuma O.S. do painel encontrada nessa lista do SGP.";
+
+    renderAcompanhamento();
+}
+
+// Detalhe de uma O.S./ocorrência no SGP — 1) acha a ocorrência, 2) busca o detalhe da O.S. pelo id dela
+async function verDetalheSGP(protocolo){
+    if(!cfgSGP()){ alert("Configure o SGP primeiro."); return; }
+    const prot = String(protocolo);
+    const form = obj => ({method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(obj).toString()});
+
+    // ---- etapa 1: achar a ocorrência ----
+    const tentOc = [];
+    const eConhecida = statusSGP[prot];
+    if(eConhecida && eConhecida.id) tentOc.push(["ocorrência por id " + eConhecida.id, "/ura/ocorrencia/" + eConhecida.id + "/", {}]);
+    tentOc.push(["ocorrencia por numero", "/ura/ocorrencia/list/", form({numero: prot})]);
+
+    let saida = "Protocolo " + prot + ":\n\n";
+    if(eConhecida){
+        saida += "== Entrada crua do SGP (listagem) ==\n" + JSON.stringify(eConhecida, null, 1).slice(0, 9000) + "\n\n";
+    }
+    let oc = null, osId = null;
+    for(const [nome, rota, op] of tentOc){
+        try{
+            const r = await sgpFetch(rota, op);
+            const lista = primeiroDaLista(r);
+            const alvo = lista.find(o => String(o.numero ?? o.protocolo ?? "") === prot)
+                      || (lista.length === 1 ? lista[0] : null);
+            if(alvo){
+                oc = alvo;
+                // O.S. aninhada primeiro (a "2ª página"), depois o resumo da ocorrência
+                const {ordens_servicos, comentarios, servico, ...resumo} = alvo;
+                const osAninhada = Array.isArray(ordens_servicos) && ordens_servicos[0];
+                osId = osAninhada && (osAninhada.id ?? osAninhada.os_id);
+                if(osAninhada){
+                    saida += "== O.S. dentro da ocorrência ==\n" + JSON.stringify(osAninhada, null, 1).slice(0, 8000) + "\n\n";
+                }
+                saida += "== Ocorrência (resumo) ==\n" + JSON.stringify(resumo, null, 1).slice(0, 4000) + "\n\n";
+                break;
+            }
+            const txt = JSON.stringify(r);
+            if(txt && txt !== "{}" && txt !== "[]" && txt !== "null")
+                saida += "== " + nome + " ==\n" + txt.slice(0, 4000) + "\n\n";
+        }catch(e){
+            saida += "== " + nome + " == ERRO: " + (e.message || e) + "\n\n";
+        }
+    }
+    if(!oc) saida += "Ocorrência não encontrada.\n\n";
+
+
+    // ---- etapa 2: detalhe da O.S. pelo ID dela (a "2ª página" com serviço prestado) ----
+    if(osId){
+        saida += "\n== Detalhe da O.S. (id " + osId + ") ==\n";
+        const tentOS = [
+            ["ura/ordemservico/{id}", "/ura/ordemservico/" + osId + "/", {}],
+            ["os/{id}", "/os/" + osId + "/", {}],
+            ["ura/os/{id}", "/ura/os/" + osId + "/", {}],
+            ["ordemservico/{id}", "/ordemservico/" + osId + "/", {}],
+            ["ura/ordemservico/list/ {id}", "/ura/ordemservico/list/", form({id: osId})],
+            ["ura/ordemservico/list/ {ordem_servico_id}", "/ura/ordemservico/list/", form({ordem_servico_id: osId})],
+            ["os/list/ {id}", "/os/list/", form({id: osId})],
+            ["os/list/ {os_id}", "/os/list/", form({os_id: osId})],
+            ["os/list/ {ordem_servico_id}", "/os/list/", form({ordem_servico_id: osId})],
+            ["ura/os/list/ {id}", "/ura/os/list/", form({id: osId})],
+            ["os/detalhe/ POST", "/os/detalhe/", form({id: osId})],
+            ["ura/ordemservico/detalhe/ POST", "/ura/ordemservico/detalhe/", form({id: osId})],
+            ["ura/ordemservico/detalhe/{id}", "/ura/ordemservico/detalhe/" + osId + "/", {}],
+            ["ura/ordemservico/visualizar/{id}", "/ura/ordemservico/visualizar/" + osId + "/", {}],
+            ["ura/ordemservico/imprimir/{id}", "/ura/ordemservico/imprimir/" + osId + "/", {}],
+            ["ura/ordemservico/pdf/{id}", "/ura/ordemservico/pdf/" + osId + "/", {}],
+            ["os/id/{id}", "/os/id/" + osId + "/", {}],
+            ["os/update/id/{id} GET", "/os/update/id/" + osId + "/", {}],
+            ["ura/ordemservico/list/ GET ?id", "/ura/ordemservico/list/?id=" + osId, {}],
+            ["ura/ordemservico/list/ {numero_os}", "/ura/ordemservico/list/", form({numero_os: osId})],
+            ["ura/ordemservico/list/ {os}", "/ura/ordemservico/list/", form({os: osId})],
+            ["ura/ordemservico/list/ {ordemservico}", "/ura/ordemservico/list/", form({ordemservico: osId})],
+            ["ura/ordemservico/list/ {id,limit:1}", "/ura/ordemservico/list/", form({id: osId, limit: 1})],
+            ["ura/ordemservico/list/ {id,offset:0,limit:1}", "/ura/ordemservico/list/", form({id: osId, offset: 0, limit: 1})],
+            ["ura/ordemservico/list/ {ordem_servico_id,limit:1}", "/ura/ordemservico/list/", form({ordem_servico_id: osId, limit: 1})],
+            ["ura/ordemservico/list/ {os_id,limit:1}", "/ura/ordemservico/list/", form({os_id: osId, limit: 1})],
+            ["ura/os/{id}/detalhe", "/ura/os/" + osId + "/detalhe/", {}],
+            ["os/ordemservico/{id}", "/os/ordemservico/" + osId + "/", {}]
+        ];
+        let detalhe = false;
+        for(const [nome, rota, op] of tentOS){
+            try{
+                const r = await sgpFetch(rota, op);
+                const txt = JSON.stringify(r);
+                if(txt && txt !== "{}" && txt !== "[]" && txt !== "null"){
+                    saida += "-- " + nome + " --\n" + txt.slice(0, 9000) + "\n\n";
+                    detalhe = true;
+                }
+            }catch(e){
+                saida += "-- " + nome + " -- ERRO: " + (e.message || e) + "\n";
+            }
+        }
+        if(!detalhe) saida += "(nenhum endpoint de detalhe respondeu)\n";
+    }else{
+        saida += "\n(O.S. vinculada não encontrada dentro da ocorrência.)\n";
+    }
+    mostrarDebug("Detalhe SGP — protocolo " + prot, saida);
+}
+
+function mostrarDebug(titulo, texto){
+    $("tituloDebug").textContent = titulo;
+    $("txtDebug").value = texto;
+    $("modalDebug").style.display = "flex";
+}
+function fecharDebug(){ $("modalDebug").style.display = "none"; }
+function copiarDebug(){
+    const t = $("txtDebug");
+    t.select();
+    try{
+        navigator.clipboard.writeText(t.value).then(()=>alert("Copiado!"), ()=>document.execCommand("copy"));
+    }catch(e){ document.execCommand("copy"); }
+}
+
+function renderAcompanhamento(){
+    const agora = Date.now();
+
+    let os = ordens.slice().sort((a,b)=> a.status === b.status ? a.id - b.id : (a.status === "PENDENTE" ? -1 : 1));
+
+    // busca livre em todos os campos
+    const buscaGeral = ($("acompBusca") ? $("acompBusca").value : "").toLowerCase().trim();
+    if(buscaGeral){
+        os = os.filter(x => [x.contrato, x.pop, x.codigoProblema, x.protocoloSGP, x.enviadoPor, x.criadoPor]
+            .join(" ").toLowerCase().includes(buscaGeral));
+    }
+
+    // filtro por período de abertura (data inicial / final)
+    const dataIni = $("acompDataIni") ? $("acompDataIni").value : "";
+    const dataFim = $("acompDataFim") ? $("acompDataFim").value : "";
+    if(dataIni || dataFim){
+        os = os.filter(x => {
+            const d = new Date(x.id || agora);
+            const iso = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+            return (!dataIni || iso >= dataIni) && (!dataFim || iso <= dataFim);
+        });
+    }
+    // filtros de busca: cada linha preenchida é um critério — todos precisam bater (E)
+    document.querySelectorAll("#acompBuscas .acomp-busca-row").forEach(row => {
+        const tipo = row.querySelector(".bc-tipo").value;
+        const val = row.querySelector(".bc-valor").value.toLowerCase().trim();
+        row._sugVals = valsSugRow(row);
+        if(!val) return;
+        const campo = {
+            contrato: x => x.contrato, pop: x => x.pop,
+            protocolo: x => x.protocoloSGP, operador: x => x.enviadoPor || x.criadoPor
+        }[tipo];
+        os = os.filter(x => campo
+            ? String(campo(x) || "").toLowerCase().includes(val)
+            : [x.contrato, x.pop, x.codigoProblema, x.protocoloSGP, x.enviadoPor, x.criadoPor]
+                .join(" ").toLowerCase().includes(val));
+    });
+    // filtro por tipo/fila (SGP) ou código(s) de problema (Dados do chamado)
+    const tipoSel = ($("acompTipo") ? $("acompTipo").value : "").trim();
+    if(tipoSel){
+        const temLetra = /[a-zA-Z]/.test(tipoSel);
+        const nums = tipoSel.match(/\d+/g) || [];
+        os = os.filter(x => {
+            if(!temLetra && nums.length){
+                // só números/separadores: todos os códigos digitados precisam estar no campo
+                const cods = String(x.codigoProblema || "");
+                return nums.every(n => new RegExp("(^|[^0-9])" + n + "([^0-9]|$)").test(cods));
+            }
+            const e = x.protocoloSGP && statusSGP[String(x.protocoloSGP)];
+            if(!e) return false;
+            const t = String(e.tipo || (Array.isArray(e.ordens_servicos) && e.ordens_servicos[0] && e.ordens_servicos[0].tipo) || "");
+            return t.toLowerCase().includes(tipoSel.toLowerCase());
+        });
+    }
+    // O.S. lançada no SGP nunca é "excluída" de verdade — excluidaEm só a tira da fila do operador.
+    // Excluída de verdade = pendente removida antes de ir pro SGP.
+    const osExcluida = x => x.excluidaEm && x.status !== "LANÇADA";
+    // filtro por status (pendente/lançada/excluída)
+    const statusSel = $("acompStatus") ? $("acompStatus").value : "";
+    if(statusSel === "EXCLUIDA") os = os.filter(osExcluida);
+    else if(statusSel === "LANÇADA") os = os.filter(x => x.status === "LANÇADA");
+    else if(statusSel === "PENDENTE") os = os.filter(x => x.status === "PENDENTE" && !x.excluidaEm);
+
+    window.__acompExp = null;
+    const pend = os.filter(x => x.status === "PENDENTE" && !x.excluidaEm);
+    const lanc = os.filter(x => x.status === "LANÇADA");
+
+    // instante de abertura NO SGP: hora_cadastro do SGP, senão o envio (enviadoEm).
+    // Sem protocolo/enviadoEm = ainda não foi lançada = não conta tempo.
+    const dtSGPtopo = (d, h) => d ? new Date(String(d).slice(0, 10) + "T" + (h || "00:00:00")) : null;
+    const iniSGP = x => {
+        const e = x.protocoloSGP && statusSGP[String(x.protocoloSGP)];
+        const osSGP = e && (e._os || (Array.isArray(e.ordens_servicos) && e.ordens_servicos[0]) || {});
+        const d = e && dtSGPtopo(osSGP.data_cadastro || e.data_cadastro, osSGP.hora_cadastro || e.hora_cadastro);
+        return d || (x.enviadoEm ? new Date(x.enviadoEm) : null);
+    };
+    // O.S. encerrada no SGP não entra nas métricas de "tempo de espera"
+    const sgpEncerrada = x => {
+        const e = x.protocoloSGP && statusSGP[String(x.protocoloSGP)];
+        if(!e) return false;
+        const s = String(e.status || e.situacao || e.status_os || "").toLowerCase();
+        return /encerr|finaliz|conclu|resolvid/.test(s);
+    };
+    const idadeDe = x => { const i = iniSGP(x); return i ? Math.floor((agora - i) / 60000) : null; };
+    const lancAbertas = lanc.filter(x => !sgpEncerrada(x));
+    const crit = lancAbertas.filter(x => (idadeDe(x) ?? 0) > 30);
+    const envHoje = os.filter(x => x.protocoloSGP && x.enviadoEm && (agora - x.enviadoEm) < 86400000).length;
+    const temSGP = !!cfgSGP();
+
+    const kpi = (ico, num, rot, cor) =>
+        `<div class="acomp-kpi" style="--kpi-cor:${cor}"><div style="font-size:18px;margin-bottom:4px;">${ico}</div>` +
+        `<div class="kpi-num">${num}</div><div class="kpi-rot">${rot}</div></div>`;
+    let html = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;">` +
+        kpi("⏳", pend.length, "Pendentes na fila", "#d6a23e") +
+        kpi("🔥", crit.length, "Abertas +30min no SGP", "#e5534b") +
+        kpi("✅", lanc.length, "Lançadas", "#3f9f6f") +
+        kpi("📤", envHoje, "Enviadas ao SGP hoje", "#4a7dff") +
+        `</div>`;
+
+    // ---- gráficos: supervision escolhe quais aparecem (botão de funil minimalista) ----
+    const opcoesGraf = [
+        ["espera", "Espera no SGP"], ["status", "Status"], ["pop", "POP/Bairro"],
+        ["cod", "Código problema"], ["operador", "Operador"]
+    ];
+    if(temSGP && Object.keys(statusSGP).length) opcoesGraf.push(["sgp", "Situação SGP"]);
+
+    const funnel = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>`;
+    const algumOff = opcoesGraf.some(o => !graficosAcomp.has(o[0]));
+    html += `<div class="graf-filtro"><button id="btnGraficos" class="${algumOff ? "ativo" : ""}" onclick="event.stopPropagation();toggleMenuGraficos()" title="Escolher gráficos">${funnel}</button>` +
+        `<div class="graf-menu" id="grafMenu">` +
+        opcoesGraf.map(o => `<label><input type="checkbox" ${graficosAcomp.has(o[0]) ? "checked" : ""} onchange="alternarGrafico('${o[0]}',this.checked)"> ${o[1]}</label>`).join("") +
+        `</div></div>`;
+
+    // ---- dados de todos os gráficos (cards ocultos via CSS) ----
+    const top6 = obj => Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([r,v])=>({rotulo:r, valor:v, cor:"#4a7dff"}));
+    const graficos = [];
+    {
+        const faixa = [["< 30min", m => m < 30], ["30min – 1h", m => m >= 30 && m < 60], ["1h – 2h", m => m >= 60 && m < 120], ["> 2h", m => m >= 120]];
+        graficos.push({id:"espera", titulo:"Abertas no SGP por tempo de espera",
+            dados: faixa.map(([rot, f]) => ({rotulo: rot, valor: lancAbertas.filter(x => { const m = idadeDe(x); return m !== null && f(m); }).length, cor: rot === "> 2h" ? "#e5534b" : "#d6a23e"}))});
+    }
+    {
+        const excl = os.filter(osExcluida).length;
+        graficos.push({id:"status", titulo:"Status das O.S.", dados:[
+            {rotulo:"Pendentes", valor:pend.length, cor:"#d6a23e"},
+            {rotulo:"Lançadas", valor:lanc.length, cor:"#3f9f6f"},
+            {rotulo:"Excluídas", valor:excl, cor:"#8a8f98"}]});
+    }
+    {
+        const porPop = {};
+        os.forEach(x => { const p = (x.pop || "").trim() || "—"; porPop[p] = (porPop[p] || 0) + 1; });
+        graficos.push({id:"pop", titulo:"O.S. por POP/Bairro", dados: top6(porPop)});
+    }
+    {
+        const porCod = {};
+        os.forEach(x => String(x.codigoProblema || "").split(/[^0-9]+/).filter(Boolean)
+            .forEach(c => { porCod["Cód. " + c] = (porCod["Cód. " + c] || 0) + 1; }));
+        graficos.push({id:"cod", titulo:"O.S. por código de problema", dados: top6(porCod)});
+    }
+    {
+        const porOp = {};
+        os.forEach(x => { const o = x.enviadoPor || x.criadoPor || "—"; porOp[o] = (porOp[o] || 0) + 1; });
+        graficos.push({id:"operador", titulo:"O.S. por operador", dados: top6(porOp)});
+    }
+    if(temSGP && Object.keys(statusSGP).length){
+        const porSgp = {"Encerrada":0, "Aberta":0, "Outros":0};
+        os.forEach(x => {
+            const e = x.protocoloSGP && statusSGP[String(x.protocoloSGP)];
+            if(!e) return;
+            const s = String(e.status || e.situacao || e.status_os || "").toLowerCase();
+            if(/encerr|finaliz|conclu|resolvid/.test(s)) porSgp["Encerrada"]++;
+            else if(/abert|andament|pendente|agendad/.test(s)) porSgp["Aberta"]++;
+            else porSgp["Outros"]++;
+        });
+        graficos.push({id:"sgp", titulo:"Situação no SGP", dados:[
+            {rotulo:"Abertas", valor:porSgp["Aberta"], cor:"#d6a23e"},
+            {rotulo:"Encerradas", valor:porSgp["Encerrada"], cor:"#3f9f6f"},
+            {rotulo:"Outros", valor:porSgp["Outros"], cor:"#8a8f98"}]});
+    }
+    const visiveis = graficos.filter(g => graficosAcomp.has(g.id));
+    if(visiveis.length){
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0;">` +
+            graficos.map(g => `<div class="subcard" id="grafCard_${g.id}" style="${graficosAcomp.has(g.id) ? "" : "display:none;"}"><h3 class="subtitulo" style="margin-top:0;">${g.titulo}</h3>${graficoBarras(g.dados)}</div>`).join("") +
+            `</div>`;
+    }
+
+    if(!os.length){
+        html += `<p style="opacity:.7;">Nenhuma O.S. na fila.</p>`;
+    }else{
+        // texto util de arrays/objetos do SGP (comentarios, servico...)
+        const txtSGP = v => {
+            if(!v) return "";
+            if(typeof v === "string") return v;
+            if(Array.isArray(v)) return v.map(txtSGP).filter(Boolean).join(" | ");
+            if(typeof v === "object") return v.texto || v.conteudo || v.mensagem || v.descricao || v.resolucao || "";
+            return String(v);
+        };
+        const dadosSGP = x => {
+            const e = x.protocoloSGP && statusSGP[String(x.protocoloSGP)];
+            if(!e) return null;
+            const osSGP = e._os || (Array.isArray(e.ordens_servicos) && e.ordens_servicos[0] ? e.ordens_servicos[0] : null);
+            const tipoNome = e.tipo || (osSGP && osSGP.tipo) || "";
+            const fim = e.data_finalizacao || e.data_encerramento || (osSGP && osSGP.data_finalizacao) || "";
+            // quem encerrou: prioriza o usuário da O.S. (técnico) sobre o da ocorrência
+            const finalizador = (e._os && e._os.usuario_finalizacao) || e.usuario_finalizacao || (osSGP && osSGP.usuario_finalizacao) || "";
+            const resolucao = [e.servicoprestado, osSGP && osSGP.servicoprestado,
+                               e.resolucao, e.solucao, txtSGP(e.comentarios), txtSGP(e.servico),
+                               e.descricao_resolucao, e.resposta, e.atendimento, e.servico_prestado,
+                               e.execucao, e.parecer, e.conteudo_resolucao, e.observacao_resolucao]
+                              .map(txtSGP).find(v => v);
+            return {e, st: e.status ?? e.situacao ?? e.status_os ?? "?", tipoNome, fim, finalizador, resolucao};
+        };
+        const infoSGP = x => {
+            const d = dadosSGP(x);
+            if(!d) return "—";
+            const stTxt = String(d.st ?? "?");
+            const stLow = stTxt.toLowerCase();
+            const encerrada = /encerr|finaliz|conclu|resolvid/.test(stLow);
+            const aberta = /abert|andament|pendente|agendad/.test(stLow);
+            const pillCls = encerrada ? "pill-encerrada" : aberta ? "pill-aberta" : "pill-outro";
+            const rotulo = encerrada ? "Encerrada" : aberta ? "Aberta" : stTxt;
+            // chip compacto: quem encerrou (só quando fechada)
+            const chip = (txt, ico) => txt ? `<span style="display:inline-flex;align-items:center;gap:3px;background:var(--hover);border:1px solid var(--borda);border-radius:6px;padding:1px 7px;font-size:10.5px;line-height:1.5;opacity:.85;white-space:nowrap;">${ico || ""}${escaparHTML(String(txt))}</span>` : "";
+            const chips = encerrada && d.finalizador ? chip("por " + d.finalizador, "👤") : "";
+            let saida = `<span class="pill ${pillCls}" title="${escaparHTML(stTxt)}">${escaparHTML(rotulo)}</span>`;
+            if(chips) saida += `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;">${chips}</div>`;
+            if(d.resolucao) saida += `<div style="font-size:11px;opacity:.8;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:235px;" title="${escaparHTML(String(d.resolucao))}">${escaparHTML(String(d.resolucao)).slice(0, 110)}</div>`;
+            return saida;
+        };
+        // versão texto puro dos dados do SGP (para exportar pro Excel)
+        const sgpTexto = x => {
+            const d = dadosSGP(x);
+            if(!d) return "";
+            const stLow = String(d.st ?? "").toLowerCase();
+            const encerrada = /encerr|finaliz|conclu|resolvid/.test(stLow);
+            const aberta = /abert|andament|pendente|agendad/.test(stLow);
+            const rotulo = encerrada ? "Encerrada" : aberta ? "Aberta" : String(d.st ?? "?");
+            return [rotulo,
+                    encerrada && d.finalizador ? "por " + d.finalizador : "",
+                    d.resolucao].filter(Boolean).join(" | ");
+        };
+        const fmtDur = ms => {
+            const min = Math.max(0, Math.round(ms / 60000));
+            if(min < 60) return min + "min";
+            const h = Math.floor(min / 60);
+            if(h < 24) return fmtTempo(min);
+            const d = Math.floor(h / 24), rh = h % 24;
+            return d + "d" + (rh ? " " + rh + "h" : "");
+        };
+        const dtSGP = (d, h) => d ? new Date(String(d).slice(0, 10) + "T" + (h || "00:00:00")) : null;
+        // hora_finalizacao do SGP parece vir em UTC — desconta 3h quando o resultado fica depois do cadastro
+        const fimRealSGP = (osS, e) => {
+            const fim = dtSGP(osS.data_finalizacao || e.data_finalizacao, osS.hora_finalizacao || e.hora_finalizacao);
+            if(!fim) return null;
+            const ini = dtSGP(osS.data_cadastro || e.data_cadastro, osS.hora_cadastro || e.hora_cadastro);
+            const utc = new Date(fim.getTime() - 3 * 3600000);
+            return (ini && utc > ini && utc < fim) ? utc : fim;
+        };
+        // tempo no SGP: aberto conta até agora; encerrada congela no tempo que ficou aberta
+        const tempoNoSGP = x => {
+            const e = x.protocoloSGP && statusSGP[String(x.protocoloSGP)];
+            const osSGP = e && (e._os || (Array.isArray(e.ordens_servicos) && e.ordens_servicos[0]) || {});
+            const ini = (e && dtSGP(osSGP.data_cadastro || e.data_cadastro, osSGP.hora_cadastro || e.hora_cadastro))
+                     || (x.enviadoEm ? new Date(x.enviadoEm) : null);
+            if(!ini) return "—";
+            const fim = e ? fimRealSGP(osSGP, e) : null;
+            return fmtDur((fim && fim > ini ? fim : agora) - ini);
+        };
+        // datas exatas da O.S.: abertura no painel e encerramento no SGP
+        const fmtDataHora = ts => {
+            const d = new Date(ts);
+            return String(d.getDate()).padStart(2,"0") + "/" + String(d.getMonth()+1).padStart(2,"0") + "/" + d.getFullYear()
+                 + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+        };
+        const datasOS = x => {
+            // abertura = registro no SGP (ou envio); sem protocolo ainda não foi lançada → sem data
+            const ini0 = iniSGP(x);
+            const abertura = ini0 ? fmtDataHora(ini0) : "";
+            const e = x.protocoloSGP && statusSGP[String(x.protocoloSGP)];
+            const os0 = e && (e._os || (Array.isArray(e.ordens_servicos) && e.ordens_servicos[0]) || {});
+            const fim = e ? fimRealSGP(os0, e) : null;
+            const encerramento = fim && ini0 && fim > ini0 ? fmtDataHora(fim) : "";
+            return {abertura, encerramento};
+        };
+        // linha completa p/ exportar (com abertura/encerramento exatos)
+        const linhaOS = x => {
+            const prob = (x.valores && x.valores.problema) || "";
+            const statusTxt = osExcluida(x) ? "Excluída" : x.status === "LANÇADA" ? "Lançada" : "Pendente";
+            const ds = datasOS(x);
+            return [
+                x.contrato || "", x.pop || "", prob, statusTxt,
+                x.enviadoPor || x.criadoPor || "", x.protocoloSGP || "",
+                ds.abertura, ds.encerramento,
+                tempoNoSGP(x), temSGP ? sgpTexto(x) : ""
+            ];
+        };
+        // guarda os dados filtrados p/ os botões de exportar
+        window.__acompExp = {os, temSGP, linhaOS};
+        html += `<div class="subcard acomp-wrap" style="padding:0;overflow:hidden;">` +
+        `<div style="padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center;">` +
+        `<h3 class="subtitulo" style="margin:0;">Ordens de Serviço</h3>` +
+        `<span style="display:flex;align-items:center;gap:10px;"><span style="font-size:12px;opacity:.6;">${os.length} registro${os.length === 1 ? "" : "s"}</span>` +
+        `<button class="mini-btn" onclick="exportarAcompanhamento()" title="Baixar as ordens filtradas em planilha">⬇ Excel</button></span></div>` +
+        `<div class="acomp-scroll" style="border:0;border-top:1px solid var(--borda);border-radius:0;">` +
+        `<table class="acomp-tabela"><colgroup>` +
+        `<col style="width:85px;"><col style="width:105px;"><col>` +
+        `<col style="width:78px;"><col style="width:125px;"><col style="width:105px;"><col style="width:105px;"><col style="width:105px;">` +
+        (temSGP ? `<col style="width:105px;"><col style="width:250px;">` : "") + `</colgroup><thead><tr>` +
+        `<th>Contrato</th><th>POP</th><th>Problema</th><th>Status</th>` +
+        (temSGP ? `<th>Operador</th>` : "") +
+        `<th>Protocolo SGP</th><th>Abertura</th><th>Encerramento</th>` + (temSGP ? `<th>Tempo decorrido</th><th>Situação</th>` : "") + `</tr></thead><tbody>`;
+        os.forEach(x=>{
+            const prob = (x.valores && x.valores.problema) || "";
+            const lancada = x.status === "LANÇADA";
+            const excluida = osExcluida(x);
+            const op = x.enviadoPor || x.criadoPor || "—";
+            const ds = datasOS(x);
+            html += `<tr>
+                <td style="font-weight:700;">${escaparHTML(x.contrato || "—")}</td>
+                <td>${escaparHTML(x.pop || "—")}</td>
+                <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escaparHTML(prob)}">${escaparHTML(prob)}</td>
+                <td><span class="pill ${excluida ? "pill-outro" : lancada ? "pill-encerrada" : "pill-aberta"}">${excluida ? "Excluída" : lancada ? "Lançada" : "Pendente"}</span></td>
+                ${temSGP ? `<td>${escaparHTML(op)}</td>` : ""}
+                <td class="protocolo">${x.protocoloSGP ? escaparHTML(x.protocoloSGP) : "—"}</td>
+                <td style="white-space:nowrap;font-size:12px;">${ds.abertura || "—"}</td>
+                <td style="white-space:nowrap;font-size:12px;">${ds.encerramento || "—"}</td>
+                ${temSGP ? `<td>${tempoNoSGP(x)}</td><td style="max-width:250px;">${infoSGP(x)}</td>` : ""}
+            </tr>`;
+        });
+        html += `</tbody></table></div></div>`;
+    }
+    $("corpoAcomp").innerHTML = html;
+}
+
+// exporta as linhas filtradas do Acompanhamento como planilha .xlsx
+function exportarAcompanhamento(){
+    const d = window.__acompExp;
+    if(!d || !d.os.length){ alert("Nada para exportar — ajuste os filtros."); return; }
+    const linhas = [["Contrato","POP","Problema","Status","Operador","Protocolo SGP","Abertura","Encerramento","Tempo decorrido","Situação"]];
+    d.os.forEach(x => linhas.push(d.linhaOS(x)));
+    baixarXLSX("acompanhamento_" + new Date().toISOString().slice(0,10) + ".xlsx", linhas);
+}
+
+// ---- XLSX real (ZIP sem compressão + XML) — abre no Excel desktop E no navegador ----
+const XLSX_CRC = (() => {
+    const t = new Uint32Array(256);
+    for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+    return t;
+})();
+function crc32(u8){ let c = 0xFFFFFFFF; for(let i = 0; i < u8.length; i++) c = XLSX_CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function xlsxEsc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function baixarXLSX(nome, linhas){
+    const enc = new TextEncoder();
+    const u16 = v => [v & 255, (v >> 8) & 255];
+    const u32 = v => [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255];
+    const DOS_DATE = (2026 - 1980) * 512 + 1 * 32 + 1; // data fixa p/ o zip
+
+    const sheetRows = linhas.map((r, i) =>
+        `<row r="${i + 1}">` + r.map(c =>
+            `<c${i === 0 ? ' s="1"' : ""} t="inlineStr"><is><t xml:space="preserve">${xlsxEsc(c)}</t></is></c>`
+        ).join("") + `</row>`).join("");
+
+    const arquivos = [
+        ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`],
+        ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`],
+        ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets><sheet name="Dados" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`],
+        ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`],
+        ["xl/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>
+<fills count="1"><fill><patternFill patternType="none"/></fill></fills>
+<borders count="1"><border/></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>
+</styleSheet>`],
+        ["xl/worksheets/sheet1.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${sheetRows}</sheetData></worksheet>`]
+    ];
+
+    // monta o ZIP (método "store", sem compressão)
+    const partes = [], centrals = [];
+    let offset = 0;
+    arquivos.forEach(([nome, conteudo]) => {
+        const nomeB = enc.encode(nome), dados = enc.encode(conteudo), crc = crc32(dados);
+        const local = [0x50,0x4B,0x03,0x04, ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(DOS_DATE),
+                       ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nomeB.length), ...u16(0)];
+        partes.push(new Uint8Array(local), nomeB, dados);
+        const cen = [0x50,0x4B,0x01,0x02, ...u16(20), ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(DOS_DATE),
+                     ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nomeB.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)];
+        centrals.push({bytes: new Uint8Array(cen), nome: nomeB});
+        offset += local.length + nomeB.length + dados.length;
+    });
+    const cdSize = centrals.reduce((s, c) => s + c.bytes.length + c.nome.length, 0);
+    const end = [0x50,0x4B,0x05,0x06, ...u16(0), ...u16(0), ...u16(arquivos.length), ...u16(arquivos.length), ...u32(cdSize), ...u32(offset), ...u16(0)];
+    const out = new Uint8Array(offset + cdSize + end.length);
+    let p = 0;
+    partes.forEach(b => { out.set(b, p); p += b.length; });
+    centrals.forEach(c => { out.set(c.bytes, p); p += c.bytes.length; out.set(c.nome, p); p += c.nome.length; });
+    out.set(new Uint8Array(end), p);
+
+    const blob = new Blob([out], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = nome;
+    a.click();
+    URL.revokeObjectURL(a.href);
 }
 
 /* ===== CARREGAR DADOS SALVOS ===== */
@@ -2654,6 +3496,11 @@ document.addEventListener('DOMContentLoaded', function(){
     renderizarScripts();
     inicializarPeriodoAutomatico();
     iniciarSync();
+    // se o Acompanhamento estava aberto antes do F5, reabre e já atualiza o status no SGP
+    if(supervisaoAtiva() && sessionStorage.getItem("acompAberto") === "1"){
+        abrirAcompanhamento();
+        consultarStatusSGP();
+    }
 });
 </script>
 
