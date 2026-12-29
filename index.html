@@ -2103,6 +2103,19 @@ function aplicarDaNuvem(nuvem){
     localStorage.setItem("configAlteradaEm", String(nuvem.atualizadoEm || Date.now()));
 }
 
+// Espelha as O.S. deste usuário numa coleção compartilhada — alimenta o Acompanhamento da equipe
+async function escreverCompartilhado(){
+    if(!db || !usuarioSync) return;
+    try{
+        await db.collection("compartilhado").doc(usuarioSync.uid).set({
+            dados: JSON.stringify(ordens || []),
+            atualizadoEm: Date.now(),
+            email: usuarioSync.email || usuarioSync.uid,
+            sgpUsuario: (cfgSGP() || {}).usuario || ""
+        });
+    }catch(e){ /* se as regras do Firestore bloquearem, falha silenciosa */ }
+}
+
 // Chamada a cada alteração de scripts, categorias, modelos, cores (e filas, se ligado)
 function agendarSync(){
     if(sincronizando) return;
@@ -2119,6 +2132,7 @@ function agendarSync(){
             console.error(e);
             estadoSync = "erro";
         }
+        escreverCompartilhado();
         atualizarStatusSync();
     }, 800);
 }
@@ -2752,7 +2766,7 @@ function abrirAcompanhamento(){
         }
         sessionStorage.setItem("supervisaoAtivo", "1");
     }
-    renderAcompanhamento();
+    carregarOrdensEquipe().then(renderAcompanhamento);
     $("modalAcomp").style.display = "flex";
     document.body.style.overflow = "hidden";
     sessionStorage.setItem("acompAberto", "1");
@@ -2808,8 +2822,9 @@ function delBuscaRow(btn){
 function valsSugRow(row){
     const t = row.querySelector(".bc-tipo").value;
     const unicos = arr => [...new Set(arr.filter(Boolean))].sort();
-    if(t === "pop") return unicos(ordens.map(x => x.pop));
-    if(t === "operador") return unicos(ordens.map(x => x.enviadoPor || x.criadoPor));
+    const todas = todasOrdens();
+    if(t === "pop") return unicos(todas.map(x => x.pop));
+    if(t === "operador") return unicos(todas.map(x => x.enviadoPor || x.criadoPor));
     return [];
 }
 function filtrarSugRow(row){
@@ -2866,6 +2881,31 @@ function limparFiltroAcomp(){
 // status das O.S. consultados no SGP (protocolo -> dados da O.S.)
 const statusSGP = {};
 
+// O.S. espelhadas por TODOS os usuários no doc compartilhado (só p/ Acompanhamento)
+let ordensEquipe = [];
+async function carregarOrdensEquipe(){
+    ordensEquipe = [];
+    if(!db) return;
+    try{
+        const snap = await db.collection("compartilhado").get();
+        snap.forEach(d => {
+            let arr = [];
+            try{ arr = JSON.parse(d.data().dados || "[]"); }catch(e){}
+            const email = d.data().sgpUsuario || d.data().email || d.id;
+            arr.forEach(x => { x._uid = d.id; x._origem = email; x._externa = true; });
+            ordensEquipe.push(...arr);
+        });
+    }catch(e){ /* sem acesso à coleção compartilhada */ }
+}
+// união das O.S. locais + da equipe (sem duplicar as do próprio usuário)
+function todasOrdens(){
+    const meuUid = usuarioSync && usuarioSync.uid;
+    const mapa = new Map();
+    (ordens || []).forEach(x => mapa.set("l:" + x.id, x));
+    ordensEquipe.forEach(x => { if(x._uid !== meuUid) mapa.set("e:" + x._uid + ":" + x.id, x); });
+    return [...mapa.values()];
+}
+
 // Consulta a lista de O.S. do SGP e cruza pelo protocolo gravado em cada O.S. enviada
 async function consultarStatusSGP(){
     const st = $("statusAcompSGP");
@@ -2921,7 +2961,7 @@ function cruzarComSGP(lista, st){
     // casa pelo protocolo gravado — o SGP pode chamar de ocorrencia/protocolo/numero
     const campoProt = ["ocorrencia", "protocolo", "numero", "numero_protocolo", "protocolo_numero"];
     let achadas = 0;
-    ordens.forEach(x => {
+    todasOrdens().forEach(x => {
         if(!x.protocoloSGP) return;
         const prot = String(x.protocoloSGP);
         const e = lista.find(y => campoProt.some(c => String(y[c] ?? "") === prot));
@@ -3049,7 +3089,7 @@ function copiarDebug(){
 function renderAcompanhamento(){
     const agora = Date.now();
 
-    let os = ordens.slice().sort((a,b)=> a.status === b.status ? a.id - b.id : (a.status === "PENDENTE" ? -1 : 1));
+    let os = todasOrdens().sort((a,b)=> a.status === b.status ? a.id - b.id : (a.status === "PENDENTE" ? -1 : 1));
 
     // busca livre em todos os campos
     const buscaGeral = ($("acompBusca") ? $("acompBusca").value : "").toLowerCase().trim();
@@ -3317,7 +3357,8 @@ function renderAcompanhamento(){
             const ds = datasOS(x);
             return [
                 x.contrato || "", x.pop || "", prob, statusTxt,
-                x.enviadoPor || x.criadoPor || "", x.protocoloSGP || "",
+                (x.enviadoPor || x.criadoPor || "") + (x._externa ? " [" + x._origem + "]" : ""),
+                x.protocoloSGP || "",
                 ds.abertura, ds.encerramento,
                 tempoNoSGP(x), temSGP ? sgpTexto(x) : ""
             ];
@@ -3342,13 +3383,14 @@ function renderAcompanhamento(){
             const lancada = x.status === "LANÇADA";
             const excluida = osExcluida(x);
             const op = x.enviadoPor || x.criadoPor || "—";
+            const origem = x._externa ? `<div style="font-size:10px;opacity:.5;">via ${escaparHTML(x._origem)}</div>` : "";
             const ds = datasOS(x);
             html += `<tr>
                 <td style="font-weight:700;">${escaparHTML(x.contrato || "—")}</td>
                 <td>${escaparHTML(x.pop || "—")}</td>
                 <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escaparHTML(prob)}">${escaparHTML(prob)}</td>
                 <td><span class="pill ${excluida ? "pill-outro" : lancada ? "pill-encerrada" : "pill-aberta"}">${excluida ? "Excluída" : lancada ? "Lançada" : "Pendente"}</span></td>
-                ${temSGP ? `<td>${escaparHTML(op)}</td>` : ""}
+                ${temSGP ? `<td>${escaparHTML(op)}${origem}</td>` : ""}
                 <td class="protocolo">${x.protocoloSGP ? escaparHTML(x.protocoloSGP) : "—"}</td>
                 <td style="white-space:nowrap;font-size:12px;">${ds.abertura || "—"}</td>
                 <td style="white-space:nowrap;font-size:12px;">${ds.encerramento || "—"}</td>
